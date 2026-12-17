@@ -1,0 +1,24 @@
+import { Archivo } from "next/font/google";
+import FullMenu from "./FullMenu";
+
+/* The menu from option 3 (Survey map), shared by every design. */
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"] });
+const wide = `${archivo.className} [font-stretch:125%] font-extrabold tracking-[-0.02em]`;
+
+export default function SiteMenu({ trigger = "light" }: { trigger?: "light" | "dark" }) {
+  return (
+    <FullMenu
+      theme={{
+        panel: `bg-[#F4F7F6] text-[#13201C] ${archivo.className}`,
+        link: `${wide} text-4xl sm:text-6xl group-hover:text-[#1E3B34] group-hover:underline decoration-[#EF7F1A] decoration-4 underline-offset-8`,
+        tile: "rounded-full border-2 border-[#1E3B34] text-[#1E3B34] transition-colors group-hover:bg-[#1E3B34] group-hover:text-white",
+        note: "text-[#13201C]/60 text-base",
+        accent: "bg-[#1E3B34] text-white",
+      }}
+      triggerClass={`${wide} rounded-full px-5 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 ${
+        trigger === "light" ? "bg-white text-[#13201C] focus-visible:outline-white" : "bg-[#13201C] text-white"
+      }`}
+      triggerLabel="Menu"
+    />
+  );
+}

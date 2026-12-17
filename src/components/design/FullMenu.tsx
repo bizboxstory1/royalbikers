@@ -1,0 +1,128 @@
+"use client";
+
+import { useEffect, useState, type ReactNode } from "react";
+import { CalendarCheck, MapPinned, Mountain, BookOpen, Phone, X } from "lucide-react";
+import { phone } from "@/app/design/data";
+
+export type MenuTheme = {
+  /** overlay background + text colour classes */
+  panel: string;
+  /** font + size classes for the big link labels */
+  link: string;
+  /** classes for the icon tile */
+  tile: string;
+  /** classes for the small description under each link */
+  note: string;
+  /** classes for the moto icon image (e.g. "invert" on dark panels) */
+  motoIcon?: string;
+  /** colour class used on hover / for the close button */
+  accent: string;
+};
+
+const items = (motoIcon?: string): { label: string; note: string; icon: ReactNode }[] => [
+  {
+    label: "Tours",
+    note: "Ladakh, Spiti, Nepal, Bhutan and more",
+    icon: (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src="/brand/moto-icon.png" alt="" className={`h-9 w-auto ${motoIcon ?? ""}`} />
+    ),
+  },
+  { label: "Availability", note: "Pick a tour and a date", icon: <CalendarCheck className="size-9" strokeWidth={1.5} /> },
+  { label: "Track my tour", note: "Follow the group live", icon: <MapPinned className="size-9" strokeWidth={1.5} /> },
+  { label: "About us", note: "Riding since 2013", icon: <Mountain className="size-9" strokeWidth={1.5} /> },
+  { label: "Blog", note: "Stories from the road", icon: <BookOpen className="size-9" strokeWidth={1.5} /> },
+  { label: "Contact", note: phone, icon: <Phone className="size-9" strokeWidth={1.5} /> },
+];
+
+export default function FullMenu({
+  theme,
+  triggerClass,
+  triggerLabel,
+  triggerAria,
+}: {
+  theme: MenuTheme;
+  triggerClass: string;
+  triggerLabel: ReactNode;
+  triggerAria?: string;
+}) {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <>
+      <button onClick={() => setOpen(true)} aria-label={triggerAria} aria-expanded={open} className={triggerClass}>
+        {triggerLabel}
+      </button>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+        aria-hidden={!open}
+        className={`fixed inset-0 z-50 overflow-y-auto transition-[clip-path] duration-500 ease-[cubic-bezier(.7,0,.2,1)] motion-reduce:transition-none ${theme.panel} ${
+          open ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]"
+        }`}
+      >
+        <div className="mx-auto flex min-h-full max-w-7xl flex-col px-4 py-6 sm:px-8">
+          <div className="flex justify-end">
+            <button
+              onClick={() => setOpen(false)}
+              className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 ${theme.accent}`}
+              tabIndex={open ? 0 : -1}
+            >
+              <X className="size-5" /> Close
+            </button>
+          </div>
+
+          <nav className="mt-6 flex-1">
+            <ul className="grid gap-x-10 gap-y-2 md:grid-cols-2">
+              {items(theme.motoIcon).map((it, i) => (
+                <li
+                  key={it.label}
+                  style={{ transitionDelay: open ? `${120 + i * 50}ms` : "0ms" }}
+                  className={`transition duration-500 motion-reduce:transition-none ${
+                    open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+                  }`}
+                >
+                  <a
+                    href="#"
+                    tabIndex={open ? 0 : -1}
+                    onClick={() => setOpen(false)}
+                    className="group flex items-center gap-5 py-3 focus-visible:outline-2 focus-visible:outline-offset-4"
+                  >
+                    <span className={`grid size-16 shrink-0 place-items-center sm:size-20 ${theme.tile}`}>{it.icon}</span>
+                    <span>
+                      <span className={`block leading-none transition-colors ${theme.link}`}>{it.label}</span>
+                      <span className={`mt-2 block text-sm ${theme.note}`}>{it.note}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className={`mt-10 flex flex-wrap items-center justify-between gap-4 text-sm ${theme.note}`}>
+            <span>Guided Royal Enfield tours in India, Nepal and Bhutan</span>
+            <span className="flex gap-2">
+              {["INR", "GBP", "USD", "EUR"].map((c) => (
+                <span key={c} className="rounded-full border border-current px-3 py-1">
+                  {c}
+                </span>
+              ))}
+            </span>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
