@@ -73,7 +73,7 @@ export default function TourCategories({ look, font }: { look: Look; font: strin
     return (
       <div>
         <Heading font={font} />
-        <ul className="mt-10 grid gap-5 md:grid-cols-2">
+        <ul className="rb-rail mt-10 grid gap-5 md:grid-cols-2">
           {categories.map((c) => {
             const tours = toursOf(c.key);
             const top = tours.map((t) => t.maxAlt).filter(Boolean)[0];
@@ -202,7 +202,7 @@ function TrailFilter({ font }: { font: string }) {
       <p className="mt-4 text-[#1C2226]/70">
         {list.length} {list.length === 1 ? "tour" : "tours"}. {about}
       </p>
-      <ul key={active} className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul key={active} className="rb-rail mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((t, i) => (
           <li key={t.slug} className="animate-[rb-cat-in_.5s_both]" style={{ animationDelay: `${i * 60}ms` }}>
             <a href="#" className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_0_rgba(0,0,0,.04)] transition hover:-translate-y-1 hover:shadow-[0_24px_50px_rgba(28,34,38,.14)]">

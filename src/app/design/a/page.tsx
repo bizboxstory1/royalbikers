@@ -96,7 +96,7 @@ export default function DirectionA() {
               All tours and dates
             </a>
           </div>
-          <ul className="mt-14">
+          <ul className="rb-rail mt-14">
             {tours.map((t) => (
               <li key={t.slug} className="border-t border-white/15 last:border-b">
                 <a href="#" className="group grid items-center gap-x-8 gap-y-3 py-6 md:grid-cols-[220px_1fr_auto]">

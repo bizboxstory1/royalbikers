@@ -37,15 +37,26 @@ export function FloatingActions({ look }: { look: FloatingLook }) {
 
       {look === "trail" && (
         /* Round WhatsApp with a soft pulse, enquiry as an orange pill beside it */
-        <div className="rb-wa-in fixed bottom-5 right-5 z-30 flex items-center gap-3">
+        <>
+        {/* phones: one slim capsule, enquiry and WhatsApp side by side */}
+        <div className="rb-wa-in fixed bottom-4 right-4 z-30 flex items-center rounded-full bg-[#1C2226] p-1 shadow-[0_10px_28px_rgba(0,0,0,.3)] sm:hidden">
+          <button onClick={enquire} className="flex h-10 items-center gap-2 rounded-full pl-3 pr-3.5 text-sm font-bold text-white">
+            <Mail className="size-4 text-[#EF7F1A]" /> Enquire
+          </button>
+          <a href={WHATSAPP_URL} aria-label="Chat on WhatsApp" className="grid size-10 place-items-center rounded-full bg-[#25D366] text-white">
+            <WhatsAppIcon className="size-5" />
+          </a>
+        </div>
+        <div className="rb-wa-in fixed bottom-5 right-5 z-30 flex items-center gap-3 max-sm:hidden">
           <button onClick={enquire} className="flex items-center gap-2 rounded-full bg-[#EF7F1A] py-3.5 pl-4 pr-5 font-bold text-[#1C2226] shadow-[0_12px_30px_rgba(239,127,26,.45)] transition hover:-translate-y-0.5">
-            <Mail className="size-5" /> <span className="max-sm:sr-only">Quick enquiry</span>
+            <Mail className="size-5" /> Quick enquiry
           </button>
           <a href={WHATSAPP_URL} aria-label="Chat on WhatsApp" className="relative grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_rgba(37,211,102,.45)]">
             <span aria-hidden className="rb-wa-ring absolute inset-0 rounded-full bg-[#25D366]" />
             <WhatsAppIcon className="relative size-7" />
           </a>
         </div>
+        </>
       )}
 
       {look === "livery" && (

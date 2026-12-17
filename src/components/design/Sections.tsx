@@ -66,7 +66,7 @@ export function GlassHeader() {
 /* ---------------- Tours as an atlas: cards over contour lines, with altitude ---------------- */
 export function TourAtlas({ font }: { font: string }) {
   return (
-    <ul className="relative mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="rb-rail relative mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {homeTours.map((t, i) => (
         <li key={t.slug} className={i === 0 ? "sm:col-span-2 lg:row-span-2" : i === homeTours.length - 1 ? "sm:col-span-2" : ""}>
           <a href="#" className="group relative flex h-full min-h-[300px] flex-col justify-end overflow-hidden rounded-[1.75rem] text-white">
@@ -79,7 +79,7 @@ export function TourAtlas({ font }: { font: string }) {
               </span>
             )}
             <div className="relative p-6">
-              <h3 className={`${font} ${i === 0 ? "text-3xl sm:text-5xl" : "text-2xl"} leading-tight`}>{t.name}</h3>
+              <h3 className={`${font} ${i === 0 ? "text-2xl sm:text-5xl" : "text-2xl"} leading-tight`}>{t.name}</h3>
               <p className="mt-2 line-clamp-2 text-white/75">{t.places}</p>
               <p className="mt-4 flex items-center justify-between border-t border-white/20 pt-4 font-semibold">
                 From £{t.priceGbp.toLocaleString("en-GB")}

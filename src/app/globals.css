@@ -17,3 +17,25 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
+
+/* Phones: turn a long stacked list into a swipeable row (next card peeks in). */
+@media (max-width: 639px) {
+  .rb-rail {
+    display: flex !important;
+    gap: 12px !important;
+    columns: auto !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+  }
+  .rb-rail::-webkit-scrollbar { display: none; }
+  .rb-rail > * {
+    flex: 0 0 82%;
+    min-width: 0;
+    margin: 0 !important;
+    scroll-snap-align: start;
+  }
+}

@@ -215,19 +215,19 @@ function DepartureSlider({ rows, font, dark }: { rows: Row[]; font: string; dark
         {rows.map((t) => (
             <SwiperSlide key={t.slug} className="!h-auto">
             <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white text-[#1C2226] shadow-[0_1px_0_rgba(0,0,0,.04)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_rgba(0,0,0,.18)]">
-              <div className="relative aspect-[16/10] overflow-hidden">
+              <div className="relative aspect-[2/1] overflow-hidden sm:aspect-[16/10]">
                 <img src={t.image} alt="" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" />
-                <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-sm font-semibold">
+                <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold sm:text-sm">
                   {t.nights} nights
                   {t.maxAlt ? `, up to ${t.maxAlt}` : ""}
                 </span>
               </div>
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className={`${font} text-3xl leading-none`}>{t.name}</h3>
-                <p className="mt-2 text-sm text-[#1C2226]/65">{t.places}</p>
-                <ul className="mt-4 divide-y divide-[#1C2226]/10 border-y border-[#1C2226]/10">
+              <div className="flex flex-1 flex-col p-4 sm:p-5">
+                <h3 className={`${font} text-2xl leading-none sm:text-3xl`}>{t.name}</h3>
+                <p className="mt-1.5 text-sm text-[#1C2226]/65 max-sm:line-clamp-1 sm:mt-2">{t.places}</p>
+                <ul className="mt-3 divide-y sm:mt-4 divide-[#1C2226]/10 border-y border-[#1C2226]/10">
                   {t.deps.map((d) => (
-                    <li key={d.start} className="flex items-center justify-between py-2.5 text-sm">
+                    <li key={d.start} className="flex items-center justify-between py-2 text-sm sm:py-2.5">
                       <span className="font-semibold">{formatDate(d.start)}</span>
                       <span
                         className={`rounded-full px-2.5 py-0.5 font-semibold ${
@@ -239,10 +239,10 @@ function DepartureSlider({ rows, font, dark }: { rows: Row[]; font: string; dark
                     </li>
                   ))}
                 </ul>
-                <div className="mt-auto flex items-end justify-between pt-5">
+                <div className="mt-auto flex items-end justify-between pt-4 sm:pt-5">
                   <p>
                     <span className="block text-xs text-[#1C2226]/60">From</span>
-                    <span className={`${font} text-3xl`}>£{t.priceGbp.toLocaleString("en-GB")}</span>
+                    <span className={`${font} text-2xl sm:text-3xl`}>£{t.priceGbp.toLocaleString("en-GB")}</span>
                   </p>
                   <a href="#" className="rounded-full bg-[#1C2226] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#EF7F1A] hover:text-[#1C2226]">
                     View dates
@@ -274,7 +274,7 @@ function DepartureList({ rows, font, dark }: { rows: Row[]; font: string; dark: 
       {flat.map(({ t, d }) => {
         const [day, mon, year] = formatDate(d.start).split(" ");
         return (
-          <li key={t.slug + d.start} className={`group grid grid-cols-[4.5rem_1fr] items-center gap-x-5 gap-y-3 border-b py-5 ${line} sm:grid-cols-[5.5rem_1fr_auto_auto] sm:gap-x-8`}>
+          <li key={t.slug + d.start} className={`group grid grid-cols-[4.5rem_1fr] items-center gap-x-5 gap-y-2 border-b py-4 ${line} sm:gap-y-3 sm:py-5 sm:grid-cols-[5.5rem_1fr_auto_auto] sm:gap-x-8`}>
             <p className="leading-none">
               <span className={`${font} block text-4xl`}>{day}</span>
               <span className={dark ? "text-white/60" : "text-[#13201C]/60"}>
@@ -295,8 +295,9 @@ function DepartureList({ rows, font, dark }: { rows: Row[]; font: string; dark: 
                 {d.seatsLeft} seats left
               </span>
               <span className="font-semibold">From £{t.priceGbp.toLocaleString("en-GB")}</span>
+              <a href="#" className="ml-auto font-bold text-[#EF7F1A] sm:hidden">Book</a>
             </p>
-            <a href="#" className="col-start-2 justify-self-start rounded-full bg-[#EF7F1A] px-5 py-2.5 text-sm font-bold text-[#13201C] transition group-hover:translate-x-1 sm:col-start-auto">
+            <a href="#" className="col-start-2 justify-self-start rounded-full bg-[#EF7F1A] px-5 py-2.5 text-sm font-bold text-[#13201C] transition group-hover:translate-x-1 max-sm:hidden sm:col-start-auto">
               Book this date
             </a>
           </li>
@@ -313,7 +314,7 @@ function DepartureTickets({ rows, font }: { rows: Row[]; font: string }) {
     .sort((a, b) => a.d.start.localeCompare(b.d.start))
     .slice(0, 6);
   return (
-    <ul className="mt-10 grid gap-5 lg:grid-cols-2">
+    <ul className="rb-rail mt-10 grid gap-5 lg:grid-cols-2">
       {flat.map(({ t, d }) => (
         <li key={t.slug + d.start} className="group relative grid grid-cols-[1fr_9.5rem] overflow-hidden rounded-2xl bg-white text-[#1C2226] shadow-[0_10px_30px_rgba(0,0,0,.08)] max-sm:grid-cols-[minmax(0,1fr)_8.5rem] sm:grid-cols-[minmax(0,1fr)_11rem]">
           <div className="relative flex min-w-0 gap-4 p-4 sm:p-5">

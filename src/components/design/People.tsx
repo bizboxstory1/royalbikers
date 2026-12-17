@@ -13,7 +13,7 @@ export function Team({ variant, font }: { variant: TeamVariant; font: string }) 
       <section className="bg-[#E4E7E5] py-24 text-[#1C2226]">
         <div className="mx-auto max-w-[90rem] px-4 sm:px-8">
           <h2 className={`${font} text-6xl sm:text-8xl`}>The people who ride with you</h2>
-          <ul className="mt-14 grid gap-10 md:grid-cols-3">
+          <ul className="rb-rail mt-14 grid gap-10 md:grid-cols-3">
             {team.map((m) => (
               <li key={m.name} className="group">
                 <div className="aspect-[4/5] overflow-hidden bg-[#1C2226]" style={{ clipPath: "polygon(14% 0,100% 0,86% 100%,0 100%)" }}>
@@ -41,7 +41,7 @@ export function Team({ variant, font }: { variant: TeamVariant; font: string }) 
             <h2 className={`${font} text-4xl sm:text-5xl`}>Who you ride with</h2>
             <p className="mt-4 text-xl text-[#13201C]/70">A small team that has ridden these roads since 2013, in India and abroad.</p>
           </div>
-          <ul className="grid gap-10 sm:grid-cols-3">
+          <ul className="rb-rail grid gap-10 sm:grid-cols-3">
             {team.map((m) => (
               <li key={m.name}>
                 <img src={m.photo} alt={m.name} className="aspect-square w-full rounded-full object-cover object-top ring-4 ring-white" />
@@ -61,7 +61,7 @@ export function Team({ variant, font }: { variant: TeamVariant; font: string }) 
     return (
       <section className="bg-black px-4 py-20 text-white sm:px-8">
         <h2 className={`${font} text-6xl sm:text-8xl`}>The crew</h2>
-        <ul className="mt-10 grid gap-3 md:grid-cols-3">
+        <ul className="rb-rail mt-10 grid gap-3 md:grid-cols-3">
           {team.map((m) => (
             <li key={m.name} className="group relative aspect-[3/4] overflow-hidden rounded-xl">
               <img src={m.photo} alt={m.name} className="absolute inset-0 size-full object-cover object-top grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
@@ -85,7 +85,7 @@ export function Team({ variant, font }: { variant: TeamVariant; font: string }) 
       <div className="mx-auto max-w-[90rem] px-4 sm:px-8">
         <h2 className={`${font} text-5xl sm:text-7xl`}>Meet the team</h2>
         <div className="mt-12 grid gap-5 lg:grid-cols-[1.25fr_1fr]">
-          <article className="group relative min-h-[520px] overflow-hidden rounded-3xl">
+          <article className="group relative min-h-[420px] overflow-hidden rounded-3xl sm:min-h-[520px]">
             <img src={lead.photo} alt={lead.name} className="absolute inset-0 size-full object-cover object-top transition duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-8 text-white">
@@ -132,7 +132,7 @@ export function RiderQuotes({ font, tone = "light" }: { font: string; tone?: "li
             Rated 5 stars on Tripadvisor
           </p>
         </div>
-        <ul className="mt-12 columns-1 gap-5 md:columns-2 xl:columns-3">
+        <ul className="rb-rail mt-12 columns-1 gap-5 md:columns-2 xl:columns-3">
           {testimonials.map((t) => (
             <li key={t.name} className={`mb-5 break-inside-avoid rounded-3xl p-7 ${dark ? "bg-white/[0.06] ring-1 ring-white/10" : "bg-white"}`}>
               <blockquote className="text-xl leading-snug">&ldquo;{t.quote}&rdquo;</blockquote>
