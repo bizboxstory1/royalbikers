@@ -43,7 +43,7 @@ export default function DirectionA() {
       <section className="relative min-h-[100svh] overflow-hidden">
         {/* video: slanted panel on desktop, full-bleed on phones */}
         <div className="a-panel absolute inset-y-0 right-0 w-full max-md:[clip-path:none] md:w-[64%]" style={{ background: c.graphite }}>
-          <video className="size-full object-cover" src="/video/hero.mp4#t=18" poster={photos.hero1} autoPlay muted loop playsInline preload="metadata" aria-hidden />
+          <video className="size-full object-cover" src="https://res.cloudinary.com/dnd8u5sll/video/upload/so_18,du_20,q_auto,w_1280,vc_h264,ac_none/v1797510471/hero_vog54b.mp4" poster={photos.hero1} autoPlay muted loop playsInline preload="metadata" aria-hidden />
           <div className="absolute inset-0 bg-[#E4E7E5]/75 md:bg-transparent" />
         </div>
 

@@ -31,7 +31,7 @@ export default function DirectionB() {
     <div className={`${archivo.variable} ${newsreader.variable} ${serif} min-h-screen`} style={{ background: c.snow, color: c.ink }}>
       {/* Hero: clean video + search */}
       <section className="relative min-h-[100svh] overflow-hidden text-white" style={{ background: c.ink }}>
-        <video className="absolute inset-0 size-full object-cover opacity-60" src="/video/hero.mp4#t=18" poster={photos.hero1} autoPlay muted loop playsInline preload="metadata" aria-hidden />
+        <video className="absolute inset-0 size-full object-cover opacity-60" src="https://res.cloudinary.com/dnd8u5sll/video/upload/so_18,du_20,q_auto,w_1280,vc_h264,ac_none/v1797510471/hero_vog54b.mp4" poster={photos.hero1} autoPlay muted loop playsInline preload="metadata" aria-hidden />
         <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, ${c.ink}cc 0%, transparent 35%, transparent 55%, ${c.ink} 100%)` }} />
 
         <GlassHeader />

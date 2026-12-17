@@ -46,7 +46,7 @@ export default function HomePreview() {
       <section className="relative flex min-h-[100svh] flex-col overflow-hidden text-white" style={{ background: c.graphite }}>
         <video
           className="absolute inset-0 size-full object-cover"
-          src="/video/hero.mp4#t=18"
+          src="https://res.cloudinary.com/dnd8u5sll/video/upload/so_18,du_20,q_auto,w_1280,vc_h264,ac_none/v1797510471/hero_vog54b.mp4"
           poster={photos.hero1}
           autoPlay
           muted
