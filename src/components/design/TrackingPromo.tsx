@@ -93,6 +93,7 @@ export default function TrackingPromo({
         @keyframes rb-track-pulse { 0%,100% { transform: scale(1); opacity: .7 } 50% { transform: scale(1.8); opacity: 0 } }
         @keyframes rb-float { 0%,100% { translate: 0 0 } 50% { translate: 0 -10px } }
         .rb-track-stage { --rx: 6deg; --ry: -10deg }
+        @media (max-width: 639px) { .rb-track-3d { transform: none !important } }
         @media (prefers-reduced-motion: no-preference) {
           .rb-track-pulse { transform-box: fill-box; transform-origin: center; animation: rb-track-pulse 2s ease-out infinite }
           .rb-float { animation: rb-float 5s ease-in-out infinite }
@@ -104,7 +105,7 @@ export default function TrackingPromo({
       {/* soft glow behind the phone */}
       <div aria-hidden className={`absolute ${flip ? "left-[-10%]" : "right-[-10%]"} top-1/2 size-[46rem] -translate-y-1/2 rounded-full bg-[#EF7F1A] opacity-[.18] blur-[120px]`} />
 
-      <div className={`relative mx-auto grid max-w-[90rem] items-center gap-16 px-4 sm:px-8 ${flip ? "lg:grid-cols-[1.2fr_1fr]" : "lg:grid-cols-[1fr_1.2fr]"}`}>
+      <div className={`relative mx-auto grid max-w-[90rem] items-center gap-16 px-4 max-sm:gap-10 sm:px-8 ${flip ? "lg:grid-cols-[1.2fr_1fr]" : "lg:grid-cols-[1fr_1.2fr]"}`}>
         <div className={flip ? "lg:order-2" : ""}>
           <p className="flex items-center gap-2 font-semibold" style={{ color: "#EF7F1A" }}>
             <span className="relative flex size-2.5">
@@ -143,13 +144,13 @@ export default function TrackingPromo({
         </div>
 
         {/* 3D stage */}
-        <div ref={stage} onPointerMove={onMove} onPointerLeave={onLeave} className="rb-track-stage relative mx-auto h-[640px] w-full max-w-[660px] [perspective:1600px] sm:h-[800px]">
+        <div ref={stage} onPointerMove={onMove} onPointerLeave={onLeave} className="rb-track-stage relative mx-auto h-[540px] w-full max-w-[660px] [perspective:1600px] sm:h-[800px]">
           <div
             className="rb-track-3d absolute inset-0 [transform-style:preserve-3d]"
             style={{ transform: "rotateX(var(--rx)) rotateY(var(--ry))" } as CSSProperties}
           >
             {/* phone */}
-            <div className="absolute left-1/2 top-1/2 h-[720px] w-[356px] -translate-x-1/2 -translate-y-1/2 rounded-[3.4rem] bg-[#111] p-[11px] ring-1 ring-white/10 max-sm:scale-[.82] shadow-[30px_40px_80px_rgba(0,0,0,.45)] [transform:translateZ(0)]">
+            <div className="absolute left-1/2 top-1/2 h-[720px] w-[356px] -translate-x-1/2 -translate-y-1/2 rounded-[3.4rem] bg-[#111] p-[11px] ring-1 ring-white/10 max-sm:scale-[.72] shadow-[30px_40px_80px_rgba(0,0,0,.45)] [transform:translateZ(0)]">
               <div className="relative size-full overflow-hidden rounded-[2.4rem] bg-[#ECE6D8]">
                 <div className="absolute inset-0">
                   <MiniMap />
@@ -189,7 +190,7 @@ export default function TrackingPromo({
             </div>
 
             {/* floating chips at different depths */}
-            <div className={`${chip} rb-float left-0 top-24 bg-white text-[#1C2226] [transform:translateZ(90px)] max-sm:left-2`}>
+            <div className={`${chip} rb-float left-0 top-24 bg-white text-[#1C2226] [transform:translateZ(90px)] max-sm:hidden`}>
               <span className="grid size-9 place-items-center rounded-full bg-[#25D366] text-white">
                 <WhatsAppIcon className="size-5" />
               </span>
@@ -198,7 +199,7 @@ export default function TrackingPromo({
                 <span className="block text-xs font-normal text-[#1C2226]/60">Opened by 3 family members</span>
               </span>
             </div>
-            <div className={`${chip} rb-float right-0 top-[44%] bg-[#1C2226] text-white [animation-delay:-2s] [transform:translateZ(140px)] max-sm:right-2`}>
+            <div className={`${chip} rb-float right-0 top-[44%] bg-[#1C2226] text-white [animation-delay:-2s] [transform:translateZ(140px)] max-sm:hidden`}>
               <span className="grid size-9 place-items-center rounded-full bg-[#EF7F1A] text-[#1C2226]">
                 <Mountain className="size-5" />
               </span>
@@ -207,12 +208,38 @@ export default function TrackingPromo({
                 <span className="block text-xs font-normal text-white/60">5,359 m, 2 min ago</span>
               </span>
             </div>
-            <div className={`${chip} rb-float bottom-6 left-0 bg-white max-sm:bottom-0 text-[#1C2226] [animation-delay:-3.5s] [transform:translateZ(60px)]`}>
+            <div className={`${chip} rb-float bottom-6 left-0 bg-white text-[#1C2226] [animation-delay:-3.5s] [transform:translateZ(60px)] max-sm:hidden`}>
               <span className="size-2.5 rounded-full bg-[#F4B223]" />
               No signal? Family sees the last known spot.
             </div>
           </div>
         </div>
+
+        {/* phones: the same updates, stacked under the phone instead of floating over it */}
+        <ul className="-mt-4 grid gap-2.5 sm:hidden">
+          <li className="flex items-center gap-3 rounded-2xl bg-white px-3.5 py-2.5 text-sm font-semibold text-[#1C2226] shadow-[0_10px_24px_rgba(0,0,0,.18)]">
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#25D366] text-white">
+              <WhatsAppIcon className="size-4" />
+            </span>
+            <span>
+              Link shared on WhatsApp
+              <span className="block text-xs font-normal text-[#1C2226]/60">Opened by 3 family members</span>
+            </span>
+          </li>
+          <li className="flex items-center gap-3 rounded-2xl bg-[#1C2226] px-3.5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(0,0,0,.18)] ring-1 ring-white/10">
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#EF7F1A] text-[#1C2226]">
+              <Mountain className="size-4" />
+            </span>
+            <span>
+              Crossed Khardung La
+              <span className="block text-xs font-normal text-white/60">5,359 m, 2 min ago</span>
+            </span>
+          </li>
+          <li className="flex items-center gap-3 rounded-2xl bg-white px-3.5 py-2.5 text-sm font-semibold text-[#1C2226] shadow-[0_10px_24px_rgba(0,0,0,.18)]">
+            <span className="ml-3 mr-2 size-2.5 shrink-0 rounded-full bg-[#F4B223]" />
+            No signal? Family sees the last known spot.
+          </li>
+        </ul>
       </div>
     </section>
   );

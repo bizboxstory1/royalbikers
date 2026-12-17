@@ -25,14 +25,14 @@ const items = (motoIcon?: string): { label: string; note: string; icon: ReactNod
     note: "Ladakh, Spiti, Nepal, Bhutan and more",
     icon: (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src="/brand/moto-icon.png" alt="" className={`h-9 w-auto ${motoIcon ?? ""}`} />
+      <img src="/brand/moto-icon.png" alt="" className={`h-6 w-auto sm:h-9 ${motoIcon ?? ""}`} />
     ),
   },
-  { label: "Availability", note: "Pick a tour and a date", icon: <CalendarCheck className="size-9" strokeWidth={1.5} /> },
-  { label: "Track my tour", note: "Follow the group live", icon: <MapPinned className="size-9" strokeWidth={1.5} /> },
-  { label: "About us", note: "Riding since 2013", icon: <Mountain className="size-9" strokeWidth={1.5} /> },
-  { label: "Blog", note: "Stories from the road", icon: <BookOpen className="size-9" strokeWidth={1.5} /> },
-  { label: "Contact", note: phone, icon: <Phone className="size-9" strokeWidth={1.5} /> },
+  { label: "Availability", note: "Pick a tour and a date", icon: <CalendarCheck className="size-6 sm:size-9" strokeWidth={1.5} /> },
+  { label: "Track my tour", note: "Follow the group live", icon: <MapPinned className="size-6 sm:size-9" strokeWidth={1.5} /> },
+  { label: "About us", note: "Riding since 2013", icon: <Mountain className="size-6 sm:size-9" strokeWidth={1.5} /> },
+  { label: "Blog", note: "Stories from the road", icon: <BookOpen className="size-6 sm:size-9" strokeWidth={1.5} /> },
+  { label: "Contact", note: phone, icon: <Phone className="size-6 sm:size-9" strokeWidth={1.5} /> },
 ];
 
 export default function FullMenu({
@@ -73,8 +73,10 @@ export default function FullMenu({
           open ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]"
         }`}
       >
-        <div className="mx-auto flex min-h-full max-w-7xl flex-col px-4 py-6 sm:px-8">
-          <div className="flex justify-end">
+        <div className="mx-auto flex min-h-full max-w-7xl flex-col px-4 py-4 sm:px-8 sm:py-6">
+          <div className="flex items-center justify-between gap-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/logo.png" alt="Royal Bikers" className="h-9 w-auto sm:h-12" />
             <button
               onClick={() => setOpen(false)}
               className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 ${theme.accent}`}
@@ -84,7 +86,7 @@ export default function FullMenu({
             </button>
           </div>
 
-          <nav className="mt-6 flex-1">
+          <nav className="mt-4 flex-1 sm:mt-8">
             <ul className="grid gap-x-10 gap-y-2 md:grid-cols-2">
               {items(theme.motoIcon).map((it, i) => (
                 <li
@@ -98,12 +100,12 @@ export default function FullMenu({
                     href="#"
                     tabIndex={open ? 0 : -1}
                     onClick={() => setOpen(false)}
-                    className="group flex items-center gap-5 py-3 focus-visible:outline-2 focus-visible:outline-offset-4"
+                    className="group flex items-center gap-4 py-2 sm:gap-5 sm:py-3 focus-visible:outline-2 focus-visible:outline-offset-4"
                   >
-                    <span className={`grid size-16 shrink-0 place-items-center sm:size-20 ${theme.tile}`}>{it.icon}</span>
+                    <span className={`grid size-12 shrink-0 place-items-center sm:size-20 ${theme.tile}`}>{it.icon}</span>
                     <span>
                       <span className={`block leading-none transition-colors ${theme.link}`}>{it.label}</span>
-                      <span className={`mt-2 block text-sm ${theme.note}`}>{it.note}</span>
+                      <span className={`mt-1 block text-sm sm:mt-2 ${theme.note}`}>{it.note}</span>
                     </span>
                   </a>
                 </li>
@@ -111,7 +113,7 @@ export default function FullMenu({
             </ul>
           </nav>
 
-          <div className={`mt-10 flex flex-wrap items-center justify-between gap-4 text-sm ${theme.note}`}>
+          <div className={`mt-6 flex flex-wrap items-center justify-between gap-3 text-sm sm:mt-10 ${theme.note}`}>
             <span>Guided Royal Enfield tours in India, Nepal and Bhutan</span>
             <span className="flex gap-2">
               {["INR", "GBP", "USD", "EUR"].map((c) => (
