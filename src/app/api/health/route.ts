@@ -14,7 +14,9 @@ export async function GET() {
       await fn();
       return { ok: true };
     } catch (err) {
-      return { ok: false, error: err instanceof Error ? err.message : String(err) };
+      // Cloudinary rejects with { error: { message, http_code } } rather than an Error
+      const e = err as { message?: string; error?: { message?: string; http_code?: number } };
+      return { ok: false, error: e?.error?.message ?? e?.message ?? JSON.stringify(err) };
     }
   };
 
