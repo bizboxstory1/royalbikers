@@ -48,3 +48,6 @@ next-env.d.ts
 
 # internal notes (pricing, client info): keep out of the public repo
 PROJECT_BRIEF.md
+
+# env template is safe to commit
+!.env.example
