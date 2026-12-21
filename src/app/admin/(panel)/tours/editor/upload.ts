@@ -2,6 +2,7 @@
 
 import { signUpload } from "../actions";
 import type { TourImage } from "@/lib/tours/schema";
+export { thumb } from "@/lib/images";
 
 /** Uploads one file straight from the browser to Cloudinary, signed by our server. */
 export async function uploadImage(file: File, folder: "tours" | "itinerary" | "seo", onProgress?: (pct: number) => void): Promise<TourImage> {
@@ -37,6 +38,3 @@ export async function uploadImage(file: File, folder: "tours" | "itinerary" | "s
 }
 
 /** Smaller Cloudinary rendition for previews; other URLs pass through. */
-export function thumb(url: string, w = 480) {
-  return url.includes("res.cloudinary.com") ? url.replace("/upload/", `/upload/f_auto,q_auto,c_fill,w_${w}/`) : url;
-}

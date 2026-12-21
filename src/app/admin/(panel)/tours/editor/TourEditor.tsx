@@ -335,10 +335,10 @@ function Prices({ prices, onChange }: { prices: TourInput["prices"]; onChange: (
     <div className="grid gap-5">
       <Card title="Price per person" hint="Type the price for every currency you sell in. Leave a row empty to hide that option on the website.">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] border-separate border-spacing-y-2">
+          <table className="w-full min-w-[720px] table-fixed border-separate border-spacing-y-2">
             <thead>
               <tr className="text-left text-sm text-[#1C2226]/55">
-                <th className="font-semibold" />
+                <th className="w-56 font-semibold" />
                 {CURRENCIES.map((c) => (
                   <th key={c} className="px-1.5 font-semibold">
                     {c}
@@ -349,7 +349,7 @@ function Prices({ prices, onChange }: { prices: TourInput["prices"]; onChange: (
             <tbody>
               {rows.map((r) => (
                 <tr key={r.key}>
-                  <th className="pr-4 text-left align-middle">
+                  <th className="w-56 pr-4 text-left align-middle">
                     <span className="block font-bold">{r.label}</span>
                     <span className="block text-sm font-normal text-[#1C2226]/55">{r.hint}</span>
                   </th>

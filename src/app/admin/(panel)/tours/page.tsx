@@ -7,7 +7,7 @@ import { requireAdmin } from "@/lib/auth";
 import { adminListTours } from "@/lib/tours/data";
 import { DESTINATIONS } from "@/lib/tours/schema";
 import { display } from "../../ui";
-import { thumb } from "./editor/upload";
+import { thumb } from "@/lib/images";
 import DuplicateButton from "./DuplicateButton";
 
 export const metadata: Metadata = { title: "Tours" };
