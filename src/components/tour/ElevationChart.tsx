@@ -81,7 +81,7 @@ export default function ElevationChart({ line, stops = [], highlight, hoverIndex
           <line key={t} x1={0} x2={W} y1={data.y(t)} y2={data.y(t)} stroke={ink} strokeOpacity={0.08} vectorEffect="non-scaling-stroke" />
         ))}
         <path d={data.path()} fill={ink} fillOpacity={0.1} />
-        {highlight && <path d={data.path(highlight[0], highlight[1])} fill="#EF7F1A" fillOpacity={0.55} />}
+        {highlight && <path d={data.path(highlight[0], highlight[1])} fill="#1F6FEB" fillOpacity={0.5} />}
         {hov && <line x1={hov[0]} x2={hov[0]} y1={data.pad.t} y2={data.H - data.pad.b} stroke="#EF7F1A" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />}
       </svg>
       {data.ticks.map((t) => (

@@ -147,7 +147,7 @@ async function Tour({ params }: { params: Promise<{ slug: string }> }) {
       <BookingBar title={t.title} slug={t.slug} rider={t.prices.rider} available={available} next={nextText} />
 
       {/* ================= HERO ================= */}
-      <section id="tour-hero" className="relative flex min-h-[88svh] flex-col overflow-hidden bg-[#1C2226] text-white">
+      <section id="tour-hero" className="relative flex min-h-[78svh] flex-col overflow-hidden bg-[#1C2226] text-white sm:min-h-[88svh]">
         {t.hero && (
           <img
             src={cld(t.hero.url, "f_auto,q_auto,c_fill,g_auto,w_2000")}
@@ -173,8 +173,8 @@ async function Tour({ params }: { params: Promise<{ slug: string }> }) {
           <SiteMenu />
         </header>
 
-        <div className={`${wrap} relative z-10 mt-auto pb-8 sm:pb-12`}>
-          <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1 text-sm text-white/80">
+        <div className={`${wrap} relative z-10 mt-auto pb-6 sm:pb-12`}>
+          <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1 text-[13px] text-white/80 sm:mb-4 sm:text-sm">
             <a href="/design/home" className="hover:text-white">Home</a>
             <ChevronRight className="size-3.5" />
             <a href="/design/home" className="hover:text-white">Tours</a>
@@ -185,18 +185,18 @@ async function Tour({ params }: { params: Promise<{ slug: string }> }) {
               </>
             )}
           </nav>
-          <RePartnerBadge className="mb-5" />
-          <h1 className={`${display} max-w-5xl text-[clamp(3.2rem,8vw,7.5rem)] leading-[0.86]`}>{t.title}</h1>
-          {t.summary && <p className="mt-5 max-w-2xl text-lg text-white/90 sm:text-xl">{t.summary}</p>}
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <a href="#dates" className="rounded-full bg-[#EF7F1A] px-6 py-3.5 font-bold text-white transition hover:bg-[#d96f10]">
+          <RePartnerBadge className="mb-4 origin-left scale-[0.85] sm:mb-5 sm:scale-100" />
+          <h1 className={`${display} max-w-5xl text-[clamp(2.6rem,8vw,7.5rem)] leading-[0.86]`}>{t.title}</h1>
+          {t.summary && <p className="mt-3 max-w-2xl text-[15px] leading-snug text-white/90 sm:mt-5 sm:text-xl sm:leading-normal">{t.summary}</p>}
+          <div className="mt-5 flex items-center gap-2 sm:mt-7 sm:gap-3">
+            <a href="#dates" className="whitespace-nowrap rounded-full bg-[#EF7F1A] px-4 py-3 text-[15px] font-bold text-white transition hover:bg-[#d96f10] sm:px-6 sm:py-3.5 sm:text-base">
               See dates{available.length ? (
                 <>
                   {" "}from <PriceFrom prices={t.prices.rider} available={available} />
                 </>
               ) : null}
             </a>
-            <EnquireButton tour={t.slug} className="rounded-full bg-white/15 px-6 py-3.5 font-bold backdrop-blur transition hover:bg-white/25">
+            <EnquireButton tour={t.slug} className="whitespace-nowrap rounded-full bg-white/15 px-4 py-3 text-[15px] font-bold backdrop-blur transition hover:bg-white/25 sm:px-6 sm:py-3.5 sm:text-base">
               Ask a question
             </EnquireButton>
           </div>
@@ -204,12 +204,12 @@ async function Tour({ params }: { params: Promise<{ slug: string }> }) {
 
         {/* facts */}
         <dl className="relative z-10 border-t border-white/15 bg-black/35 backdrop-blur-md">
-          <div className={`${wrap} grid grid-cols-2 gap-x-6 gap-y-4 py-5 sm:grid-cols-3 lg:grid-cols-5`}>
+          <div className={`${wrap} grid grid-cols-3 gap-x-4 gap-y-3 py-4 sm:gap-x-6 sm:gap-y-4 sm:py-5 lg:grid-cols-5`}>
             {facts.map((f) => (
               <div key={f.k}>
-                <dt className="text-sm text-white/65">{f.k}</dt>
-                <dd className={`${display} text-3xl leading-none sm:text-4xl`}>{f.v}</dd>
-                {f.s && <dd className="mt-1 text-sm text-white/60">{f.s}</dd>}
+                <dt className="text-xs text-white/65 sm:text-sm">{f.k}</dt>
+                <dd className={`${display} text-[22px] leading-none sm:text-4xl`}>{f.v}</dd>
+                {f.s && <dd className="mt-0.5 text-xs text-white/60 sm:mt-1 sm:text-sm">{f.s}</dd>}
               </div>
             ))}
           </div>

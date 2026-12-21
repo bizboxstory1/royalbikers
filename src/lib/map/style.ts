@@ -11,6 +11,7 @@ export const MAP_COLORS = {
   ink: "#1C2226",
   route: "#EF7F1A",
   routeCasing: "#7B1E2A",
+  today: "#1F6FEB", // the day in view, so it stands apart from the orange ridden part
 };
 
 export const DEM_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";

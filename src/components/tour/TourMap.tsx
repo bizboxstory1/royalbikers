@@ -60,14 +60,16 @@ export default function TourMap({ line, stops, activeDay, hoverIndex, name, slug
       const m = mm;
       m.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
       m.on("load", () => {
+        // keep the map credits folded into the small "i" button so they do not cover the legend
+        box.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
         m.addSource("all", { type: "geojson", data: fc(lineFeature(line)) });
         m.addSource("done", { type: "geojson", data: fc() });
         m.addSource("day", { type: "geojson", data: fc() });
         m.addSource("hover", { type: "geojson", data: fc() });
         m.addLayer({ id: "all", type: "line", source: "all", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": MAP_COLORS.routeCasing, "line-opacity": 0.7, "line-width": 3, "line-dasharray": [1.2, 1.4] } });
         m.addLayer({ id: "done", type: "line", source: "done", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": MAP_COLORS.route, "line-width": 3.5, "line-opacity": 0.75 } });
-        m.addLayer({ id: "day-casing", type: "line", source: "day", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": MAP_COLORS.routeCasing, "line-width": 9 } });
-        m.addLayer({ id: "day", type: "line", source: "day", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": MAP_COLORS.route, "line-width": 5 } });
+        m.addLayer({ id: "day-casing", type: "line", source: "day", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 10 } });
+        m.addLayer({ id: "day", type: "line", source: "day", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": MAP_COLORS.today, "line-width": 5.5 } });
         m.addLayer({ id: "hover", type: "circle", source: "hover", paint: { "circle-radius": 7, "circle-color": MAP_COLORS.route, "circle-stroke-color": "#fff", "circle-stroke-width": 2.5 } });
 
         // places: one marker per name, passes and lakes labelled with their height
@@ -159,6 +161,14 @@ export default function TourMap({ line, stops, activeDay, hoverIndex, name, slug
     <div className="relative size-full overflow-hidden rounded-[1.25rem] bg-[#E4E7E5]">
       {/* inline position: the map library's own CSS would override a class here */}
       <div ref={box} style={{ position: "absolute", inset: 0 }} />
+      {/* what the three line styles mean */}
+      {activeDay != null && (
+        <ul style={{ position: "absolute", top: "auto", bottom: 10, left: 12 }} className="pointer-events-none z-10 max-w-[calc(100%-4rem)] flex flex-wrap gap-x-3 gap-y-1 rounded-xl bg-white/90 px-3 py-2 text-xs font-semibold text-[#1C2226] shadow-sm backdrop-blur">
+          <li className="flex items-center gap-1.5"><span className="h-1 w-5 rounded-full" style={{ background: MAP_COLORS.route }} />Ridden</li>
+          <li className="flex items-center gap-1.5"><span className="h-1.5 w-5 rounded-full" style={{ background: MAP_COLORS.today }} />Day {activeDay}</li>
+          <li className="flex items-center gap-1.5"><span className="w-5 border-t-2 border-dashed" style={{ borderColor: MAP_COLORS.routeCasing }} />Still to ride</li>
+        </ul>
+      )}
       <div className="absolute left-3 top-3 z-10 flex flex-wrap gap-2">
         <button type="button" className={btn} onClick={() => map.current?.fitBounds(bounds(line)!, { padding: 50, duration: reduce ? 0 : 1000, pitch: is3d ? 55 : 0 })}>
           <RouteIcon className="size-4" /> Whole route
