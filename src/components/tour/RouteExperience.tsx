@@ -34,7 +34,7 @@ export default function RouteExperience({ days, line, stops, name, slug }: { day
         const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
         if (hit) setActive(Number(hit.target.getAttribute("data-day")));
       },
-      { rootMargin: window.innerWidth < 1024 ? "-66% 0px -30% 0px" : "-45% 0px -50% 0px" },
+      { rootMargin: window.innerWidth < 1024 ? "-60% 0px -36% 0px" : "-45% 0px -50% 0px" },
     );
     items.forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -47,7 +47,7 @@ export default function RouteExperience({ days, line, stops, name, slug }: { day
       {/* sticky map: top of the screen on phones, right column on desktop */}
       {hasMap && (
         <div className="sticky top-14 z-20 -mx-4 mb-6 bg-[#E4E7E5] px-4 pb-2 pt-2 sm:-mx-8 sm:px-8 lg:order-2 lg:top-16 lg:mx-0 lg:mb-0 lg:h-[calc(100svh-5rem)] lg:self-start lg:bg-transparent lg:px-0 lg:py-4">
-          <div className="flex h-[52svh] flex-col gap-2 lg:h-full lg:gap-3">
+          <div className="flex h-[46svh] flex-col gap-2 lg:h-full lg:gap-3">
             <div className="min-h-0 flex-1">
               <TourMap line={line} stops={stops} activeDay={active} hoverIndex={hover} name={name} slug={slug} />
             </div>
@@ -72,25 +72,28 @@ export default function RouteExperience({ days, line, stops, name, slug }: { day
             <li
               key={n}
               data-day={n}
-              className={`scroll-mt-[60svh] rounded-[1.5rem] p-5 transition duration-500 sm:p-7 lg:scroll-mt-24 ${on ? "bg-white shadow-[0_20px_50px_-30px_rgba(28,34,38,.45)]" : "bg-white/55"} ${d.restDay ? "" : ""}`}
+              className={`scroll-mt-[54svh] rounded-[1.5rem] p-4 transition duration-500 sm:p-7 lg:scroll-mt-24 ${on ? "bg-white shadow-[0_20px_50px_-30px_rgba(28,34,38,.45)]" : "bg-white/55"} ${d.restDay ? "" : ""}`}
             >
-              <div className="flex items-start gap-4 sm:gap-5">
-                <span className={`${display} w-12 shrink-0 text-right text-6xl leading-[0.8] tabular-nums transition-colors sm:w-14 sm:text-7xl ${on ? "text-[#EF7F1A]" : "text-[#1C2226]/20"}`} aria-hidden>
+              {/* phones: the number sits beside the title and the text below uses the full width */}
+              <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 sm:gap-x-5">
+                <span className={`${display} text-right text-5xl leading-[0.8] tabular-nums transition-colors sm:row-span-2 sm:w-14 sm:text-7xl ${on ? "text-[#EF7F1A]" : "text-[#1C2226]/20"}`} aria-hidden>
                   {n}
                 </span>
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0">
                   <p className="text-sm font-semibold text-[#1C2226]/55">
                     Day {n}
                     {d.restDay && <span className="ml-2 rounded-full bg-[#1E3B34]/10 px-2 py-0.5 text-xs font-bold text-[#1E3B34]">Easy day</span>}
                   </p>
-                  <h3 className={`${display} mt-0.5 text-3xl leading-[0.95] sm:text-4xl`}>{d.title}</h3>
+                  <h3 className={`${display} mt-0.5 text-[26px] leading-[0.95] sm:text-4xl`}>{d.title}</h3>
+                </div>
+                <div className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2">
                   {route.length === 2 && route[0] !== route[1] && (
-                    <p className="mt-2 font-semibold">
+                    <p className="mt-2 text-[15px] font-semibold sm:text-base">
                       {route[0]} <span className="text-[#EF7F1A]">→</span> {route[1]}
                     </p>
                   )}
                   {(d.distanceKm || d.rideHours || d.highPoint) && (
-                    <ul className="mt-3 flex flex-wrap gap-2 text-sm">
+                    <ul className="mt-2.5 flex flex-wrap gap-1.5 text-[13px] sm:mt-3 sm:gap-2 sm:text-sm">
                       {d.distanceKm ? (
                         <li className="flex items-center gap-1.5 rounded-full bg-[#1C2226]/[0.06] px-3 py-1">
                           <RouteIcon className="size-3.5" /> {d.distanceKm} km
@@ -109,7 +112,7 @@ export default function RouteExperience({ days, line, stops, name, slug }: { day
                       ) : null}
                     </ul>
                   )}
-                  {d.description && <div className="rb-prose mt-4 text-[15.5px] text-[#1C2226]/85" dangerouslySetInnerHTML={{ __html: d.description }} />}
+                  {d.description && <div className="rb-prose mt-3 text-[15px] text-[#1C2226]/85 sm:mt-4 sm:text-[15.5px]" dangerouslySetInnerHTML={{ __html: d.description }} />}
                   {d.photos.length > 0 && (
                     <div className="mt-4 flex gap-2 overflow-x-auto [scrollbar-width:none]">
                       {d.photos.map((p, k) => (
@@ -118,7 +121,7 @@ export default function RouteExperience({ days, line, stops, name, slug }: { day
                     </div>
                   )}
                   {(d.overnight || mealText(d.meals)) && (
-                    <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 border-t border-[#1C2226]/10 pt-3 text-sm text-[#1C2226]/70">
+                    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 border-t border-[#1C2226]/10 pt-3 text-[13px] text-[#1C2226]/70 sm:mt-4 sm:text-sm">
                       {d.overnight && (
                         <span className="flex items-center gap-1.5">
                           {d.stay === "camp" ? <Tent className="size-4" /> : <BedDouble className="size-4" />}
