@@ -1,0 +1,128 @@
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+import { connectDB } from "@/lib/db";
+import { Tour } from "@/models/Tour";
+import { Category } from "@/models/Category";
+import { Departure } from "@/models/Departure";
+import { tourSchema, type TourInput } from "./schema";
+
+export type TourRecord = TourInput & { id: string; updatedAt: string };
+export type CategoryRecord = { id: string; name: string; slug: string; description: string; order: number };
+export type PublicDeparture = { id: string; startDate: string; endDate: string; seatsLeft: number; status: string; note: string };
+
+const day = (d: Date | string) => new Date(d).toISOString().slice(0, 10);
+
+/* Mongo document → plain, validated object that is safe to pass to the browser */
+function toRecord(doc: Record<string, unknown>, departures: unknown[] = []): TourRecord {
+  const plain = JSON.parse(JSON.stringify(doc));
+  const parsed = tourSchema.parse({
+    ...plain,
+    categories: (plain.categories ?? []).map(String),
+    departures: (departures as Record<string, unknown>[]).map((d) => ({
+      _id: String(d._id),
+      startDate: day(d.startDate as Date),
+      endDate: day(d.endDate as Date),
+      totalSeats: d.totalSeats,
+      bookedSeats: d.bookedSeats,
+      status: d.status,
+      note: d.note ?? "",
+    })),
+  });
+  return { ...parsed, id: String(plain._id), updatedAt: plain.updatedAt ?? "" };
+}
+
+/* ---------- public, cached (cleared from the admin on save) ---------- */
+
+export async function getPublishedTour(slug: string): Promise<TourRecord | null> {
+  "use cache";
+  cacheTag("tours", `tour-${slug}`);
+  cacheLife("hours"); // admin saves clear it at once; hourly refresh drops dates that have passed
+  await connectDB();
+  const doc = await Tour.findOne({ slug, status: "published" }).lean();
+  if (!doc) return null;
+  const deps = await Departure.find({ tour: doc._id, status: { $ne: "cancelled" }, startDate: { $gte: new Date(Date.now() - 864e5) } })
+    .sort({ startDate: 1 })
+    .lean();
+  return toRecord(doc as unknown as Record<string, unknown>, deps);
+}
+
+export async function listPublishedTours(): Promise<TourRecord[]> {
+  "use cache";
+  cacheTag("tours");
+  cacheLife("max");
+  await connectDB();
+  const docs = await Tour.find({ status: "published" }).sort({ order: 1, createdAt: 1 }).lean();
+  return docs.map((d) => toRecord(d as unknown as Record<string, unknown>));
+}
+
+export async function listPublishedSlugs(): Promise<string[]> {
+  try {
+    return (await listPublishedTours()).map((t) => t.slug);
+  } catch {
+    return [];
+  }
+}
+
+export async function listCategoriesCached(): Promise<CategoryRecord[]> {
+  "use cache";
+  cacheTag("categories");
+  cacheLife("max");
+  return listCategories();
+}
+
+/* ---------- admin, always fresh ---------- */
+
+export async function listCategories(): Promise<CategoryRecord[]> {
+  await connectDB();
+  const docs = await Category.find().sort({ order: 1, name: 1 }).lean();
+  return docs.map((c) => ({ id: String(c._id), name: c.name, slug: c.slug, description: c.description ?? "", order: c.order ?? 0 }));
+}
+
+export async function adminListTours() {
+  await connectDB();
+  const [docs, counts] = await Promise.all([
+    Tour.find().sort({ order: 1, createdAt: 1 }).select("title slug status featured destination nights hero updatedAt").lean(),
+    Departure.aggregate<{ _id: unknown; n: number }>([{ $match: { startDate: { $gte: new Date() } } }, { $group: { _id: "$tour", n: { $sum: 1 } } }]),
+  ]);
+  const upcoming = new Map(counts.map((c) => [String(c._id), c.n]));
+  return docs.map((d) => ({
+    id: String(d._id),
+    title: d.title,
+    slug: d.slug,
+    status: d.status,
+    featured: Boolean(d.featured),
+    destination: d.destination ?? "",
+    nights: d.nights ?? 0,
+    hero: d.hero?.url ?? "",
+    updatedAt: d.updatedAt ? new Date(d.updatedAt).toISOString() : "",
+    upcoming: upcoming.get(String(d._id)) ?? 0,
+  }));
+}
+
+export async function adminGetTour(id: string): Promise<TourRecord | null> {
+  await connectDB();
+  if (!/^[a-f0-9]{24}$/.test(id)) return null;
+  const doc = await Tour.findById(id).lean();
+  if (!doc) return null;
+  const deps = await Departure.find({ tour: doc._id }).sort({ startDate: 1 }).lean();
+  return toRecord(doc as unknown as Record<string, unknown>, deps);
+}
+
+/** Old website links → new tour pages, from each tour's SEO "old links". */
+export const normalizePath = (p: string) => {
+  try {
+    p = new URL(p, "https://x").pathname;
+  } catch {}
+  return p.toLowerCase().replace(/\/+$/, "") || "/";
+};
+
+export async function getRedirects(): Promise<Record<string, string>> {
+  "use cache";
+  cacheTag("tours");
+  cacheLife("max");
+  await connectDB();
+  const docs = await Tour.find({ status: "published", "seo.oldUrls.0": { $exists: true } }).select("slug seo.oldUrls").lean();
+  const map: Record<string, string> = {};
+  for (const d of docs) for (const u of d.seo?.oldUrls ?? []) map[normalizePath(u)] = `/tours/${d.slug}`;
+  return map;
+}

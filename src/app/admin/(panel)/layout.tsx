@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
+import { Suspense } from "react";
 import { ExternalLink, LogOut } from "lucide-react";
 import Nav from "../AdminNav";
 import { logout } from "../actions";
@@ -24,7 +25,7 @@ export default function AdminPanel({ children }: { children: React.ReactNode }) 
           <img src="/brand/logo.png" alt="Royal Bikers admin" className="h-10 w-auto" />
         </Link>
         <div className="flex-1 overflow-y-auto">
-          <Nav variant="side" />
+          <Suspense><Nav variant="side" /></Suspense>
         </div>
         <div className="mt-4 grid gap-1 border-t border-white/10 pt-4">
           <a href="/" target="_blank" className="flex items-center gap-3 rounded-xl px-3 py-2.5 font-semibold text-white/70 transition hover:bg-white/10 hover:text-white">
@@ -42,7 +43,7 @@ export default function AdminPanel({ children }: { children: React.ReactNode }) 
           </Link>
           <SignOut compact />
         </div>
-        <Nav variant="top" />
+        <Suspense><Nav variant="top" /></Suspense>
       </header>
 
       <main className="min-w-0 px-4 py-8 sm:px-8 lg:px-12 lg:py-10">{children}</main>

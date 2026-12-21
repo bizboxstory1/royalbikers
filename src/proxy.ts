@@ -1,9 +1,22 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/session";
 
+/* Old WordPress links: send them to the new tour page, set by the admin under SEO → old links. */
+async function oldLink(request: NextRequest) {
+  try {
+    const map = (await fetch(new URL("/api/redirects", request.url)).then((r) => r.json())) as Record<string, string>;
+    const key = request.nextUrl.pathname.toLowerCase().replace(/\/+$/, "");
+    const to = map[key];
+    if (to) return NextResponse.redirect(new URL(to, request.url), 308);
+  } catch {}
+  return NextResponse.next();
+}
+
 /* Quick login check before any /admin page loads. Server Actions check again with requireAdmin(). */
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+  if (!pathname.startsWith("/admin")) return oldLink(request);
+
   const signedIn = Boolean(await verifySessionToken(request.cookies.get(SESSION_COOKIE)?.value).catch(() => null));
   const onLogin = pathname === "/admin/login";
 
@@ -16,4 +29,4 @@ export async function proxy(request: NextRequest) {
   return NextResponse.next();
 }
 
-export const config = { matcher: ["/admin", "/admin/:path*"] };
+export const config = { matcher: ["/admin", "/admin/:path*", "/upcoming-tours/:path*"] };

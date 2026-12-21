@@ -22,7 +22,18 @@ export type FloatingLook = "trail" | "livery" | "survey" | "night";
 /* ======================= floating buttons ======================= */
 export function FloatingActions({ look }: { look: FloatingLook }) {
   const [open, setOpen] = useState(false);
+  const [tour, setTour] = useState("");
   const enquire = () => setOpen(true);
+
+  // any button on the page can open the enquiry form: window.dispatchEvent(new CustomEvent("rb:enquire", { detail: { tour: "slug" } }))
+  useEffect(() => {
+    const fn = (e: Event) => {
+      setTour((e as CustomEvent<{ tour?: string }>).detail?.tour ?? "");
+      setOpen(true);
+    };
+    window.addEventListener("rb:enquire", fn);
+    return () => window.removeEventListener("rb:enquire", fn);
+  }, []);
 
   return (
     <>
@@ -105,7 +116,7 @@ export function FloatingActions({ look }: { look: FloatingLook }) {
         </>
       )}
 
-      <EnquiryDialog open={open} onClose={() => setOpen(false)} look={look} />
+      <EnquiryDialog key={tour} tour={tour} open={open} onClose={() => setOpen(false)} look={look} />
     </>
   );
 }
@@ -162,7 +173,7 @@ const accents: Record<FloatingLook, { btn: string; ring: string }> = {
   night: { btn: "bg-[#EF7F1A] text-black", ring: "focus:ring-[#EF7F1A]" },
 };
 
-function EnquiryDialog({ open, onClose, look }: { open: boolean; onClose: () => void; look: FloatingLook }) {
+function EnquiryDialog({ open, onClose, look, tour = "" }: { open: boolean; onClose: () => void; look: FloatingLook; tour?: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [sent, setSent] = useState<string | null>(null);
   const [riders, setRiders] = useState(1);
@@ -270,7 +281,7 @@ function EnquiryDialog({ open, onClose, look }: { open: boolean; onClose: () => 
                 </div>
                 <label>
                   <span className={label}>Tour</span>
-                  <select name="tour" className={field} defaultValue="">
+                  <select name="tour" className={field} defaultValue={tour}>
                     <option value="">Not sure yet</option>
                     {homeTours.map((t) => (
                       <option key={t.slug} value={t.slug}>
