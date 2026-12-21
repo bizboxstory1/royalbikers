@@ -23,12 +23,25 @@ type Props = {
 const fc = (features: GeoJSON.Feature[] = []): GeoJSON.FeatureCollection => ({ type: "FeatureCollection", features });
 const lineFeature = (pts: Pt[]): GeoJSON.Feature[] => (pts.length > 1 ? [{ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: pts.map((p) => [p[0], p[1]]) } }] : []);
 
+/* mountains in 3D: terrain plus a tilted camera */
+function applyTerrain(m: MLMap, on: boolean, instant: boolean) {
+  if (on) {
+    if (!m.getSource("terrain")) m.addSource("terrain", { type: "raster-dem", tiles: [DEM_URL], encoding: "terrarium", tileSize: 256, maxzoom: 13 });
+    m.setTerrain({ source: "terrain", exaggeration: 1.5 });
+    m.easeTo({ pitch: 55, bearing: -12, duration: instant ? 0 : 1600 });
+  } else {
+    m.setTerrain(null);
+    m.easeTo({ pitch: 0, bearing: 0, duration: instant ? 0 : 800 });
+  }
+}
+
 export default function TourMap({ line, stops, activeDay, hoverIndex, name, slug }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MLMap | null>(null);
   const bike = useRef<maplibregl.Marker | null>(null);
   const [ready, setReady] = useState(false);
   const [is3d, setIs3d] = useState(false);
+  const is3dRef = useRef(false);
   const segs = useMemo(() => daySegments(line, stops), [line, stops]);
   const reduce = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -86,16 +99,22 @@ export default function TourMap({ line, stops, activeDay, hoverIndex, name, slug
               : s.kind === "lake"
                 ? `<span class="block size-3 rounded-full bg-[#3E7C8C] ring-2 ring-white"></span>`
                 : `<span class="block size-2.5 rounded-full bg-[#1C2226] ring-2 ring-white"></span>`) +
-            `<span class="whitespace-nowrap rounded-md bg-white/90 px-1.5 py-0.5 text-[11px] font-semibold leading-tight text-[#1C2226] shadow-sm">${s.name}${big && s.altitudeFt ? `<span class="block text-[10px] font-normal text-[#1C2226]/60">${s.altitudeFt.toLocaleString("en-GB")} ft</span>` : ""}</span>`;
+            `<span class="${big ? "" : "max-sm:hidden "}whitespace-nowrap rounded bg-white/90 px-1 py-px text-[9px] font-semibold leading-tight text-[#1C2226] shadow-sm sm:rounded-md sm:px-1.5 sm:py-0.5 sm:text-[11px]">${s.name}${big && s.altitudeFt ? `<span class="hidden text-[10px] font-normal text-[#1C2226]/60 sm:block">${s.altitudeFt.toLocaleString("en-GB")} ft</span>` : ""}</span>`;
           new maplibregl.Marker({ element: el, anchor: "left", offset: [-6, 0] }).setLngLat([s.lng, s.lat]).addTo(m);
         }
 
         const b = document.createElement("div");
-        b.className = "grid size-9 place-items-center rounded-full bg-[#EF7F1A] shadow-lg ring-[3px] ring-white";
-        b.innerHTML = `<img src="/brand/moto-icon.png" alt="" class="size-6 object-contain brightness-0 invert" />`;
+        b.className = "grid size-7 place-items-center rounded-full bg-[#EF7F1A] shadow-lg ring-[3px] ring-white sm:size-9";
+        b.innerHTML = `<img src="/brand/moto-icon.png" alt="" class="size-5 object-contain brightness-0 invert sm:size-6" />`;
         bike.current = new maplibregl.Marker({ element: b }).setLngLat([line[0][0], line[0][1]]).addTo(m);
 
         map.current = m;
+        // big screens open in 3D; phones stay flat (lighter, and easier to read on a small map)
+        if (window.innerWidth >= 1024) {
+          applyTerrain(m, true, true);
+          is3dRef.current = true;
+          setIs3d(true);
+        }
         setReady(true);
       });
     });
@@ -119,8 +138,8 @@ export default function TourMap({ line, stops, activeDay, hoverIndex, name, slug
 
     const f = focusFor(activeDay);
     const pad = window.innerWidth < 1024 ? 40 : 70;
-    if (f.b) m.fitBounds(f.b, { padding: pad, maxZoom: 10, duration: reduce ? 0 : 1400, pitch: is3d ? 55 : 0 });
-    else if (f.c) m.easeTo({ center: f.c, zoom: 10, duration: reduce ? 0 : 1400, pitch: is3d ? 55 : 0 });
+    if (f.b) m.fitBounds(f.b, { padding: pad, maxZoom: 10, duration: reduce ? 0 : 1400, pitch: is3dRef.current ? 50 : 0, bearing: is3dRef.current ? -12 : 0 });
+    else if (f.c) m.easeTo({ center: f.c, zoom: 10, duration: reduce ? 0 : 1400, pitch: is3dRef.current ? 50 : 0, bearing: is3dRef.current ? -12 : 0 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, activeDay, segs, line]);
 
@@ -134,17 +153,14 @@ export default function TourMap({ line, stops, activeDay, hoverIndex, name, slug
 
   const toggle3d = () => {
     const m = map.current;
-    if (!m) return;
-    if (!is3d) {
-      if (!m.getSource("terrain")) m.addSource("terrain", { type: "raster-dem", tiles: [DEM_URL], encoding: "terrarium", tileSize: 256, maxzoom: 13 });
-      m.setTerrain({ source: "terrain", exaggeration: 1.4 });
-      m.easeTo({ pitch: 60, bearing: -15, duration: reduce ? 0 : 1200 });
-    } else {
-      m.setTerrain(null);
-      m.easeTo({ pitch: 0, bearing: 0, duration: reduce ? 0 : 800 });
-    }
-    setIs3d(!is3d);
+    if (m) set3d(m, !is3dRef.current, reduce);
   };
+
+  function set3d(m: MLMap, on: boolean, instant: boolean) {
+    applyTerrain(m, on, instant);
+    is3dRef.current = on;
+    setIs3d(on);
+  }
 
   const download = () => {
     const blob = new Blob([toGPX(name, line, stops)], { type: "application/gpx+xml" });

@@ -2,7 +2,11 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { A11y, EffectCoverflow, Keyboard, Navigation } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/effect-coverflow";
 import type { Money, TourImage } from "@/lib/tours/schema";
 
 /* ---------------- currency (remembered on this device) ---------------- */
@@ -232,24 +236,44 @@ export function Gallery({ images }: { images: TourImage[] }) {
     return () => window.removeEventListener("keydown", fn);
   }, [open, go]);
 
-  const shown = images.slice(0, 8); // fills three rows: one big photo, four small, then a wide one and two small
+  const arrow = "grid size-12 place-items-center rounded-full border border-[#1C2226]/25 transition hover:bg-[#1C2226] hover:text-white";
   return (
     <>
-      <ul className="grid auto-rows-[9rem] grid-cols-2 gap-2 sm:auto-rows-[12rem] sm:grid-cols-4 sm:gap-3">
-        {shown.map((img, i) => (
-          <li key={i} className={i === 0 ? "col-span-2 row-span-2" : i === 5 ? "sm:col-span-2" : ""}>
-            <button type="button" onClick={() => setOpen(i)} className="group relative block size-full overflow-hidden rounded-2xl bg-[#1C2226]/10" aria-label={`Open photo: ${img.alt}`}>
-              <img src={cld(img.url, i === 0 ? 1100 : 600)} alt={img.alt} loading="lazy" className="size-full object-cover transition duration-700 group-hover:scale-[1.04]" />
-              {i === shown.length - 1 && images.length > shown.length && (
-                <span className="absolute inset-0 grid place-items-center bg-black/50 text-lg font-bold text-white">+{images.length - shown.length} more</span>
-              )}
+      {/* 3D coverflow: the photo in the middle comes forward, the ones beside it turn away */}
+      <div className="mb-6 flex items-center justify-end gap-2">
+        <button type="button" onClick={() => setOpen(0)} className="mr-auto flex items-center gap-2 font-bold underline-offset-4 hover:underline">
+          <Expand className="size-4" /> See all {images.length} photos
+        </button>
+        <button type="button" className={`rb-gal-prev ${arrow}`} aria-label="Previous photo">
+          <ArrowLeft className="size-5" />
+        </button>
+        <button type="button" className={`rb-gal-next ${arrow}`} aria-label="Next photo">
+          <ArrowRight className="size-5" />
+        </button>
+      </div>
+      <Swiper
+        modules={[EffectCoverflow, Keyboard, Navigation, A11y]}
+        effect="coverflow"
+        coverflowEffect={{ rotate: 32, stretch: 0, depth: 260, modifier: 1, slideShadows: false }}
+        centeredSlides
+        loop={images.length > 4}
+        grabCursor
+        slidesPerView={1.3}
+        spaceBetween={12}
+        breakpoints={{ 640: { slidesPerView: 2 }, 1024: { slidesPerView: 2.6 } }}
+        keyboard={{ enabled: true }}
+        navigation={{ prevEl: ".rb-gal-prev", nextEl: ".rb-gal-next" }}
+        className="!overflow-visible"
+      >
+        {images.map((img, i) => (
+          <SwiperSlide key={i}>
+            <button type="button" onClick={() => setOpen(i)} className="group relative block aspect-[4/3] w-full overflow-hidden rounded-3xl bg-[#1C2226]/10 shadow-[0_30px_60px_-35px_rgba(28,34,38,.7)]" aria-label={`Open photo: ${img.alt}`}>
+              <img src={cld(img.url, 1100)} alt={img.alt} loading="lazy" className="size-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 pt-10 text-left text-sm font-medium text-white opacity-0 transition group-hover:opacity-100">{img.alt}</span>
             </button>
-          </li>
+          </SwiperSlide>
         ))}
-      </ul>
-      <button type="button" onClick={() => setOpen(0)} className="mt-4 flex items-center gap-2 font-bold underline-offset-4 hover:underline">
-        <Expand className="size-4" /> See all {images.length} photos
-      </button>
+      </Swiper>
 
       <dialog ref={dlg} onClose={() => setOpen(null)} className="m-0 size-full max-h-none max-w-none bg-black/95 p-0 text-white backdrop:bg-black">
         {open != null && (
@@ -276,5 +300,40 @@ export function Gallery({ images }: { images: TourImage[] }) {
         )}
       </dialog>
     </>
+  );
+}
+
+/* ---------------- hero depth: layers move at different speeds as you scroll ---------------- */
+
+/**
+ * Moves its children by `speed` × scroll while the hero is on screen.
+ * The photo uses a slow speed and the text a faster one, so they separate like layers.
+ */
+export function Depth({ speed, fade = false, className = "", children }: { speed: number; fade?: boolean; className?: string; children: React.ReactNode }) {
+  const el = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = el.current;
+    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const draw = () => {
+      raf = 0;
+      const y = Math.min(window.scrollY, window.innerHeight);
+      node.style.transform = `translate3d(0, ${(y * speed).toFixed(1)}px, 0)`;
+      if (fade) node.style.opacity = String(Math.max(0, 1 - y / (window.innerHeight * 0.6)));
+    };
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(draw);
+    };
+    draw();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", on);
+      cancelAnimationFrame(raf);
+    };
+  }, [speed, fade]);
+  return (
+    <div ref={el} className={`will-change-transform ${className}`}>
+      {children}
+    </div>
   );
 }

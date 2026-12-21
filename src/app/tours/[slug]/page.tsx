@@ -7,7 +7,7 @@ import { Check, ChevronRight, Minus } from "lucide-react";
 import SiteMenu from "@/components/design/SiteMenu";
 import { RePartnerBadge, SiteFooter } from "@/components/design/Brand";
 import RouteExperience from "@/components/tour/RouteExperience";
-import { BookingBar, CurrencySwitch, Dates, EnquireButton, Gallery, PriceFrom, PriceTable, type Cur } from "@/components/tour/TourClient";
+import { BookingBar, CurrencySwitch, Dates, Depth, EnquireButton, Gallery, PriceFrom, PriceTable, type Cur } from "@/components/tour/TourClient";
 import { getPublishedTour, listCategoriesCached, listPublishedSlugs, listPublishedTours } from "@/lib/tours/data";
 import { CURRENCIES, DESTINATIONS, MONTHS } from "@/lib/tours/schema";
 import type { Pt } from "@/lib/map/route";
@@ -149,14 +149,16 @@ async function Tour({ params }: { params: Promise<{ slug: string }> }) {
       {/* ================= HERO ================= */}
       <section id="tour-hero" className="relative flex min-h-[78svh] flex-col overflow-hidden bg-[#1C2226] text-white sm:min-h-[88svh]">
         {t.hero && (
+          <Depth speed={0.35} className="absolute inset-0">
           <img
             src={cld(t.hero.url, "f_auto,q_auto,c_fill,g_auto,w_2000")}
             srcSet={[800, 1400, 2000].map((w) => `${cld(t.hero!.url, `f_auto,q_auto,c_fill,g_auto,w_${w}`)} ${w}w`).join(", ")}
             sizes="100vw"
             alt={t.hero.alt}
-            className="absolute inset-0 size-full object-cover"
+            className="absolute inset-0 size-full scale-110 object-cover"
             fetchPriority="high"
           />
+          </Depth>
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/10 to-black/80" />
 
@@ -173,7 +175,7 @@ async function Tour({ params }: { params: Promise<{ slug: string }> }) {
           <SiteMenu />
         </header>
 
-        <div className={`${wrap} relative z-10 mt-auto pb-6 sm:pb-12`}>
+        <Depth speed={-0.12} fade className={`${wrap} relative z-10 mt-auto pb-6 sm:pb-12`}>
           <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1 text-[13px] text-white/80 sm:mb-4 sm:text-sm">
             <a href="/design/home" className="hover:text-white">Home</a>
             <ChevronRight className="size-3.5" />
@@ -200,7 +202,7 @@ async function Tour({ params }: { params: Promise<{ slug: string }> }) {
               Ask a question
             </EnquireButton>
           </div>
-        </div>
+        </Depth>
 
         {/* facts */}
         <dl className="relative z-10 border-t border-white/15 bg-black/35 backdrop-blur-md">
@@ -325,7 +327,7 @@ async function Tour({ params }: { params: Promise<{ slug: string }> }) {
 
       {/* ================= GALLERY ================= */}
       {photos.length > 1 && (
-        <section className={`${wrap} pb-16 sm:pb-24`}>
+        <section className={`${wrap} overflow-x-clip pb-16 sm:pb-24`}>
           <h2 className={`${display} mb-8 text-5xl leading-[0.9] sm:text-6xl`}>From the road</h2>
           <Gallery images={photos} />
         </section>
