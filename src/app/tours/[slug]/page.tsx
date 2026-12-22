@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Saira } from "next/font/google";
@@ -8,8 +9,9 @@ import SiteMenu from "@/components/design/SiteMenu";
 import { RePartnerBadge, SiteFooter } from "@/components/design/Brand";
 import RouteExperience from "@/components/tour/RouteExperience";
 import { BookingBar, CurrencySwitch, Dates, Depth, EnquireButton, Gallery, PriceFrom, PriceTable, type Cur } from "@/components/tour/TourClient";
-import { getPublishedTour, listCategoriesCached, listPublishedSlugs, listPublishedTours } from "@/lib/tours/data";
-import { CURRENCIES, DESTINATIONS, MONTHS } from "@/lib/tours/schema";
+import { getPublishedTour, getTourCards, listCategoriesCached, listPublishedSlugs, listPublishedTours } from "@/lib/tours/data";
+import { CURRENCIES, DESTINATIONS } from "@/lib/tours/schema";
+import { monthsText, withSamples } from "@/lib/tours/cards";
 import type { Pt } from "@/lib/map/route";
 
 const saira = Saira({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"] });
@@ -19,11 +21,6 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://royalbikers.com";
 
 const cld = (url: string, t: string) => (url.includes("res.cloudinary.com") ? url.replace("/upload/", `/upload/${t}/`) : url);
 const strip = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-const monthsText = (m: number[]) => {
-  if (!m.length) return "";
-  const contiguous = m.every((v, i) => i === 0 || v === m[i - 1] + 1);
-  return contiguous && m.length > 2 ? `${MONTHS[m[0] - 1]} to ${MONTHS[m.at(-1)! - 1]}` : m.map((x) => MONTHS[x - 1]).join(", ");
-};
 
 export async function generateStaticParams() {
   const slugs = await listPublishedSlugs();
@@ -77,7 +74,11 @@ async function Tour({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const t = await getPublishedTour(slug).catch(() => null);
   if (!t) notFound();
-  const [all, cats] = await Promise.all([listPublishedTours().catch(() => []), listCategoriesCached().catch(() => [])]);
+  const [all, cats, cards] = await Promise.all([
+    listPublishedTours().catch(() => []),
+    listCategoriesCached().catch(() => []),
+    getTourCards().catch(() => ({ tours: [] })),
+  ]);
 
   const available = CURRENCIES.filter((c) => t.prices.rider[c] != null) as Cur[];
   // past and cancelled dates are already left out by getPublishedTour
@@ -167,7 +168,7 @@ async function Tour({ params }: { params: Promise<{ slug: string }> }) {
             <img src="/brand/logo.png" alt="Royal Bikers" className="h-10 w-auto sm:h-12" />
           </a>
           <nav className="hidden items-center gap-7 font-semibold lg:flex" aria-label="Main">
-            <a href="/design/home" className="hover:text-[#F4B223]">Tours</a>
+            <Link href="/tours" className="hover:text-[#F4B223]">Tours</Link>
             <a href="#dates" className="hover:text-[#F4B223]">Dates</a>
             <a href="/design/home" className="hover:text-[#F4B223]">Track my tour</a>
             <a href="/design/home" className="hover:text-[#F4B223]">About</a>
@@ -179,7 +180,7 @@ async function Tour({ params }: { params: Promise<{ slug: string }> }) {
           <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1 text-[13px] text-white/80 sm:mb-4 sm:text-sm">
             <a href="/design/home" className="hover:text-white">Home</a>
             <ChevronRight className="size-3.5" />
-            <a href="/design/home" className="hover:text-white">Tours</a>
+            <Link href="/tours" className="hover:text-white">Tours</Link>
             {dest && (
               <>
                 <ChevronRight className="size-3.5" />
@@ -377,7 +378,7 @@ async function Tour({ params }: { params: Promise<{ slug: string }> }) {
         </section>
       )}
 
-      <SiteFooter font={display} />
+      <SiteFooter font={display} tours={withSamples(cards.tours)} />
     </>
   );
 }

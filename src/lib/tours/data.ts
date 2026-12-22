@@ -5,6 +5,8 @@ import { Tour } from "@/models/Tour";
 import { Category } from "@/models/Category";
 import { Departure } from "@/models/Departure";
 import { tourSchema, type TourInput } from "./schema";
+import { monthsText, type CardCategory, type TourCardData } from "./cards";
+import { thumb } from "@/lib/images";
 
 export type TourRecord = TourInput & { id: string; updatedAt: string };
 export type CategoryRecord = { id: string; name: string; slug: string; description: string; order: number };
@@ -53,6 +55,38 @@ export async function listPublishedTours(): Promise<TourRecord[]> {
   await connectDB();
   const docs = await Tour.find({ status: "published" }).sort({ order: 1, createdAt: 1 }).lean();
   return docs.map((d) => toRecord(d as unknown as Record<string, unknown>));
+}
+
+/** Published tours with their open dates, trimmed to what the cards show. */
+export async function getTourCards(): Promise<{ tours: TourCardData[]; categories: CardCategory[] }> {
+  "use cache";
+  cacheTag("tours", "categories");
+  cacheLife("hours"); // drops dates that have passed
+  const [tours, cats] = await Promise.all([listPublishedTours(), listCategories()]);
+  const deps = await Departure.find({ status: { $in: ["open", "guaranteed"] }, startDate: { $gte: new Date() } }).sort({ startDate: 1 }).lean();
+  return {
+    tours: tours.map((t) => ({
+      slug: t.slug,
+      href: `/tours/${t.slug}`,
+      name: t.title,
+      dest: t.destination,
+      nights: t.nights,
+      places: [...new Set(t.itinerary.map((d) => d.to))].filter((p) => p && p !== t.startPoint && p !== t.endPoint).slice(0, 5).join(", "),
+      image: t.hero ? thumb(t.hero.url, 900) : t.gallery[0] ? thumb(t.gallery[0].url, 900) : "",
+      from: t.startPoint,
+      to: t.endPoint || t.startPoint,
+      rideLevel: t.rideLevel,
+      altFt: t.maxAltitudeFt,
+      distanceKm: t.distanceKm,
+      bestMonths: monthsText(t.bestMonths, true),
+      prices: t.prices.rider,
+      categories: cats.filter((c) => t.categories.includes(c.id)).map((c) => c.slug),
+      departures: deps
+        .filter((d) => String(d.tour) === t.id && (d.totalSeats ?? 0) > (d.bookedSeats ?? 0))
+        .map((d) => ({ start: day(d.startDate), seatsLeft: (d.totalSeats ?? 0) - (d.bookedSeats ?? 0) })),
+    })),
+    categories: cats.map((c) => ({ key: c.slug, name: c.name, about: c.description })),
+  };
 }
 
 export async function listPublishedSlugs(): Promise<string[]> {

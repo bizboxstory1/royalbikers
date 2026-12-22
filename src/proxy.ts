@@ -9,7 +9,8 @@ async function oldLink(request: NextRequest) {
     const to = map[key];
     if (to) return NextResponse.redirect(new URL(to, request.url), 308);
   } catch {}
-  return NextResponse.next();
+  // an old tour link with no new page yet: show all tours instead of an error (temporary, so Google keeps checking)
+  return NextResponse.redirect(new URL("/tours", request.url), 307);
 }
 
 /* Quick login check before any /admin page loads. Server Actions check again with requireAdmin(). */

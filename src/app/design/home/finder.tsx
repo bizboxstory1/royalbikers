@@ -7,10 +7,13 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, FreeMode, Keyboard, Mousewheel, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
-import { destinations, formatDate, homeTours, months, type DestKey } from "./content";
+import TourLink from "@/components/design/TourLink";
+import { fmt } from "@/lib/money";
+import { pricedIn, sampleCards, type TourCardData } from "@/lib/tours/cards";
+import { destinations, formatDate, months } from "./content";
 
 /* ---- tiny shared store so the hero search and the results section stay in sync ---- */
-type Query = { dest: DestKey | ""; month: string; searched: boolean };
+type Query = { dest: string; month: string; searched: boolean };
 let query: Query = { dest: "", month: "", searched: false };
 const listeners = new Set<() => void>();
 const store = {
@@ -24,13 +27,27 @@ const store = {
     return () => listeners.delete(l);
   },
 };
+/* only offer places and months that have a date to book */
+const searchable = (tours: TourCardData[]) => {
+  const keys = [...new Set(tours.flatMap((t) => t.departures.map((d) => d.start.slice(0, 7))))].sort();
+  return {
+    dests: destinations.filter((d) => tours.some((t) => t.dest === d.key)),
+    months: keys.map((key) => ({ key, name: monthLabel(key) })),
+  };
+};
+const monthLabel = (key: string) => new Date(`${key}-01T00:00:00Z`).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+const priceOf = (t: TourCardData) => {
+  const [c] = pricedIn(t.prices);
+  return c ? fmt(t.prices[c]!, c) : "On request";
+};
 const useQuery = () => useSyncExternalStore(store.subscribe, store.get, store.get);
 
 const display = "italic font-extrabold [font-stretch:62%]";
 
 /* ---------------- Hero search bar ---------------- */
-export function HeroSearch() {
+export function HeroSearch({ tours }: { tours?: TourCardData[] } = {}) {
   const q = useQuery();
+  const options = tours ? searchable(tours) : { dests: destinations, months };
 
   return (
     <form
@@ -48,11 +65,11 @@ export function HeroSearch() {
           <span className="block text-xs text-[#1C2226]/60">Where</span>
           <select
             value={q.dest}
-            onChange={(e) => store.set({ dest: e.target.value as DestKey | "" })}
+            onChange={(e) => store.set({ dest: e.target.value })}
             className="w-full bg-transparent font-semibold outline-none"
           >
             <option value="">Any destination</option>
-            {destinations.map((d) => (
+            {options.dests.map((d) => (
               <option key={d.key} value={d.key}>
                 {d.name}
               </option>
@@ -70,7 +87,7 @@ export function HeroSearch() {
             className="w-full bg-transparent font-semibold outline-none"
           >
             <option value="">Any month</option>
-            {months.map((m) => (
+            {options.months.map((m) => (
               <option key={m.key} value={m.key}>
                 {m.name}
               </option>
@@ -95,12 +112,13 @@ export function Departures({
   font = display,
   dark = false,
   layout = "slider",
-}: { font?: string; dark?: boolean; layout?: DepartureLayout } = {}) {
+  tours = sampleCards,
+}: { tours?: TourCardData[]; font?: string; dark?: boolean; layout?: DepartureLayout } = {}) {
   const q = useQuery();
   const destName = destinations.find((d) => d.key === q.dest)?.name;
-  const monthName = months.find((m) => m.key === q.month)?.name;
+  const monthName = q.month ? monthLabel(q.month) : undefined;
 
-  const rows = homeTours
+  const rows = tours
     .filter((t) => !q.dest || t.dest === q.dest)
     .map((t) => ({ ...t, deps: t.departures.filter((d) => !q.month || d.start.startsWith(q.month)) }))
     .filter((t) => t.deps.length > 0)
@@ -109,7 +127,7 @@ export function Departures({
   /* nearest departures when nothing matches */
   const nearest = rows.length
     ? []
-    : homeTours
+    : tours
         .filter((t) => !q.dest || t.dest === q.dest)
         .flatMap((t) => t.departures.map((d) => ({ tour: t, ...d })))
         .sort((a, b) => a.start.localeCompare(b.start))
@@ -177,7 +195,8 @@ export function Departures({
   );
 }
 
-type Row = (typeof homeTours)[number] & { deps: (typeof homeTours)[number]["departures"] };
+type Row = TourCardData & { deps: TourCardData["departures"] };
+const SHOWN = 3; // dates listed on one card
 
 /** Departures as a draggable slider. Remounts when the search changes so it starts at the first result. */
 function DepartureSlider({ rows, font, dark }: { rows: Row[]; font: string; dark: boolean }) {
@@ -219,14 +238,14 @@ function DepartureSlider({ rows, font, dark }: { rows: Row[]; font: string; dark
                 <img src={t.image} alt="" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" />
                 <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold sm:text-sm">
                   {t.nights} nights
-                  {t.maxAlt ? `, up to ${t.maxAlt}` : ""}
+                  {t.altFt ? `, up to ${t.altFt.toLocaleString("en-GB")} ft` : ""}
                 </span>
               </div>
               <div className="flex flex-1 flex-col p-4 sm:p-5">
                 <h3 className={`${font} text-2xl leading-none sm:text-3xl`}>{t.name}</h3>
                 <p className="mt-1.5 text-sm text-[#1C2226]/65 max-sm:line-clamp-1 sm:mt-2">{t.places}</p>
                 <ul className="mt-3 divide-y sm:mt-4 divide-[#1C2226]/10 border-y border-[#1C2226]/10">
-                  {t.deps.map((d) => (
+                  {t.deps.slice(0, SHOWN).map((d) => (
                     <li key={d.start} className="flex items-center justify-between py-2 text-sm sm:py-2.5">
                       <span className="font-semibold">{formatDate(d.start)}</span>
                       <span
@@ -238,15 +257,16 @@ function DepartureSlider({ rows, font, dark }: { rows: Row[]; font: string; dark
                       </span>
                     </li>
                   ))}
+                  {t.deps.length > SHOWN && <li className="py-2 text-sm text-[#1C2226]/65 sm:py-2.5">and {t.deps.length - SHOWN} more {t.deps.length - SHOWN === 1 ? "date" : "dates"}</li>}
                 </ul>
                 <div className="mt-auto flex items-end justify-between pt-4 sm:pt-5">
                   <p>
                     <span className="block text-xs text-[#1C2226]/60">From</span>
-                    <span className={`${font} text-2xl sm:text-3xl`}>£{t.priceGbp.toLocaleString("en-GB")}</span>
+                    <span className={`${font} text-2xl sm:text-3xl`}>{priceOf(t)}</span>
                   </p>
-                  <a href="#" className="rounded-full bg-[#1C2226] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#EF7F1A] hover:text-[#1C2226]">
-                    View dates
-                  </a>
+                  <TourLink tour={t} hash="#dates" className="rounded-full bg-[#1C2226] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#EF7F1A] hover:text-[#1C2226]">
+                    {t.href ? "View dates" : "Ask about dates"}
+                  </TourLink>
                 </div>
               </div>
             </article>
@@ -294,7 +314,7 @@ function DepartureList({ rows, font, dark }: { rows: Row[]; font: string; dark: 
               <span className={`rounded-full px-3 py-1 text-sm font-semibold ${d.seatsLeft <= 3 ? "bg-[#B3261E] text-white" : dark ? "bg-white/10" : "bg-[#13201C]/8"}`}>
                 {d.seatsLeft} seats left
               </span>
-              <span className="font-semibold">From £{t.priceGbp.toLocaleString("en-GB")}</span>
+              <span className="font-semibold">From {priceOf(t)}</span>
               <a href="#" className="ml-auto font-bold text-[#EF7F1A] sm:hidden">Book</a>
             </p>
             <a href="#" className="col-start-2 justify-self-start rounded-full bg-[#EF7F1A] px-5 py-2.5 text-sm font-bold text-[#13201C] transition group-hover:translate-x-1 max-sm:hidden sm:col-start-auto">
@@ -337,7 +357,7 @@ function DepartureTickets({ rows, font }: { rows: Row[]; font: string }) {
             </div>
             <p className={`mt-3 text-sm font-semibold ${d.seatsLeft <= 3 ? "text-[#B3261E]" : "text-[#1E3B34]"}`}>{d.seatsLeft} seats left</p>
             <a href="#" className="mt-3 rounded-full bg-[#1C2226] px-4 py-2 text-center text-sm font-bold text-white group-hover:bg-[#EF7F1A] group-hover:text-[#1C2226]">
-              £{t.priceGbp.toLocaleString("en-GB")}
+              {priceOf(t)}
             </a>
           </div>
         </li>

@@ -19,9 +19,10 @@ export type MenuTheme = {
   accent: string;
 };
 
-const items = (motoIcon?: string): { label: string; note: string; icon: ReactNode }[] => [
+const items = (motoIcon?: string): { label: string; note: string; icon: ReactNode; href?: string }[] => [
   {
     label: "Tours",
+    href: "/tours",
     note: "Ladakh, Spiti, Nepal, Bhutan and more",
     icon: (
       // eslint-disable-next-line @next/next/no-img-element
@@ -97,7 +98,7 @@ export default function FullMenu({
                   }`}
                 >
                   <a
-                    href="#"
+                    href={it.href ?? "#"}
                     tabIndex={open ? 0 : -1}
                     onClick={() => setOpen(false)}
                     className="group flex items-center gap-4 py-2 sm:gap-5 sm:py-3 focus-visible:outline-2 focus-visible:outline-offset-4"

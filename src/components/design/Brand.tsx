@@ -2,7 +2,8 @@
 import { BadgeCheck, Mail, MapPin, Star } from "lucide-react";
 import { FloatingActions, OpenEnquiry, WhatsAppIcon, WHATSAPP_URL } from "./Floating";
 import { partners } from "@/app/design/home/content";
-import { homeTours } from "@/app/design/home/content";
+import { sampleCards } from "@/lib/tours/cards";
+import TourLink from "./TourLink";
 
 /* ---------------- small brand glyphs (lucide has no brand icons) ---------------- */
 const Instagram = () => (
@@ -131,7 +132,9 @@ export function SiteFooter({
   tone = "graphite",
   look = "band",
   backdrop,
+  tours = sampleCards,
 }: {
+  tours?: { slug: string; name: string; href: string | null }[];
   font: string;
   tone?: "graphite" | "spruce" | "black";
   /** band: orange card with the 450. slant: oxblood slanted card with the 750. topo: open, over contour lines. wordmark: giant name at the bottom. */
@@ -220,11 +223,11 @@ export function SiteFooter({
         <nav aria-label="Tours">
           <h3 className="font-bold">Tours</h3>
           <ul className="mt-4 grid gap-2.5 text-white/65">
-            {homeTours.map((t) => (
+            {tours.map((t) => (
               <li key={t.slug}>
-                <a href="#" className="hover:text-white">
+                <TourLink tour={t} className="hover:text-white">
                   {t.name}
-                </a>
+                </TourLink>
               </li>
             ))}
           </ul>
@@ -324,7 +327,7 @@ export function SiteFooter({
         <p>Royal Enfield and Himalayan are trademarks of Royal Enfield.</p>
       </div>
 
-      <FloatingActions look={({ band: "trail", slant: "livery", topo: "survey", wordmark: "night" } as const)[look]} />
+      <FloatingActions tours={tours.map((t) => ({ slug: t.slug, name: t.name }))} look={({ band: "trail", slant: "livery", topo: "survey", wordmark: "night" } as const)[look]} />
     </footer>
   );
 }

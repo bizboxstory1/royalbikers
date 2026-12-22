@@ -38,7 +38,9 @@ export function OpenEnquiry({ about, className, children }: { about?: EnquiryAbo
 export type FloatingLook = "trail" | "livery" | "survey" | "night";
 
 /* ======================= floating buttons ======================= */
-export function FloatingActions({ look }: { look: FloatingLook }) {
+type TourOption = { slug: string; name: string };
+
+export function FloatingActions({ look, tours }: { look: FloatingLook; tours: TourOption[] }) {
   const [open, setOpen] = useState(false);
   const [about, setAbout] = useState<EnquiryAbout>({});
   const enquire = () => setOpen(true);
@@ -134,7 +136,7 @@ export function FloatingActions({ look }: { look: FloatingLook }) {
         </>
       )}
 
-      <EnquiryDialog key={`${about.tour ?? ""}|${about.departure?.id ?? ""}`} about={about} open={open} onClose={() => setOpen(false)} look={look} />
+      <EnquiryDialog key={`${about.tour ?? ""}|${about.departure?.id ?? ""}`} about={about} open={open} onClose={() => setOpen(false)} look={look} tours={tours} />
     </>
   );
 }
@@ -191,7 +193,7 @@ const accents: Record<FloatingLook, { btn: string; ring: string }> = {
   night: { btn: "bg-[#EF7F1A] text-black", ring: "focus:ring-[#EF7F1A]" },
 };
 
-function EnquiryDialog({ open, onClose, look, about }: { open: boolean; onClose: () => void; look: FloatingLook; about: EnquiryAbout }) {
+function EnquiryDialog({ open, onClose, look, about, tours }: { tours: TourOption[]; open: boolean; onClose: () => void; look: FloatingLook; about: EnquiryAbout }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [sent, setSent] = useState<string | null>(null);
   const [riders, setRiders] = useState(1);
@@ -344,12 +346,12 @@ function EnquiryDialog({ open, onClose, look, about }: { open: boolean; onClose:
                   <span className={label}>Tour</span>
                   <select name="tour" className={field} defaultValue={about.tour ?? ""}>
                     <option value="">Not sure yet</option>
-                    {homeTours.map((t) => (
+                    {tours.map((t) => (
                       <option key={t.slug} value={t.slug}>
                         {t.name}
                       </option>
                     ))}
-                    {about.tour && about.tour !== "custom" && !homeTours.some((t) => t.slug === about.tour) && <option value={about.tour}>{about.title ?? "This tour"}</option>}
+                    {about.tour && about.tour !== "custom" && !tours.some((t) => t.slug === about.tour) && <option value={about.tour}>{about.title ?? "This tour"}</option>}
                     <option value="custom">A custom tour</option>
                   </select>
                 </label>

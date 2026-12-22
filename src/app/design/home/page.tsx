@@ -12,6 +12,8 @@ import { Topo } from "@/components/design/Sections";
 import { photos, stats } from "../data";
 import { posts } from "./content";
 import { Departures, HeroSearch } from "./finder";
+import { getTourCards } from "@/lib/tours/data";
+import { withSamples } from "@/lib/tours/cards";
 
 export const metadata: Metadata = { title: "Home page | Royal Bikers" };
 
@@ -28,9 +30,11 @@ const c = {
 const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const wrap = "mx-auto max-w-[90rem] px-4 sm:px-8";
 
-const nav = ["Tours", "Dates", "Track my tour", "About", "Blog"];
+const nav = [["Tours", "/tours"], ["Dates", "#departures"], ["Track my tour", "#"], ["About", "#"], ["Blog", "#"]];
 
-export default function HomePreview() {
+export default async function HomePreview() {
+  const tours = withSamples((await getTourCards()).tours);
+  const pending = tours.filter((t) => !t.href);
   return (
     <div className={`${saira.className} min-h-screen`} style={{ background: c.stone, color: c.graphite }}>
       <style>{`
@@ -60,8 +64,8 @@ export default function HomePreview() {
         <header className={`relative z-40 flex items-center justify-between gap-6 py-5 ${wrap} w-full`}>
           <img src="/brand/logo.png" alt="Royal Bikers" className="h-10 w-auto sm:h-12" />
           <nav className="hidden items-center gap-7 font-semibold lg:flex" aria-label="Main">
-            {nav.map((n) => (
-              <a key={n} href="#" className="hover:text-[#F4B223]">
+            {nav.map(([n, href]) => (
+              <a key={n} href={href} className="hover:text-[#F4B223]">
                 {n}
               </a>
             ))}
@@ -84,7 +88,7 @@ export default function HomePreview() {
             Ride the Himalaya with people who live there
           </h1>
           <div className="rb-in mt-8" style={{ animationDelay: ".25s" }}>
-            <HeroSearch />
+            <HeroSearch tours={tours} />
           </div>
           <ul className="rb-in mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80" style={{ animationDelay: ".35s" }}>
             <li>Pay in £, $, € or ₹</li>
@@ -113,10 +117,10 @@ export default function HomePreview() {
         <div className={wrap}>
           <div className="max-w-2xl">
             <h2 className={`${display} text-5xl sm:text-7xl`}>Pick your road</h2>
-            <p className="mt-3 text-lg text-white/70">Seven guided tours across the Himalaya, the North-East and the south. Swipe through them.</p>
+            <p className="mt-3 text-lg text-white/70">Guided tours across the Himalaya, the North-East and the south. Swipe through them.</p>
           </div>
           <div className="mt-6">
-            <TourSlider font={display} dark />
+            <TourSlider font={display} dark tours={tours} />
           </div>
         </div>
       </section>
@@ -124,15 +128,15 @@ export default function HomePreview() {
       {/* ================= DEPARTURES (search results) ================= */}
       <section id="departures" className="scroll-mt-4 py-24">
         <div className={wrap}>
-          <Departures />
-          <p className="mt-6 text-sm text-[#1C2226]/50">Dates, seats and prices on this preview are sample data.</p>
+          <Departures tours={tours} />
+          {pending.length > 0 && <p className="mt-6 text-sm text-[#1C2226]/65">Dates, seats and prices are samples for: {pending.map((t) => t.name).join(", ")}.</p>}
         </div>
       </section>
 
       {/* ================= TOUR CATEGORIES ================= */}
       <section className="py-24">
         <div className={wrap}>
-          <TourCategories look="trail" font={display} />
+          <TourCategories look="trail" font={display} tours={tours} />
         </div>
       </section>
 
@@ -231,7 +235,7 @@ export default function HomePreview() {
         </div>
       </section>
 
-      <SiteFooter font={display} />
+      <SiteFooter font={display} tours={tours} />
     </div>
   );
 }

@@ -8,12 +8,12 @@ import { A11y, EffectCoverflow, Keyboard, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 import type { Money, TourImage } from "@/lib/tours/schema";
+import { fmt, SYMBOL } from "@/lib/money";
 import { openEnquiry } from "@/components/design/Floating";
 
 /* ---------------- currency (remembered on this device) ---------------- */
 
 export type Cur = keyof Money;
-const SYMBOL: Record<Cur, string> = { GBP: "£", INR: "₹", USD: "$", EUR: "€" };
 const KEY = "rb-currency";
 
 function subscribe(fn: () => void) {
@@ -34,8 +34,6 @@ export function useCurrency(available: Cur[]): [Cur, (c: Cur) => void] {
   };
   return [cur, set];
 }
-
-export const fmt = (n: number, c: Cur) => `${SYMBOL[c]}${n.toLocaleString(c === "INR" ? "en-IN" : "en-GB")}`;
 
 export function CurrencySwitch({ available, tone = "light" }: { available: Cur[]; tone?: "light" | "dark" }) {
   const [cur, setCur] = useCurrency(available);

@@ -1,9 +1,12 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 /* "Discover adventures that fit you": tours grouped by category, one look per home page option. */
+import Link from "next/link";
 import { useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, CalendarDays, Clock, Mountain, Route, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, Mountain } from "lucide-react";
 import { categories, homeTours } from "@/app/design/home/content";
+import { sampleCards, type TourCardData } from "@/lib/tours/cards";
+import TourCard, { CategoryChips } from "./TourCard";
 
 type Look = "trail" | "livery" | "survey" | "night";
 
@@ -14,7 +17,7 @@ const toursOf = (key: string) => {
 const coverOf = (key: string) => toursOf(key)[0]?.image;
 const price = (n: number) => `£${n.toLocaleString("en-GB")}`;
 
-export default function TourCategories({ look, font }: { look: Look; font: string }) {
+export default function TourCategories({ look, font, tours = sampleCards }: { look: Look; font: string; tours?: TourCardData[] }) {
   const [active, setActive] = useState(categories[0].key);
   const rail = useRef<HTMLUListElement>(null);
   const slide = (dir: 1 | -1) => rail.current?.scrollBy({ left: dir * 360, behavior: "smooth" });
@@ -22,7 +25,7 @@ export default function TourCategories({ look, font }: { look: Look; font: strin
   const list = toursOf(active);
 
   /* ---------------- 1. Trail: "Filter by" chips, then full spec cards ---------------- */
-  if (look === "trail") return <TrailFilter font={font} />;
+  if (look === "trail") return <TrailFilter font={font} tours={tours} />;
 
   /* ---------------- 2. Livery: slanted panels that open up ---------------- */
   if (look === "livery")
@@ -174,30 +177,21 @@ function Keyframes() {
 }
 
 /* ---------- Trail: filter chips + spec cards (like a tours page) ---------- */
-const metres = (ft: number) => Math.round(ft * 0.3048).toLocaleString("en-GB");
-const miles = (km: number) => Math.round(km * 0.621371).toLocaleString("en-GB");
-
-function TrailFilter({ font }: { font: string }) {
+function TrailFilter({ font, tours }: { font: string; tours: TourCardData[] }) {
   const [active, setActive] = useState("all");
-  const list = active === "all" ? homeTours : toursOf(active);
-  const about = categories.find((c) => c.key === active)?.about ?? "Every guided tour, from the high passes of Ladakh to the forts of Rajasthan.";
-  const chip = (on: boolean) =>
-    `shrink-0 rounded-full border-2 px-5 py-2.5 font-semibold transition ${on ? "border-[#1C2226] bg-[#1C2226] text-white" : "border-dashed border-[#1C2226]/30 hover:border-solid hover:border-[#1C2226]"}`;
+  const shown = categories.filter((c) => tours.some((t) => t.categories.includes(c.key)));
+  const list = active === "all" ? tours : tours.filter((t) => t.categories.includes(active));
+  const about = shown.find((c) => c.key === active)?.about ?? "Every guided tour, from the high passes of Ladakh to the forts of Rajasthan.";
   return (
     <div>
-      <Heading font={font} />
-      <div className="mt-8 flex items-center gap-3">
-        <span className="hidden shrink-0 text-sm font-semibold text-[#1C2226]/55 sm:block">Filter by</span>
-        <div role="tablist" aria-label="Tour categories" className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <button role="tab" aria-selected={active === "all"} onClick={() => setActive("all")} className={chip(active === "all")}>
-            All tours
-          </button>
-          {categories.map((c) => (
-            <button key={c.key} role="tab" aria-selected={c.key === active} onClick={() => setActive(c.key)} className={chip(c.key === active)}>
-              {c.name}
-            </button>
-          ))}
-        </div>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <Heading font={font} />
+        <Link href="/tours" className="font-semibold underline decoration-[#EF7F1A] decoration-2 underline-offset-8">
+          See all tours
+        </Link>
+      </div>
+      <div className="mt-8">
+        <CategoryChips options={shown} active={active} onPick={setActive} />
       </div>
       <p className="mt-4 text-[#1C2226]/70">
         {list.length} {list.length === 1 ? "tour" : "tours"}. {about}
@@ -205,59 +199,7 @@ function TrailFilter({ font }: { font: string }) {
       <ul key={active} className="rb-rail mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((t, i) => (
           <li key={t.slug} className="animate-[rb-cat-in_.5s_both]" style={{ animationDelay: `${i * 60}ms` }}>
-            <a href="#" className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_0_rgba(0,0,0,.04)] transition hover:-translate-y-1 hover:shadow-[0_24px_50px_rgba(28,34,38,.14)]">
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <img src={t.image} alt="" className="size-full object-cover transition duration-700 group-hover:scale-105" />
-                <span className="absolute bottom-3 left-3 rounded-full bg-white px-3 py-1 text-sm font-bold">{t.rideLevel}</span>
-              </div>
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className={`${font} text-3xl leading-none`}>{t.name}</h3>
-                <dl className="mt-4 grid gap-2 text-[15px] text-[#1C2226]/75">
-                  <div className="flex items-center gap-2.5">
-                    <MapPin className="size-4 shrink-0 text-[#EF7F1A]" />
-                    <dt className="sr-only">Route</dt>
-                    <dd>
-                      {t.from} to {t.to}
-                    </dd>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <Clock className="size-4 shrink-0 text-[#EF7F1A]" />
-                    <dt className="sr-only">Duration</dt>
-                    <dd>
-                      {t.nights} nights, {t.nights + 1} days
-                    </dd>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <Mountain className="size-4 shrink-0 text-[#EF7F1A]" />
-                    <dt className="sr-only">Highest point</dt>
-                    <dd>
-                      Up to {t.altFt.toLocaleString("en-GB")} ft / {metres(t.altFt)} m
-                    </dd>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <Route className="size-4 shrink-0 text-[#EF7F1A]" />
-                    <dt className="sr-only">Distance</dt>
-                    <dd>
-                      {t.distanceKm.toLocaleString("en-GB")} km / {miles(t.distanceKm)} miles
-                    </dd>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <CalendarDays className="size-4 shrink-0 text-[#EF7F1A]" />
-                    <dt className="sr-only">Best months</dt>
-                    <dd>{t.bestMonths}</dd>
-                  </div>
-                </dl>
-                <p className="mt-auto flex items-end justify-between border-t border-dashed border-[#1C2226]/20 pt-5">
-                  <span>
-                    <span className={`${font} text-3xl`}>{price(t.priceGbp)}</span>
-                    <span className="text-sm text-[#1C2226]/55"> per rider</span>
-                  </span>
-                  <span className="rounded-full bg-[#1C2226] px-3 py-1.5 text-sm font-bold text-white transition group-hover:bg-[#EF7F1A] group-hover:text-[#1C2226]">
-                    {t.nights}N / {t.nights + 1}D
-                  </span>
-                </p>
-              </div>
-            </a>
+            <TourCard tour={t} font={font} />
           </li>
         ))}
       </ul>
