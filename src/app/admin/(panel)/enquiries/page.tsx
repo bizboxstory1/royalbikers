@@ -40,7 +40,7 @@ async function Inbox({ searchParams }: { searchParams: PageProps<"/admin/enquiri
         <p className="mb-5 flex items-start gap-3 rounded-2xl bg-[#F4B223]/20 p-4 text-[15px]">
           <MailWarning className="mt-0.5 size-5 shrink-0" />
           <span>
-            <strong>Email alerts are off.</strong> Enquiries are saved here, but nobody gets an email yet. Add RESEND_API_KEY, EMAIL_FROM and ENQUIRY_EMAIL to turn them on.
+            <strong>Email alerts are off.</strong> Enquiries are saved here, but nobody gets an email yet. Add the SMTP details and ENQUIRY_EMAIL to turn them on.
           </span>
         </p>
       )}
