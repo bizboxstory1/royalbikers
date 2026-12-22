@@ -198,7 +198,7 @@ async function Tour({ params }: { params: Promise<{ slug: string }> }) {
                 </>
               ) : null}
             </a>
-            <EnquireButton tour={t.slug} className="whitespace-nowrap rounded-full bg-white/15 px-4 py-3 text-[15px] font-bold backdrop-blur transition hover:bg-white/25 sm:px-6 sm:py-3.5 sm:text-base">
+            <EnquireButton tour={t.slug} title={t.title} className="whitespace-nowrap rounded-full bg-white/15 px-4 py-3 text-[15px] font-bold backdrop-blur transition hover:bg-white/25 sm:px-6 sm:py-3.5 sm:text-base">
               Ask a question
             </EnquireButton>
           </div>
@@ -339,7 +339,7 @@ async function Tour({ params }: { params: Promise<{ slug: string }> }) {
           <div>
             <h2 className={`${display} text-5xl leading-[0.9] sm:text-6xl`}>Questions</h2>
             <p className="mt-4 max-w-sm text-[#1C2226]/65">Something else on your mind? Our team in India and the UK answers within a day.</p>
-            <EnquireButton tour={t.slug} className="mt-5 rounded-full bg-[#1C2226] px-6 py-3 font-bold text-white hover:bg-black">
+            <EnquireButton tour={t.slug} title={t.title} className="mt-5 rounded-full bg-[#1C2226] px-6 py-3 font-bold text-white hover:bg-black">
               Ask us
             </EnquireButton>
           </div>

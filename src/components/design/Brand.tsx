@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { BadgeCheck, Mail, MapPin, Star } from "lucide-react";
-import { FloatingActions, WhatsAppIcon, WHATSAPP_URL } from "./Floating";
+import { FloatingActions, OpenEnquiry, WhatsAppIcon, WHATSAPP_URL } from "./Floating";
 import { partners } from "@/app/design/home/content";
 import { homeTours } from "@/app/design/home/content";
 
@@ -151,9 +151,9 @@ export function SiteFooter({
               <h2 className={`${font} text-5xl leading-[0.95] sm:text-7xl`}>Ready when you are</h2>
               <p className="mt-4 max-w-lg text-lg text-[#1C2226]/80">Tell us your dates and how you like to ride. Our team in India and the UK will plan it with you.</p>
               <div className="mt-7 flex flex-wrap gap-3 font-bold">
-                <a href="#" className="rounded-full bg-[#1C2226] px-7 py-3.5 text-white">
+                <OpenEnquiry className="rounded-full bg-[#1C2226] px-7 py-3.5 text-white">
                   Plan my tour
-                </a>
+                </OpenEnquiry>
                 <a href={WHATSAPP_URL} className="flex items-center gap-2 rounded-full bg-white px-7 py-3.5">
                   <WhatsAppIcon className="size-5 text-[#25D366]" /> WhatsApp us
                 </a>
@@ -171,9 +171,9 @@ export function SiteFooter({
               <h2 className={`${font} text-5xl leading-[0.95] sm:text-7xl`}>Your road is waiting</h2>
               <p className="mt-4 max-w-lg text-lg text-white/80">Pick a departure or ask for your own dates. Our team in India and the UK will plan it with you.</p>
               <div className="mt-7 flex flex-wrap gap-3 font-bold">
-                <a href="#" className="-skew-x-12 bg-[#F4B223] px-7 py-3.5 text-[#1C2226]">
+                <OpenEnquiry className="-skew-x-12 bg-[#F4B223] px-7 py-3.5 text-[#1C2226]">
                   <span className="inline-block skew-x-12">Plan my tour</span>
-                </a>
+                </OpenEnquiry>
                 <a href={WHATSAPP_URL} className="flex -skew-x-12 items-center gap-2 bg-white px-7 py-3.5 text-[#1C2226]">
                   <span className="flex skew-x-12 items-center gap-2">
                     <WhatsAppIcon className="size-5 text-[#25D366]" /> WhatsApp us
@@ -188,9 +188,9 @@ export function SiteFooter({
         <div className="relative mx-auto flex max-w-[90rem] flex-wrap items-end justify-between gap-8 border-b border-white/10 px-4 pb-14 pt-24 sm:px-8">
           <h2 className={`${font} max-w-3xl text-5xl leading-[0.95] sm:text-7xl`}>{look === "topo" ? "Tell us where you want to ride" : "Ready when you are"}</h2>
           <div className="flex flex-wrap gap-3 font-bold">
-            <a href="#" className="rounded-full bg-[#EF7F1A] px-7 py-3.5 text-[#1C2226]">
+            <OpenEnquiry className="rounded-full bg-[#EF7F1A] px-7 py-3.5 text-[#1C2226]">
               Plan my tour
-            </a>
+            </OpenEnquiry>
             <a href={WHATSAPP_URL} className="flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 hover:border-white">
               <WhatsAppIcon className="size-5 text-[#25D366]" /> WhatsApp us
             </a>

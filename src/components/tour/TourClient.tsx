@@ -8,6 +8,7 @@ import { A11y, EffectCoverflow, Keyboard, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 import type { Money, TourImage } from "@/lib/tours/schema";
+import { openEnquiry } from "@/components/design/Floating";
 
 /* ---------------- currency (remembered on this device) ---------------- */
 
@@ -57,13 +58,9 @@ export function CurrencySwitch({ available, tone = "light" }: { available: Cur[]
   );
 }
 
-export function enquire(tour: string) {
-  window.dispatchEvent(new CustomEvent("rb:enquire", { detail: { tour } }));
-}
-
-export function EnquireButton({ tour, className, children }: { tour: string; className?: string; children: React.ReactNode }) {
+export function EnquireButton({ tour, title, className, children }: { tour: string; title: string; className?: string; children: React.ReactNode }) {
   return (
-    <button type="button" onClick={() => enquire(tour)} className={className}>
+    <button type="button" onClick={() => openEnquiry({ tour, title })} className={className}>
       {children}
     </button>
   );
@@ -108,7 +105,7 @@ export function BookingBar({ title, slug, rider, available, next }: { title: str
         <a href="#dates" tabIndex={shown ? 0 : -1} className="hidden rounded-full border border-[#1C2226]/20 px-4 py-2 text-sm font-bold hover:border-[#1C2226] sm:block">
           Dates
         </a>
-        <button type="button" tabIndex={shown ? 0 : -1} onClick={() => enquire(slug)} className="shrink-0 rounded-full bg-[#EF7F1A] px-4 py-2 text-sm font-bold text-white hover:bg-[#d96f10] sm:px-5">
+        <button type="button" tabIndex={shown ? 0 : -1} onClick={() => openEnquiry({ tour: slug, title })} className="shrink-0 rounded-full bg-[#EF7F1A] px-4 py-2 text-sm font-bold text-white hover:bg-[#d96f10] sm:px-5">
           Enquire
         </button>
       </div>
@@ -137,7 +134,7 @@ export function Dates({ deps, slug, title, rider, available }: { deps: Dep[]; sl
       <div className="rounded-[1.5rem] bg-white p-6">
         <p className="font-bold">New dates coming soon</p>
         <p className="mt-1 text-[#1C2226]/65">Tell us when you&apos;d like to ride and we&apos;ll let you know first, or ask about a private departure.</p>
-        <button type="button" onClick={() => enquire(slug)} className="mt-4 rounded-full bg-[#1C2226] px-5 py-2.5 font-bold text-white">
+        <button type="button" onClick={() => openEnquiry({ tour: slug, title })} className="mt-4 rounded-full bg-[#1C2226] px-5 py-2.5 font-bold text-white">
           Ask about dates
         </button>
       </div>
@@ -171,7 +168,7 @@ export function Dates({ deps, slug, title, rider, available }: { deps: Dep[]; sl
               <button
                 type="button"
                 disabled={sold}
-                onClick={() => enquire(slug)}
+                onClick={() => openEnquiry({ tour: slug, title, departure: { id: d.id, label: `${range(d.startDate, d.endDate)} ${d.endDate.slice(0, 4)}` } })}
                 className="rounded-full bg-[#1C2226] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-black disabled:bg-[#1C2226]/30"
                 aria-label={`${sold ? "Sold out" : "Book"} ${title}, ${range(d.startDate, d.endDate)} ${d.startDate.slice(0, 4)}`}
               >

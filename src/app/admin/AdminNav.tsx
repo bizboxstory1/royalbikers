@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { sections } from "./sections";
@@ -14,7 +15,7 @@ function Icon({ icon, className }: { icon: (typeof sections)[number]["icon"]; cl
 }
 
 /** Sidebar links on desktop, a swipeable row of chips on phones. */
-export default function Nav({ variant }: { variant: "side" | "top" }) {
+export default function Nav({ variant, newEnquiries }: { variant: "side" | "top"; newEnquiries?: ReactNode }) {
   const path = usePathname();
   const isActive = (href: string) => (href === "/admin" ? path === "/admin" : path.startsWith(href));
 
@@ -32,6 +33,7 @@ export default function Nav({ variant }: { variant: "side" | "top" }) {
           >
             <Icon icon={s.icon} className={`size-4 ${s.icon === "moto" && isActive(s.href) ? "!invert-0" : ""}`} />
             {s.label}
+            {s.href === "/admin/enquiries" && newEnquiries}
           </Link>
         ))}
       </nav>
@@ -54,6 +56,7 @@ export default function Nav({ variant }: { variant: "side" | "top" }) {
               >
                 <Icon icon={s.icon} className={`size-5 ${s.icon === "moto" && on ? "!invert-0" : ""}`} />
                 {s.label}
+                {s.href === "/admin/enquiries" && newEnquiries}
               </Link>
             </li>
           );

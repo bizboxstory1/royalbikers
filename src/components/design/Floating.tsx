@@ -1,10 +1,12 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 /* Floating WhatsApp + quick enquiry, styled differently for each home page option,
-   and the quick enquiry popup form they open. Preview only: the form does not send yet. */
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Check, Mail, Send, X } from "lucide-react";
+   and the quick enquiry popup form they open. */
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { CalendarDays, Check, Loader2, Mail, Send, X } from "lucide-react";
 import { homeTours, months } from "@/app/design/home/content";
+import { sendEnquiry } from "@/lib/enquiries/actions";
+import type { EnquiryField } from "@/lib/enquiries/schema";
 
 export const WHATSAPP_URL = "https://wa.me/919891599599";
 
@@ -17,18 +19,34 @@ export function WhatsAppIcon({ className = "size-5" }: { className?: string }) {
   );
 }
 
+/** What the visitor was looking at when they opened the form. */
+export type EnquiryAbout = { tour?: string; title?: string; departure?: { id: string; label: string } };
+
+/** Opens the enquiry form from anywhere on the page. */
+export function openEnquiry(about: EnquiryAbout = {}) {
+  window.dispatchEvent(new CustomEvent<EnquiryAbout>("rb:enquire", { detail: about }));
+}
+
+export function OpenEnquiry({ about, className, children }: { about?: EnquiryAbout; className?: string; children: ReactNode }) {
+  return (
+    <button type="button" onClick={() => openEnquiry(about)} className={className}>
+      {children}
+    </button>
+  );
+}
+
 export type FloatingLook = "trail" | "livery" | "survey" | "night";
 
 /* ======================= floating buttons ======================= */
 export function FloatingActions({ look }: { look: FloatingLook }) {
   const [open, setOpen] = useState(false);
-  const [tour, setTour] = useState("");
+  const [about, setAbout] = useState<EnquiryAbout>({});
   const enquire = () => setOpen(true);
 
-  // any button on the page can open the enquiry form: window.dispatchEvent(new CustomEvent("rb:enquire", { detail: { tour: "slug" } }))
+  // openEnquiry() reaches this from any button on the page
   useEffect(() => {
     const fn = (e: Event) => {
-      setTour((e as CustomEvent<{ tour?: string }>).detail?.tour ?? "");
+      setAbout((e as CustomEvent<EnquiryAbout>).detail ?? {});
       setOpen(true);
     };
     window.addEventListener("rb:enquire", fn);
@@ -116,7 +134,7 @@ export function FloatingActions({ look }: { look: FloatingLook }) {
         </>
       )}
 
-      <EnquiryDialog key={tour} tour={tour} open={open} onClose={() => setOpen(false)} look={look} />
+      <EnquiryDialog key={`${about.tour ?? ""}|${about.departure?.id ?? ""}`} about={about} open={open} onClose={() => setOpen(false)} look={look} />
     </>
   );
 }
@@ -173,10 +191,14 @@ const accents: Record<FloatingLook, { btn: string; ring: string }> = {
   night: { btn: "bg-[#EF7F1A] text-black", ring: "focus:ring-[#EF7F1A]" },
 };
 
-function EnquiryDialog({ open, onClose, look, tour = "" }: { open: boolean; onClose: () => void; look: FloatingLook; tour?: string }) {
+function EnquiryDialog({ open, onClose, look, about }: { open: boolean; onClose: () => void; look: FloatingLook; about: EnquiryAbout }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [sent, setSent] = useState<string | null>(null);
   const [riders, setRiders] = useState(1);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [fields, setFields] = useState<Partial<Record<EnquiryField, string>>>({});
+  const [departure, setDeparture] = useState(about.departure ?? null);
   const a = accents[look];
 
   useEffect(() => {
@@ -186,13 +208,49 @@ function EnquiryDialog({ open, onClose, look, tour = "" }: { open: boolean; onCl
     if (!open && d.open) d.close();
   }, [open]);
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const name = String(new FormData(e.currentTarget).get("name") || "").split(" ")[0];
-    setSent(name || "there");
+    if (busy) return;
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const get = (k: string) => String(data.get(k) ?? "");
+    const tour = get("tour");
+    setBusy(true);
+    setError("");
+    setFields({});
+    try {
+      const res = await sendEnquiry({
+        name: get("name"),
+        email: get("email"),
+        phone: get("phone"),
+        riders,
+        tour,
+        // the chosen date only counts while its own tour is still selected
+        departure: departure && tour === about.tour ? departure.id : "",
+        month: get("month"),
+        message: get("message"),
+        page: window.location.pathname.slice(0, 300),
+        trap: get("rb_extra"),
+      });
+      if (res.ok) {
+        setSent(get("name").trim().split(/\s+/)[0]);
+        setRiders(1);
+      } else {
+        setError(res.error);
+        setFields(res.fields ?? {});
+        const first = Object.keys(res.fields ?? {})[0];
+        if (first) form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      }
+    } catch {
+      setError("We couldn't send your enquiry. Check your connection and try again, or message us on WhatsApp.");
+    } finally {
+      setBusy(false);
+    }
   };
+  const problem = (k: EnquiryField) => (fields[k] ? <span id={`rb-err-${k}`} className="mt-1 block text-sm font-semibold text-[#B42318]">{fields[k]}</span> : null);
+  const invalid = (k: EnquiryField) => (fields[k] ? { "aria-invalid": true, "aria-describedby": `rb-err-${k}` } : {});
 
-  const field = `mt-1 w-full rounded-xl border border-[#1C2226]/15 bg-white px-3.5 py-2.5 text-[15px] outline-none focus:border-transparent focus:ring-2 ${a.ring}`;
+  const field = `mt-1 w-full rounded-xl border border-[#1C2226]/15 bg-white px-3.5 py-2.5 text-[15px] outline-none focus:border-transparent focus:ring-2 aria-invalid:border-[#B42318] ${a.ring}`;
   const label = "block text-sm font-semibold";
 
   return (
@@ -253,17 +311,20 @@ function EnquiryDialog({ open, onClose, look, tour = "" }: { open: boolean; onCl
               <form onSubmit={submit} className="mt-5 grid gap-x-4 gap-y-3 sm:grid-cols-2">
                 <label>
                   <span className={label}>Your name</span>
-                  <input name="name" required autoComplete="name" className={field} />
+                  <input name="name" required minLength={2} maxLength={80} autoComplete="name" className={field} {...invalid("name")} />
+                  {problem("name")}
                 </label>
                 <label>
                   <span className={label}>Email</span>
-                  <input name="email" type="email" required autoComplete="email" className={field} />
+                  <input name="email" type="email" required maxLength={160} autoComplete="email" className={field} {...invalid("email")} />
+                  {problem("email")}
                 </label>
                 <label>
                   <span className={label}>
                     WhatsApp or phone <span className="font-normal text-[#1C2226]/50">(optional)</span>
                   </span>
-                  <input name="phone" type="tel" autoComplete="tel" placeholder="+44 or +91" className={field} />
+                  <input name="phone" type="tel" autoComplete="tel" placeholder="+44 or +91" maxLength={30} className={field} {...invalid("phone")} />
+                  {problem("phone")}
                 </label>
                 <div>
                   <span className={label}>Riders</span>
@@ -281,19 +342,31 @@ function EnquiryDialog({ open, onClose, look, tour = "" }: { open: boolean; onCl
                 </div>
                 <label>
                   <span className={label}>Tour</span>
-                  <select name="tour" className={field} defaultValue={tour}>
+                  <select name="tour" className={field} defaultValue={about.tour ?? ""}>
                     <option value="">Not sure yet</option>
                     {homeTours.map((t) => (
                       <option key={t.slug} value={t.slug}>
                         {t.name}
                       </option>
                     ))}
+                    {about.tour && about.tour !== "custom" && !homeTours.some((t) => t.slug === about.tour) && <option value={about.tour}>{about.title ?? "This tour"}</option>}
                     <option value="custom">A custom tour</option>
                   </select>
                 </label>
-                <label>
-                  <span className={label}>When</span>
-                  <span className="block">
+                {departure ? (
+                  <div>
+                    <span className={label}>When</span>
+                    <p className="mt-1 flex items-center gap-2 rounded-xl border border-[#1C2226]/15 bg-white py-1 pl-3 pr-1 text-sm font-semibold">
+                      <CalendarDays className="size-4 shrink-0 text-[#EF7F1A]" />
+                      <span className="min-w-0 flex-1">{departure.label}</span>
+                      <button type="button" onClick={() => setDeparture(null)} className="rounded-lg px-2 py-2 text-sm font-semibold text-[#1C2226]/65 hover:bg-[#1C2226]/5">
+                        Change
+                      </button>
+                    </p>
+                  </div>
+                ) : (
+                  <label>
+                    <span className={label}>When</span>
                     <select name="month" className={field} defaultValue="">
                       <option value="">Flexible</option>
                       {months.map((m) => (
@@ -302,17 +375,26 @@ function EnquiryDialog({ open, onClose, look, tour = "" }: { open: boolean; onCl
                         </option>
                       ))}
                     </select>
-                  </span>
-                </label>
+                  </label>
+                )}
                 <label className="sm:col-span-2">
                   <span className={label}>
                     Anything we should know? <span className="font-normal text-[#1C2226]/50">(optional)</span>
                   </span>
-                  <textarea name="message" rows={2} className={field} placeholder="Riding experience, pillion, rental or own bike..." />
+                  <textarea name="message" rows={2} maxLength={3000} className={field} placeholder="Riding experience, pillion, rental or own bike..." />
                 </label>
+                {/* bots fill this in, people never see it */}
+                <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
+                  <input name="rb_extra" tabIndex={-1} autoComplete="off" />
+                </div>
+                {error && (
+                  <p role="alert" className="rounded-xl bg-[#B42318]/10 px-4 py-3 text-sm font-semibold text-[#B42318] sm:col-span-2">
+                    {error}
+                  </p>
+                )}
                 <div className="mt-1 flex flex-wrap items-center gap-4 sm:col-span-2">
-                  <button type="submit" className={`flex items-center gap-2 rounded-full px-7 py-3.5 font-bold transition hover:-translate-y-0.5 ${a.btn}`}>
-                    <Send className="size-4" /> Send enquiry
+                  <button type="submit" disabled={busy} className={`flex disabled:opacity-70 items-center gap-2 rounded-full px-7 py-3.5 font-bold transition hover:-translate-y-0.5 ${a.btn}`}>
+                    {busy ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />} {busy ? "Sending" : "Send enquiry"}
                   </button>
                   <a href={WHATSAPP_URL} className="flex items-center gap-2 font-semibold text-[#128C4A]">
                     <WhatsAppIcon className="size-5" /> Or chat on WhatsApp
