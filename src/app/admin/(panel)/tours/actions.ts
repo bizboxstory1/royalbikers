@@ -90,9 +90,11 @@ export async function createCategory(name: string) {
   return { ok: true as const, category: { id: String(c._id), name: c.name, slug } };
 }
 
+export type UploadSub = "tours" | "itinerary" | "seo" | "team" | "riders";
+
 /* ---------- photos: the browser uploads straight to Cloudinary with this signature ---------- */
 
-export async function signUpload(sub: "tours" | "itinerary" | "seo") {
+export async function signUpload(sub: UploadSub) {
   await requireAdmin();
   const cloudinary = getCloudinary();
   const timestamp = Math.round(Date.now() / 1000);

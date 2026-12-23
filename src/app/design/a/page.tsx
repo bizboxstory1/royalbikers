@@ -7,6 +7,7 @@ import TrackingPromo from "@/components/design/TrackingPromo";
 import { PartnersStrip, RePartnerBadge, SiteFooter } from "@/components/design/Brand";
 import { Team } from "@/components/design/People";
 import { QuoteSpotlight } from "@/components/design/SectionsClient";
+import { getTeam, getTestimonials } from "@/lib/people/data";
 import { photos, stats, tours } from "../data";
 import { Departures, HeroSearch } from "../home/finder";
 
@@ -26,7 +27,8 @@ const c = {
 const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const wrap = "mx-auto max-w-[90rem] px-4 sm:px-8";
 
-export default function DirectionA() {
+export default async function DirectionA() {
+  const [team, quotes] = await Promise.all([getTeam(), getTestimonials()]);
   return (
     <div className={`${saira.className} min-h-screen`} style={{ background: c.stone, color: c.graphite }}>
       <style>{`
@@ -121,18 +123,18 @@ export default function DirectionA() {
       </section>
 
       {/* ============ TEAM ============ */}
-      <Team variant="livery" font={display} />
+      <Team variant="livery" font={display} team={team} />
 
       {/* ============ LIVE TRACKING (3D) ============ */}
       <TrackingPromo font={display} tone="light" flip />
 
       {/* ============ TESTIMONIAL with the 750 ============ */}
-      <section className="relative overflow-hidden py-24">
+      {quotes.length > 0 && <section className="relative overflow-hidden py-24">
         <div className={`grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] ${wrap}`}>
           <div>
             <h2 className={`${display} text-6xl sm:text-8xl`}>Riders say it best</h2>
             <div className="mt-10">
-              <QuoteSpotlight font={display} />
+              <QuoteSpotlight font={display} quotes={quotes} />
             </div>
           </div>
           <div className="relative">
@@ -140,7 +142,7 @@ export default function DirectionA() {
             <img src="/bikes/himalayan-750.png" alt="Royal Enfield Himalayan 750" className="relative w-full" />
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* ============ PARTNERS ============ */}
       <PartnersStrip font={display} layout="grid" />

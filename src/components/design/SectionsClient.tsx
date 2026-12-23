@@ -3,7 +3,9 @@
 /* Interactive section variants: a hover list of tours and a quote spotlight. */
 import { useState } from "react";
 import { ArrowUpRight, Quote } from "lucide-react";
-import { homeTours, testimonials } from "@/app/design/home/content";
+import { homeTours } from "@/app/design/home/content";
+import type { Quote as RiderQuote } from "@/lib/people/schema";
+import RiderPhoto from "./RiderPhoto";
 
 /* ---------------- Tours as a big name list; the photo follows the row you point at ---------------- */
 export function TourHoverList({ font }: { font: string }) {
@@ -55,23 +57,25 @@ export function TourHoverList({ font }: { font: string }) {
 }
 
 /* ---------------- One big quote; rider photos switch it ---------------- */
-export function QuoteSpotlight({ font }: { font: string }) {
+export function QuoteSpotlight({ font, quotes }: { font: string; quotes: RiderQuote[] }) {
   const [i, setI] = useState(0);
-  const t = testimonials[i];
+  const t = quotes[i] ?? quotes[0];
+  if (!t) return null;
   return (
     <div>
       <figure className="relative">
         <Quote className="size-14 text-[#EF7F1A]" />
-        <blockquote key={t.name} className={`${font} mt-4 animate-[rb-fade_.5s_ease] text-4xl leading-[1.05] sm:text-5xl`}>
+        <blockquote key={t.id} className={`${font} mt-4 animate-[rb-fade_.5s_ease] text-4xl leading-[1.05] sm:text-5xl`}>
           {t.quote}
         </blockquote>
         <figcaption className="mt-6 text-lg">
-          <span className="font-bold">{t.name}</span>, {t.from}
+          <span className="font-bold">{t.name}</span>
+          {t.from && `, ${t.from}`}
         </figcaption>
       </figure>
       <ul className="mt-10 flex flex-wrap gap-3" role="tablist" aria-label="Choose a rider">
-        {testimonials.map((r, n) => (
-          <li key={r.name}>
+        {quotes.map((r, n) => (
+          <li key={r.id}>
             <button
               role="tab"
               aria-selected={n === i}
@@ -80,7 +84,7 @@ export function QuoteSpotlight({ font }: { font: string }) {
               className={`block size-16 overflow-hidden transition ${n === i ? "scale-110 ring-4 ring-[#EF7F1A]" : "opacity-60 grayscale hover:opacity-100 hover:grayscale-0"}`}
               style={{ clipPath: "polygon(14% 0,100% 0,86% 100%,0 100%)" }}
             >
-              <img src={r.photo} alt="" className="size-full object-cover" />
+              <RiderPhoto rider={r} className="size-full" />
             </button>
           </li>
         ))}

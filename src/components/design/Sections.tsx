@@ -3,7 +3,9 @@
    Server components only; the interactive ones live in SectionsClient.tsx. */
 import { ChevronDown, Globe, Mountain } from "lucide-react";
 import { topoLines } from "@/app/design/home/RouteMap";
-import { homeTours, testimonials } from "@/app/design/home/content";
+import { homeTours } from "@/app/design/home/content";
+import type { Quote } from "@/lib/people/schema";
+import RiderPhoto from "./RiderPhoto";
 import SiteMenu from "./SiteMenu";
 
 /* ---------------- Topographic contour lines as a section background ---------------- */
@@ -94,15 +96,18 @@ export function TourAtlas({ font }: { font: string }) {
 }
 
 /* ---------------- Rider quotes on two moving rows ---------------- */
-export function QuoteMarquee({ font }: { font: string }) {
-  const rowA = [...testimonials, ...testimonials];
-  const rowB = [...testimonials.slice(2), ...testimonials.slice(0, 2)];
+export function QuoteMarquee({ font, quotes }: { font: string; quotes: Quote[] }) {
+  if (!quotes.length) return null;
+  // each half has to be wider than the screen for the loop to look endless
+  const half = Array.from({ length: Math.ceil(5 / quotes.length) }, () => quotes).flat();
+  const rowA = [...half, ...half];
+  const rowB = [...half.slice(2), ...half.slice(0, 2)];
   const rowB2 = [...rowB, ...rowB];
-  const Card = ({ t }: { t: (typeof testimonials)[number] }) => (
+  const Card = ({ t }: { t: Quote }) => (
     <li className="w-[min(78vw,420px)] shrink-0 rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/10">
       <blockquote className="text-lg leading-snug text-white/90">&ldquo;{t.quote}&rdquo;</blockquote>
       <div className="mt-5 flex items-center gap-3">
-        <img src={t.photo} alt="" className="size-12 rounded-full object-cover grayscale" />
+        <RiderPhoto rider={t} className="size-12 rounded-full grayscale" />
         <p className="text-sm">
           <span className="block font-bold text-white">{t.name}</span>
           <span className="text-white/50">{t.from}</span>

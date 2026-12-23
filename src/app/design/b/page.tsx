@@ -1,3 +1,4 @@
+import { getTeam, getTestimonials } from "@/lib/people/data";
 import type { Metadata } from "next";
 import { Archivo, Newsreader } from "next/font/google";
 import TourCategories from "@/components/design/TourCategories";
@@ -26,7 +27,8 @@ const c = {
 const wide = "font-[family-name:var(--font-archivo)] [font-stretch:125%] font-extrabold tracking-[-0.02em]";
 const serif = "font-[family-name:var(--font-news)]";
 
-export default function DirectionB() {
+export default async function DirectionB() {
+  const [team, quotes] = await Promise.all([getTeam(), getTestimonials()]);
   return (
     <div className={`${archivo.variable} ${newsreader.variable} ${serif} min-h-screen`} style={{ background: c.snow, color: c.ink }}>
       {/* Hero: clean video + search */}
@@ -80,8 +82,8 @@ export default function DirectionB() {
 
       {/* Riders, with photos */}
       <div className="font-[family-name:var(--font-archivo)]">
-        <RiderQuotes font={`${wide} [font-stretch:110%]`} />
-        <Team variant="survey" font={`${wide} [font-stretch:110%]`} />
+        <RiderQuotes quotes={quotes} font={`${wide} [font-stretch:110%]`} />
+        <Team variant="survey" team={team} font={`${wide} [font-stretch:110%]`} />
         <PartnersStrip font={`${wide} [font-stretch:110%]`} layout="grid" />
       </div>
 

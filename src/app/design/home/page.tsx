@@ -12,6 +12,7 @@ import { Topo } from "@/components/design/Sections";
 import { photos, stats } from "../data";
 import { posts } from "./content";
 import { Departures, HeroSearch } from "./finder";
+import { getTeam, getTestimonials } from "@/lib/people/data";
 import { getTourCards } from "@/lib/tours/data";
 import { withSamples } from "@/lib/tours/cards";
 
@@ -33,7 +34,8 @@ const wrap = "mx-auto max-w-[90rem] px-4 sm:px-8";
 const nav = [["Tours", "/tours"], ["Dates", "/availability"], ["Track my tour", "#"], ["About", "#"], ["Blog", "#"]];
 
 export default async function HomePreview() {
-  const tours = withSamples((await getTourCards()).tours);
+  const [cards, team, quotes] = await Promise.all([getTourCards(), getTeam(), getTestimonials()]);
+  const tours = withSamples(cards.tours);
   const pending = tours.filter((t) => !t.href);
   return (
     <div className={`${saira.className} min-h-screen`} style={{ background: c.stone, color: c.graphite }}>
@@ -186,10 +188,10 @@ export default async function HomePreview() {
       </section>
 
       {/* ================= TEAM ================= */}
-      <Team variant="trail" font={display} />
+      <Team variant="trail" team={team} font={display} />
 
       {/* ================= TESTIMONIALS: stacked 3D cards ================= */}
-      <section className="overflow-hidden py-24">
+      {quotes.length > 0 && <section className="overflow-hidden py-24">
         <div className={`grid items-center gap-16 lg:grid-cols-2 ${wrap}`}>
           <div>
             <h2 className={`${display} text-5xl sm:text-7xl`}>From riders who did it</h2>
@@ -198,10 +200,10 @@ export default async function HomePreview() {
             </p>
           </div>
           <div className="flex justify-center lg:justify-end lg:pr-10">
-            <TestimonialCards font={display} />
+            <TestimonialCards font={display} quotes={quotes} />
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* ================= PARTNERS ================= */}
       <PartnersStrip font={display} />

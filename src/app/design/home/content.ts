@@ -238,39 +238,6 @@ export const categories = [
   },
 ];
 
-export const testimonials = [
-  {
-    quote: "Unreal. It's probably one of the best trips of my life. You can't get this anywhere else in the world.",
-    name: "Karl Hinton",
-    from: "Australia",
-    photo: "/riders/karl-hinton.jpg",
-  },
-  {
-    quote: "Wow, what an adventure. It's something you should do once in your life, and something you won't forget. So go and do it.",
-    name: "Sydney Wates",
-    from: "Australia",
-    photo: "/riders/sydney-wates.jpg",
-  },
-  {
-    quote: "An absolutely amazing ride. Scary at times, enjoyable at others. I would recommend it to everyone at least once in their life.",
-    name: "Arthur Sitaramayya",
-    from: "Australia",
-    photo: "/riders/arthur-sitaramayya.jpg",
-  },
-  {
-    quote: "The views and everything are stunning. It's so different to Australia, but it's a good experience. It's breathtaking.",
-    name: "Jayden Hazell",
-    from: "Australia",
-    photo: "/riders/jayden-hazell.jpg",
-  },
-  {
-    quote: "Very different from what I expected. Sometimes overwhelming, but overall enjoyable. It's an adventure.",
-    name: "Rosemary Wyen",
-    from: "Australia",
-    photo: "/riders/rosemary-wyen.jpg",
-  },
-];
-
 export const posts = [
   {
     title: "Royal Enfield motorcycle tours in India from the UK (2027): costs, flights, visas and what's included",
@@ -289,27 +256,6 @@ export const posts = [
 export const socialProjects = [
   { name: "Spread warmth at Puga", about: "Warm clothes, comfort and schooling for nomadic children in Puga, Ladakh.", image: `${UP}/2025/10/img4.jpg` },
   { name: "Lamas of Light", about: "Supporting the monastery school at Hanle.", image: `${UP}/2023/10/DSC00283.jpg` },
-];
-
-export const team = [
-  {
-    name: "Manish Bhaskar",
-    role: "Founder and ride leader",
-    about: "Started Royal Bikers with the first One Ride in 2013 and still leads the tours himself.",
-    photo: "/team/manish-bhaskar.jpg",
-  },
-  {
-    name: "Sakshi Bhasin",
-    role: "Co-founder and chief experience officer",
-    about: "Looks after every rider from the first enquiry to the last night of the tour.",
-    photo: "/team/sakshi-bhasin.jpg",
-  },
-  {
-    name: "Kevin McLeod",
-    role: "Ride ambassador, Australia",
-    about: "Your first contact in Australia, and a regular on the Himalayan rides.",
-    photo: "/team/kevin-mcleod.jpg",
-  },
 ];
 
 /** Partner logos from the current site. Add more here as the client sends them. */

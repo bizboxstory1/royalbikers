@@ -1,11 +1,11 @@
 "use client";
 
-import { signUpload } from "../actions";
+import { signUpload, type UploadSub } from "../actions";
 import type { TourImage } from "@/lib/tours/schema";
 export { thumb } from "@/lib/images";
 
 /** Uploads one file straight from the browser to Cloudinary, signed by our server. */
-export async function uploadImage(file: File, folder: "tours" | "itinerary" | "seo", onProgress?: (pct: number) => void): Promise<TourImage> {
+export async function uploadImage(file: File, folder: UploadSub, onProgress?: (pct: number) => void): Promise<TourImage> {
   const sig = await signUpload(folder);
   const body = new FormData();
   body.append("file", file);

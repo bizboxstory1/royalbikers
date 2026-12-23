@@ -6,6 +6,8 @@ import { RePartnerBadge, SiteFooter } from "@/components/design/Brand";
 import RouteExperience from "@/components/tour/RouteExperience";
 import { BookingBar, CurrencySwitch, Dates, Depth, EnquireButton, Gallery, PriceFrom, PriceTable, type Cur } from "@/components/tour/TourClient";
 import { getTourCards, listCategoriesCached, listPublishedTours, type TourRecord } from "@/lib/tours/data";
+import { getTestimonials } from "@/lib/people/data";
+import RiderPhoto from "@/components/design/RiderPhoto";
 import { CURRENCIES, DESTINATIONS } from "@/lib/tours/schema";
 import { monthsText, withSamples } from "@/lib/tours/cards";
 import type { Pt } from "@/lib/map/route";
@@ -19,11 +21,13 @@ const strip = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " 
 
 /** The whole tour page for one tour. Used by the public page and by the admin preview. */
 export default async function TourBody({ t }: { t: TourRecord }) {
-  const [all, cats, cards] = await Promise.all([
+  const [all, cats, cards, said] = await Promise.all([
     listPublishedTours().catch(() => []),
     listCategoriesCached().catch(() => []),
     getTourCards().catch(() => ({ tours: [] })),
+    getTestimonials().catch(() => []),
   ]);
+  const quotes = said.filter((q) => q.tour === t.id);
 
   const available = CURRENCIES.filter((c) => t.prices.rider[c] != null) as Cur[];
   // past dates are already left out by the page that loads the tour
@@ -279,6 +283,27 @@ export default async function TourBody({ t }: { t: TourRecord }) {
         <section className={`${wrap} overflow-x-clip pb-16 sm:pb-24`}>
           <h2 className={`${display} mb-8 text-5xl leading-[0.9] sm:text-6xl`}>From the road</h2>
           <Gallery images={photos} />
+        </section>
+      )}
+
+      {/* ================= RIDERS OF THIS TOUR ================= */}
+      {quotes.length > 0 && (
+        <section className={`${wrap} pb-16 sm:pb-24`}>
+          <h2 className={`${display} mb-8 text-5xl leading-[0.9] sm:text-6xl`}>Riders who did it</h2>
+          <ul className={`grid gap-4 ${quotes.length > 1 ? "md:grid-cols-2" : ""} ${quotes.length > 2 ? "xl:grid-cols-3" : ""}`}>
+            {quotes.map((q) => (
+              <li key={q.id} className="flex flex-col rounded-[1.5rem] bg-white p-6 sm:p-7">
+                <blockquote className="max-w-[60ch] text-lg leading-snug sm:text-xl">&ldquo;{q.quote}&rdquo;</blockquote>
+                <p className="mt-auto flex items-center gap-3 pt-6">
+                  <RiderPhoto rider={q} className="size-12 rounded-full" />
+                  <span>
+                    <span className="block font-bold">{q.name}</span>
+                    <span className="text-[#1C2226]/65">{q.from}</span>
+                  </span>
+                </p>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

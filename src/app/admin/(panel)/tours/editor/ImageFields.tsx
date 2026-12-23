@@ -9,8 +9,9 @@ import { GripVertical, ImagePlus, Loader2, Trash2, UploadCloud } from "lucide-re
 import type { TourImage } from "@/lib/tours/schema";
 import { thumb, uploadImage } from "./upload";
 import { inputCls } from "./fields";
+import type { UploadSub } from "../actions";
 
-type Folder = "tours" | "itinerary" | "seo";
+type Folder = UploadSub;
 
 function useUploader(folder: Folder) {
   const [busy, setBusy] = useState<{ done: number; total: number; pct: number } | null>(null);

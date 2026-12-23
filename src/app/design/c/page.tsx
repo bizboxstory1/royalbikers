@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { getTeam, getTestimonials } from "@/lib/people/data";
 import type { Metadata } from "next";
 import { Big_Shoulders, Hanken_Grotesk } from "next/font/google";
 import SiteMenu from "@/components/design/SiteMenu";
@@ -19,7 +20,8 @@ const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" })
 const big = "font-[family-name:var(--font-shoulders)] font-black uppercase leading-[0.85]";
 const orange = "#EF7F1A";
 
-export default function DirectionC() {
+export default async function DirectionC() {
+  const [team, quotes] = await Promise.all([getTeam(), getTestimonials()]);
   return (
     <div className={`${shoulders.variable} ${hanken.variable} min-h-screen bg-black font-[family-name:var(--font-hanken)] text-[#F2F2F2]`}>
       <style>{`
@@ -89,10 +91,10 @@ export default function DirectionC() {
       <TrackingPromo font={`${big} normal-case`} tone="dark" />
 
       {/* Riders, with photos */}
-      <QuoteMarquee font={big} />
+      <QuoteMarquee quotes={quotes} font={big} />
 
       {/* Team */}
-      <Team variant="night" font={big} />
+      <Team variant="night" team={team} font={big} />
 
       {/* Partners */}
       <PartnersStrip font={big} tone="dark" />
