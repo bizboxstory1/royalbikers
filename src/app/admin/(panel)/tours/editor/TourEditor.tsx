@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useTransition } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -50,6 +50,21 @@ export default function TourEditor({ id, initial, categories: initialCats }: { i
   const dirty = useMemo(() => JSON.stringify(tour) !== saved, [tour, saved]);
   const set = (p: Partial<TourInput>) => setTour((t) => ({ ...t, ...p }));
 
+  // Next.js keeps a page's state when you leave it: once a tour is created, "New tour" has to start empty again
+  const created = useRef(false);
+  useLayoutEffect(
+    () => () => {
+      if (!created.current) return;
+      created.current = false;
+      slugTouched.current = false;
+      setTour(initial);
+      setSaved(JSON.stringify(initial));
+      setTab("basics");
+      setToast("");
+    },
+    [initial],
+  );
+
   // warn before leaving with unsaved changes
   useEffect(() => {
     if (!dirty) return;
@@ -72,8 +87,10 @@ export default function TourEditor({ id, initial, categories: initialCats }: { i
       setSaved(JSON.stringify(tour));
       setToast(tour.status === "published" ? "Saved. The website is updated." : "Saved as a draft.");
       setTimeout(() => setToast(""), 3500);
-      if (!id) router.replace(`/admin/tours/${res.id}`);
-      else router.refresh();
+      if (!id) {
+        created.current = true;
+        router.replace(`/admin/tours/${res.id}`);
+      } else router.refresh();
     });
 
   // Ctrl/Cmd + S saves
