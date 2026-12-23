@@ -6,6 +6,7 @@ import { Category } from "@/models/Category";
 import { Departure } from "@/models/Departure";
 import { tourSchema, type TourInput } from "./schema";
 import { monthsText, type CardCategory, type TourCardData } from "./cards";
+import type { AvailabilityTour, Ride } from "./availability";
 import { thumb } from "@/lib/images";
 
 export type TourRecord = TourInput & { id: string; updatedAt: string };
@@ -86,6 +87,36 @@ export async function getTourCards(): Promise<{ tours: TourCardData[]; categorie
         .map((d) => ({ start: day(d.startDate), seatsLeft: (d.totalSeats ?? 0) - (d.bookedSeats ?? 0) })),
     })),
     categories: cats.map((c) => ({ key: c.slug, name: c.name, about: c.description })),
+  };
+}
+
+/** Every coming start date of the published tours, full ones included, for the availability page. */
+export async function getAvailability(): Promise<{ today: string; tours: AvailabilityTour[]; rides: Ride[] }> {
+  "use cache";
+  cacheTag("tours");
+  cacheLife("hours"); // drops dates that have passed
+  const tours = await listPublishedTours();
+  const today = day(new Date());
+  await connectDB();
+  const deps = await Departure.find({ status: { $ne: "cancelled" }, startDate: { $gte: new Date(today) } }).sort({ startDate: 1 }).lean();
+  const slugs = new Map(tours.map((t) => [t.id, t.slug]));
+  return {
+    today,
+    tours: tours.map((t) => ({
+      slug: t.slug,
+      name: t.title,
+      image: t.hero ? thumb(t.hero.url, 480) : t.gallery[0] ? thumb(t.gallery[0].url, 480) : "",
+      nights: t.nights,
+      from: t.startPoint,
+      to: t.endPoint || t.startPoint,
+      prices: t.prices.rider,
+    })),
+    rides: deps.flatMap((d) => {
+      const tour = slugs.get(String(d.tour));
+      if (!tour) return [];
+      const left = d.status === "sold_out" ? 0 : Math.max(0, (d.totalSeats ?? 0) - (d.bookedSeats ?? 0));
+      return [{ id: String(d._id), tour, start: day(d.startDate), end: day(d.endDate), seatsLeft: left, guaranteed: d.status === "guaranteed" }];
+    }),
   };
 }
 

@@ -29,7 +29,7 @@ const items = (motoIcon?: string): { label: string; note: string; icon: ReactNod
       <img src="/brand/moto-icon.png" alt="" className={`h-6 w-auto sm:h-9 ${motoIcon ?? ""}`} />
     ),
   },
-  { label: "Availability", note: "Pick a tour and a date", icon: <CalendarCheck className="size-6 sm:size-9" strokeWidth={1.5} /> },
+  { label: "Availability", href: "/availability", note: "Pick a tour and a date", icon: <CalendarCheck className="size-6 sm:size-9" strokeWidth={1.5} /> },
   { label: "Track my tour", note: "Follow the group live", icon: <MapPinned className="size-6 sm:size-9" strokeWidth={1.5} /> },
   { label: "About us", note: "Riding since 2013", icon: <Mountain className="size-6 sm:size-9" strokeWidth={1.5} /> },
   { label: "Blog", note: "Stories from the road", icon: <BookOpen className="size-6 sm:size-9" strokeWidth={1.5} /> },

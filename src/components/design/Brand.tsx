@@ -123,7 +123,7 @@ function PartnersGrid({ font }: { font: string }) {
 
 /* ---------------- Footer ---------------- */
 const company = ["Who we are", "Photos", "Videos", "Social initiatives", "Customise my tour", "Partner with us", "Blog"];
-const help = ["FAQs", "Track my tour", "Terms and conditions", "Cancellation policy", "Refund policy", "Privacy policy"];
+const help = ["Dates and availability", "FAQs", "Track my tour", "Terms and conditions", "Cancellation policy", "Refund policy", "Privacy policy"];
 
 type FooterStyle = "band" | "slant" | "topo" | "wordmark";
 
@@ -251,7 +251,7 @@ export function SiteFooter({
           <ul className="mt-4 grid gap-2.5 text-white/65">
             {help.map((l) => (
               <li key={l}>
-                <a href="#" className="hover:text-white">
+                <a href={l === "Dates and availability" ? "/availability" : "#"} className="hover:text-white">
                   {l}
                 </a>
               </li>

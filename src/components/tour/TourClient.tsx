@@ -114,7 +114,7 @@ export function BookingBar({ title, slug, rider, available, next }: { title: str
 /* ---------------- dates and prices ---------------- */
 
 type Dep = { id: string; startDate: string; endDate: string; seatsLeft: number; status: string };
-const range = (a: string, b: string) => {
+export const range = (a: string, b: string) => {
   const s = new Date(`${a}T00:00:00Z`);
   const e = new Date(`${b}T00:00:00Z`);
   const sameMonth = s.getUTCMonth() === e.getUTCMonth() && s.getUTCFullYear() === e.getUTCFullYear();

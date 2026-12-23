@@ -234,6 +234,9 @@ export default async function TourBody({ t }: { t: TourRecord }) {
               <CurrencySwitch available={available} />
             </div>
             <Dates deps={deps} slug={t.slug} title={t.title} rider={t.prices.rider} available={available} />
+            <Link href={`/availability?tour=${t.slug}`} className="mt-5 inline-block font-bold underline decoration-[#EF7F1A] decoration-2 underline-offset-4">
+              Check the date that suits you
+            </Link>
           </div>
           {available.length > 0 && (
             <div className="lg:sticky lg:top-24 lg:self-start">

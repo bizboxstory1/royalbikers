@@ -30,7 +30,7 @@ const c = {
 const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const wrap = "mx-auto max-w-[90rem] px-4 sm:px-8";
 
-const nav = [["Tours", "/tours"], ["Dates", "#departures"], ["Track my tour", "#"], ["About", "#"], ["Blog", "#"]];
+const nav = [["Tours", "/tours"], ["Dates", "/availability"], ["Track my tour", "#"], ["About", "#"], ["Blog", "#"]];
 
 export default async function HomePreview() {
   const tours = withSamples((await getTourCards()).tours);

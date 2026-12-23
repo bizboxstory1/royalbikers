@@ -20,7 +20,7 @@ export function WhatsAppIcon({ className = "size-5" }: { className?: string }) {
 }
 
 /** What the visitor was looking at when they opened the form. */
-export type EnquiryAbout = { tour?: string; title?: string; departure?: { id: string; label: string } };
+export type EnquiryAbout = { tour?: string; title?: string; departure?: { id: string; label: string }; riders?: number; message?: string };
 
 /** Opens the enquiry form from anywhere on the page. */
 export function openEnquiry(about: EnquiryAbout = {}) {
@@ -136,7 +136,7 @@ export function FloatingActions({ look, tours }: { look: FloatingLook; tours: To
         </>
       )}
 
-      <EnquiryDialog key={`${about.tour ?? ""}|${about.departure?.id ?? ""}`} about={about} open={open} onClose={() => setOpen(false)} look={look} tours={tours} />
+      <EnquiryDialog key={`${about.tour ?? ""}|${about.departure?.id ?? ""}|${about.riders ?? ""}|${about.message ?? ""}`} about={about} open={open} onClose={() => setOpen(false)} look={look} tours={tours} />
     </>
   );
 }
@@ -196,7 +196,7 @@ const accents: Record<FloatingLook, { btn: string; ring: string }> = {
 function EnquiryDialog({ open, onClose, look, about, tours }: { tours: TourOption[]; open: boolean; onClose: () => void; look: FloatingLook; about: EnquiryAbout }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [sent, setSent] = useState<string | null>(null);
-  const [riders, setRiders] = useState(1);
+  const [riders, setRiders] = useState(about.riders ?? 1);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [fields, setFields] = useState<Partial<Record<EnquiryField, string>>>({});
@@ -383,7 +383,7 @@ function EnquiryDialog({ open, onClose, look, about, tours }: { tours: TourOptio
                   <span className={label}>
                     Anything we should know? <span className="font-normal text-[#1C2226]/50">(optional)</span>
                   </span>
-                  <textarea name="message" rows={2} maxLength={3000} className={field} placeholder="Riding experience, pillion, rental or own bike..." />
+                  <textarea name="message" defaultValue={about.message} rows={2} maxLength={3000} className={field} placeholder="Riding experience, pillion, rental or own bike..." />
                 </label>
                 {/* bots fill this in, people never see it */}
                 <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
