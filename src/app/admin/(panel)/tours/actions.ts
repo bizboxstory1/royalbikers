@@ -10,6 +10,7 @@ import { Departure } from "@/models/Departure";
 import { Category } from "@/models/Category";
 import { tourSchema, slugify, type RouteStop } from "@/lib/tours/schema";
 import { thin } from "@/lib/map/route";
+import { roadRoute } from "@/lib/map/roads";
 import { addElevation } from "@/lib/map/elevation";
 
 export type SaveResult = { ok: true; id: string; slug: string } | { ok: false; error: string; fields?: Record<string, string> };
@@ -119,11 +120,9 @@ export async function buildRoadRoute(stops: RouteStop[]): Promise<RouteResult> {
   const pts = stops.filter((s) => Number.isFinite(s.lat) && Number.isFinite(s.lng));
   if (pts.length < 2) return { ok: false, error: "Add at least two stops first." };
   try {
-    const coords = pts.map((p) => `${p.lng},${p.lat}`).join(";");
-    const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson`);
-    const json = await res.json();
-    if (json.code !== "Ok") return { ok: false, error: "No road route found between these stops. Move a stop closer to a road and try again." };
-    return { ok: true, line: await withElevation(cleanLine(json.routes[0].geometry.coordinates)) };
+    const road = await roadRoute(pts);
+    if (!road) return { ok: false, error: "No road route found between these stops. Move a stop closer to a road and try again." };
+    return { ok: true, line: await withElevation(cleanLine(road.line)) };
   } catch {
     return { ok: false, error: "The route service didn't respond. Try again in a minute." };
   }

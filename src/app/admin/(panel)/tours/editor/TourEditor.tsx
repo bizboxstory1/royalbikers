@@ -105,9 +105,9 @@ export default function TourEditor({ id, initial, categories: initialCats }: { i
           </Link>
           <h1 className="min-w-0 flex-1 truncate text-xl font-bold sm:text-2xl">{tour.title || "New tour"}</h1>
           <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${tour.status === "published" ? "bg-[#1E3B34] text-white" : "bg-[#1C2226]/10"}`}>{tour.status === "published" ? "Published" : "Draft"}</span>
-          {id && initial.status === "published" && (
-            <a href={`/tours/${initial.slug}`} target="_blank" className="hidden items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold hover:bg-[#1C2226]/5 sm:flex">
-              <ExternalLink className="size-4" /> View
+          {id && (
+            <a href={initial.status === "published" ? `/tours/${initial.slug}` : `/admin/preview/${id}`} target="_blank" className="hidden items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold hover:bg-[#1C2226]/5 sm:flex">
+              <ExternalLink className="size-4" /> {initial.status === "published" ? "View" : "Preview"}
             </a>
           )}
           <button type="button" onClick={save} disabled={pending || (!dirty && !!id)} className="flex items-center gap-2 rounded-xl bg-[#1C2226] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-black disabled:opacity-40">

@@ -28,17 +28,19 @@ export type CardCategory = { key: string; name: string; about: string };
 export const pricedIn = (m: Money): Currency[] => CURRENCIES.filter((c) => m[c] != null);
 
 const FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-/** [6,7,8,9] → "Jun to Sep". Also reads runs across the new year, such as Oct to Mar. */
+/** [6,7,8,9] → "Jun to Sep", [3,4,5,9,10,11] → "Mar to May, Sep to Nov". Runs may cross the new year, such as Oct to Mar. */
 export function monthsText(months: number[], long = false) {
   const m = [...new Set(months)].sort((a, b) => a - b);
   const name = (x: number) => (long ? FULL : MONTHS)[x - 1];
   if (m.length === 12) return "All year";
-  const gaps = m.map((v, i) => (i === m.length - 1 ? m[0] + 12 - v : m[i + 1] - v) > 1);
-  if (m.length > 2 && gaps.filter(Boolean).length === 1) {
-    const last = gaps.indexOf(true);
-    return `${name(m[(last + 1) % m.length])} to ${name(m[last])}`;
+  const runs: number[][] = [];
+  for (const x of m) {
+    const last = runs.at(-1);
+    if (last && last.at(-1) === x - 1) last.push(x);
+    else runs.push([x]);
   }
-  return m.map(name).join(", ");
+  if (runs.length > 1 && m[0] === 1 && m.at(-1) === 12) runs.push([...runs.pop()!, ...runs.shift()!]);
+  return runs.map((r) => (r.length > 2 ? `${name(r[0])} to ${name(r.at(-1)!)}` : r.map(name).join(", "))).join(", ");
 }
 
 const fromSample = (t: HomeTour): TourCardData => ({

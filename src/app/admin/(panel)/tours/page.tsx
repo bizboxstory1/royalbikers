@@ -62,11 +62,9 @@ async function ToursList() {
             <Link href={`/admin/tours/${t.id}`} className="flex items-center gap-1.5 rounded-xl bg-[#1C2226] px-3.5 py-2 text-sm font-semibold text-white">
               <Pencil className="size-4" /> Edit
             </Link>
-            {t.status === "published" && (
-              <a href={`/tours/${t.slug}`} target="_blank" className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold hover:bg-[#1C2226]/5">
-                <ExternalLink className="size-4" /> View
-              </a>
-            )}
+            <a href={t.status === "published" ? `/tours/${t.slug}` : `/admin/preview/${t.id}`} target="_blank" className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold hover:bg-[#1C2226]/5">
+              <ExternalLink className="size-4" /> {t.status === "published" ? "View" : "Preview"}
+            </a>
             <DuplicateButton id={t.id} />
           </div>
         </li>
