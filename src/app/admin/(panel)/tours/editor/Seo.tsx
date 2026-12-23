@@ -31,9 +31,9 @@ export default function Seo({ tour, onChange }: { tour: TourInput; onChange: (se
   const missingAlt = [tour.hero, ...tour.gallery].filter((i) => i && !i.alt.trim()).length;
 
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <Card title="Search result" hint="How this tour shows up on Google. Leave a box empty to use the tour name and summary.">
-        <div className="grid gap-5">
+        <div className="grid grid-cols-1 gap-5">
           <Text label="Meta title" value={seo.metaTitle} onChange={(v) => set({ metaTitle: v })} placeholder={`${tour.title} | Royal Bikers`} max={60} hint="Up to 60 characters shows in full on Google." />
           <Area label="Meta description" value={seo.metaDescription} onChange={(v) => set({ metaDescription: v })} placeholder={tour.summary} max={160} rows={3} hint="Up to 160 characters. Say where, how long, and why ride it." />
 
@@ -57,7 +57,7 @@ export default function Seo({ tour, onChange }: { tour: TourInput; onChange: (se
       </Card>
 
       <Card title="Focus keyword" hint="The phrase people type into Google that this page should rank for.">
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <Text label="Keyword" value={seo.focusKeyword} onChange={(v) => set({ focusKeyword: v })} placeholder="leh ladakh motorcycle tour" />
           <ul className="grid gap-2 text-[15px]">
             {kw ? (
@@ -83,7 +83,7 @@ export default function Seo({ tour, onChange }: { tour: TourInput; onChange: (se
       </Card>
 
       <Card title="Advanced">
-        <div className="grid gap-5">
+        <div className="grid grid-cols-1 gap-5">
           <ListEditor items={seo.oldUrls} onChange={(v) => set({ oldUrls: v })} placeholder="/upcoming-tours/ultimate-himalayan-adventure/" addLabel="Add old link" />
           <p className="-mt-2 text-sm text-[#1C2226]/55">Old website links for this tour. Visitors and Google are sent to this page, so rankings carry over.</p>
           <Text label="Canonical link" value={seo.canonical} onChange={(v) => set({ canonical: v })} placeholder={`https://${SITE}/tours/${tour.slug}`} hint="Only change this if the same tour lives at another address." />

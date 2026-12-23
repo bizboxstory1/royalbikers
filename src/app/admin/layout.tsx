@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 const saira = Saira({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"], variable: "--font-saira" });
 
 export default function AdminRoot({ children }: { children: React.ReactNode }) {
-  return <div className={`${saira.variable} min-h-screen bg-[#F3F4F2] text-[#1C2226]`}>{children}</div>;
+  return <div className={`${saira.variable} min-h-screen bg-[#F3F4F2] text-[#1C2226] max-lg:[&_input]:text-base max-lg:[&_select]:text-base max-lg:[&_textarea]:text-base`}>{children}</div>;
 }

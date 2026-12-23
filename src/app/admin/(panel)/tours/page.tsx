@@ -37,28 +37,28 @@ async function ToursList() {
   return (
     <ul className="grid gap-3">
       {tours.map((t) => (
-        <li key={t.id} className="group grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-4 rounded-2xl border border-[#1C2226]/10 bg-white p-3 transition hover:border-[#1C2226]/25 sm:grid-cols-[7.5rem_minmax(0,1fr)_auto]">
+        <li key={t.id} className="group grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-x-3 gap-y-2.5 rounded-2xl border border-[#1C2226]/10 bg-white p-3 sm:gap-4 transition hover:border-[#1C2226]/25 sm:grid-cols-[7.5rem_minmax(0,1fr)_auto]">
           <Link href={`/admin/tours/${t.id}`} className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-[#1C2226]/5">
             {t.hero && <img src={thumb(t.hero, 300)} alt="" className="absolute inset-0 size-full object-cover" />}
           </Link>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <Link href={`/admin/tours/${t.id}`} className="truncate text-lg font-bold hover:underline">
+              <Link href={`/admin/tours/${t.id}`} className="line-clamp-2 font-bold leading-snug hover:underline sm:text-lg">
                 {t.title}
               </Link>
               <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${t.status === "published" ? "bg-[#1E3B34] text-white" : "bg-[#1C2226]/10"}`}>{t.status === "published" ? "Published" : "Draft"}</span>
               {t.featured && <Star className="size-4 fill-[#F4B223] text-[#F4B223]" aria-label="Featured" />}
             </div>
-            <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#1C2226]/60">
+            <p className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-sm sm:gap-x-4 sm:gap-y-1 text-[#1C2226]/60">
               <span>{destName(t.destination)}</span>
               <span>{t.nights} nights</span>
               <span className="flex items-center gap-1">
                 <CalendarDays className="size-3.5" /> {t.upcoming} upcoming date{t.upcoming === 1 ? "" : "s"}
               </span>
-              <span>Edited {ago(t.updatedAt)}</span>
+              <span className="max-sm:hidden">Edited {ago(t.updatedAt)}</span>
             </p>
           </div>
-          <div className="col-span-2 flex gap-1 sm:col-span-1">
+          <div className="col-span-2 flex gap-1 border-t border-[#1C2226]/10 pt-2.5 max-sm:*:flex-1 max-sm:*:justify-center sm:col-span-1 sm:border-0 sm:pt-0">
             <Link href={`/admin/tours/${t.id}`} className="flex items-center gap-1.5 rounded-xl bg-[#1C2226] px-3.5 py-2 text-sm font-semibold text-white">
               <Pencil className="size-4" /> Edit
             </Link>
@@ -76,9 +76,9 @@ async function ToursList() {
 export default function Page() {
   return (
     <div className="mx-auto max-w-6xl">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div className="mb-5 flex sm:mb-8 flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className={`${display} text-5xl sm:text-6xl`}>Tours</h1>
+          <h1 className={`${display} text-4xl sm:text-6xl`}>Tours</h1>
           <p className="mt-2 text-[#1C2226]/65">Photos, itinerary, route map, prices and dates for every tour.</p>
         </div>
         <Link href="/admin/tours/new" className="flex items-center gap-2 rounded-xl bg-[#EF7F1A] px-5 py-3 font-bold text-white transition hover:bg-[#d96f10]">

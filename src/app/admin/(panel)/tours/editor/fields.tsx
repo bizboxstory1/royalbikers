@@ -8,7 +8,7 @@ export const inputCls =
 
 export function Card({ title, hint, children, action }: { title?: string; hint?: string; children: React.ReactNode; action?: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-[#1C2226]/10 bg-white p-5 sm:p-6">
+    <section className="rounded-2xl border border-[#1C2226]/10 bg-white p-4 sm:p-6">
       {(title || action) && (
         <div className="mb-4 flex items-start justify-between gap-4">
           <div>
@@ -85,7 +85,7 @@ export function Text({
     <Field label={label} hint={hint} error={error} count={max ? value.length : undefined} max={max} className={className}>
       {(id) =>
         prefix ? (
-          <div className={`${inputCls} flex items-center gap-0 p-0`}>
+          <div className={`${inputCls} flex items-center gap-0 !p-0`}>
             <span className="shrink-0 select-none py-2.5 pl-3.5 text-[#1C2226]/45">{prefix}</span>
             <input id={id} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="min-w-0 flex-1 bg-transparent py-2.5 pr-3.5 outline-none" />
           </div>
@@ -145,7 +145,7 @@ export function Num({
   return (
     <Field label={label} hint={hint} className={className}>
       {(id) => (
-        <div className={`${inputCls} flex items-center gap-2 p-0`}>
+        <div className={`${inputCls} flex items-center gap-2 !p-0`}>
           <input
             id={id}
             type="number"
@@ -265,8 +265,8 @@ export function ListEditor({ items, onChange, placeholder, addLabel = "Add line"
       <ol className="grid gap-2">
         {items.map((it, i) => (
           <li key={i} className="group flex items-center gap-2">
-            <span className="w-6 shrink-0 text-right text-sm tabular-nums text-[#1C2226]/40">{i + 1}</span>
-            <input value={it} onChange={(e) => onChange(items.map((x, k) => (k === i ? e.target.value : x)))} className={`${inputCls} py-2`} />
+            <span className="w-6 shrink-0 text-right text-sm max-sm:hidden tabular-nums text-[#1C2226]/40">{i + 1}</span>
+            <textarea rows={1} value={it} onChange={(e) => onChange(items.map((x, k) => (k === i ? e.target.value.replace(/\s*\n\s*/g, " ") : x)))} className={`${inputCls} field-sizing-content resize-none py-2`} aria-label={`Line ${i + 1}`} />
             <div className="flex shrink-0 opacity-60 transition group-hover:opacity-100">
               <button type="button" onClick={() => move(i, -1)} className="rounded-lg p-1.5 hover:bg-[#1C2226]/5" aria-label="Move up">
                 <ArrowUp className="size-4" />

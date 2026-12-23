@@ -45,9 +45,9 @@ async function Inbox({ searchParams }: { searchParams: PageProps<"/admin/enquiri
         </p>
       )}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <nav aria-label="Filter by status" className="flex flex-wrap gap-1.5">
+        <nav aria-label="Filter by status" className="flex gap-1.5 max-sm:-mx-4 max-sm:w-screen max-sm:overflow-x-auto max-sm:px-4 max-sm:[scrollbar-width:none] sm:flex-wrap">
           {tabs.map((t) => (
-            <Link key={t.key} href={href({ status: t.key })} aria-current={status === t.key ? "page" : undefined} className={`rounded-full px-3.5 py-2 text-sm font-bold transition ${status === t.key ? "bg-[#1C2226] text-white" : "bg-white hover:bg-[#1C2226]/10"}`}>
+            <Link key={t.key} href={href({ status: t.key })} aria-current={status === t.key ? "page" : undefined} className={`shrink-0 rounded-full px-3.5 py-2 text-sm font-bold transition ${status === t.key ? "bg-[#1C2226] text-white" : "bg-white hover:bg-[#1C2226]/10"}`}>
               {t.label} <span className="tabular-nums opacity-60">{t.n}</span>
             </Link>
           ))}
@@ -88,8 +88,8 @@ async function Inbox({ searchParams }: { searchParams: PageProps<"/admin/enquiri
 export default function Page({ searchParams }: PageProps<"/admin/enquiries">) {
   return (
     <div className="mx-auto max-w-6xl">
-      <h1 className={`${display} text-5xl sm:text-6xl`}>Enquiries</h1>
-      <p className="mb-8 mt-2 text-[#1C2226]/65">Messages from the website form, newest first.</p>
+      <h1 className={`${display} text-4xl sm:text-6xl`}>Enquiries</h1>
+      <p className="mb-5 mt-2 sm:mb-8 text-[#1C2226]/65">Messages from the website form, newest first.</p>
       <Suspense fallback={<div className="grid gap-3">{[0, 1, 2].map((i) => <div key={i} className="h-20 animate-pulse rounded-2xl bg-[#1C2226]/5" />)}</div>}>
         <Inbox searchParams={searchParams} />
       </Suspense>

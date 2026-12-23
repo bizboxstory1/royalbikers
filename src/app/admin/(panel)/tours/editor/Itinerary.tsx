@@ -21,8 +21,8 @@ function DayCard({ id, n, day, open, onToggle, onChange, onRemove, onDuplicate }
   const route = [day.from, day.to].filter(Boolean).join(" → ");
   return (
     <li ref={setNodeRef} style={{ transform: CSS.Transform.toString(transform), transition }} className={`rounded-2xl border bg-white ${isDragging ? "z-10 border-[#EF7F1A] shadow-xl" : "border-[#1C2226]/10"}`}>
-      <div className="flex items-center gap-2 p-3 sm:p-4">
-        <button type="button" {...attributes} {...listeners} className="cursor-grab rounded-lg p-1.5 text-[#1C2226]/40 hover:bg-[#1C2226]/5 active:cursor-grabbing" aria-label={`Drag day ${n}`}>
+      <div className="flex items-center gap-1 p-2.5 sm:gap-2 sm:p-4">
+        <button type="button" {...attributes} {...listeners} className="cursor-grab touch-none rounded-lg p-2.5 sm:p-1.5 text-[#1C2226]/40 hover:bg-[#1C2226]/5 active:cursor-grabbing" aria-label={`Drag day ${n}`}>
           <GripVertical className="size-4" />
         </button>
         <button type="button" onClick={onToggle} className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-expanded={open}>
@@ -37,13 +37,13 @@ function DayCard({ id, n, day, open, onToggle, onChange, onRemove, onDuplicate }
         </button>
       </div>
       {open && (
-        <div className="grid gap-5 border-t border-[#1C2226]/10 p-4 sm:p-6">
+        <div className="grid grid-cols-1 gap-5 border-t border-[#1C2226]/10 p-4 sm:p-6">
           <Text label="Day title" value={day.title} onChange={(v) => set({ title: v })} placeholder="Leh to Nubra Valley" max={160} />
           <div className="grid gap-4 sm:grid-cols-2">
             <Text label="From" value={day.from} onChange={(v) => set({ from: v })} placeholder="Leh" />
             <Text label="To" value={day.to} onChange={(v) => set({ to: v })} placeholder="Nubra Valley" />
           </div>
-          <div className="grid gap-4 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <Num label="Distance" suffix="km" value={day.distanceKm} onChange={(v) => set({ distanceKm: v })} />
             <Num label="Riding time" suffix="hours" step={0.5} value={day.rideHours} onChange={(v) => set({ rideHours: v })} />
             <Text label="Pass or high point" value={day.highPoint} onChange={(v) => set({ highPoint: v })} placeholder="Khardung La" />
@@ -122,7 +122,7 @@ export default function Itinerary({ days, onChange }: { days: TourDay[]; onChang
   const totalKm = days.reduce((a, d) => a + (d.distanceKm ?? 0), 0);
 
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-1 gap-4">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#1C2226]/65">
         <span className="flex items-center gap-1.5">
           <BedDouble className="size-4" /> {days.length} days, {Math.max(0, days.length - 1)} nights
@@ -133,12 +133,12 @@ export default function Itinerary({ days, onChange }: { days: TourDay[]; onChang
           </span>
         )}
         <span className="flex items-center gap-1.5">
-          <Tent className="size-4" /> {days.filter((d) => d.stay === "camp").length} nights in camps
+          <Tent className="size-4" /> Nights in camps: {days.filter((d) => d.stay === "camp").length}
         </span>
       </div>
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
         <SortableContext items={ids} strategy={verticalListSortingStrategy}>
-          <ol className="grid gap-2.5">
+          <ol className="grid grid-cols-1 gap-2.5">
             {days.map((d, i) => (
               <DayCard
                 key={ids[i]}

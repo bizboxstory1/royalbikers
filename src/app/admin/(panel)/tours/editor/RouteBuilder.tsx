@@ -108,7 +108,7 @@ export default function RouteBuilder({
     let cancelled = false;
     brandStyle().then((style) => {
       if (cancelled || !box.current) return;
-      const mm = new maplibregl.Map({ container: box.current, style, center: [77.6, 34.1], zoom: 6, attributionControl: { compact: true } });
+      const mm = new maplibregl.Map({ container: box.current, style, center: [77.6, 34.1], zoom: 6, attributionControl: { compact: true }, cooperativeGestures: window.matchMedia("(pointer: coarse)").matches });
       m = mm;
       mm.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
       mm.on("load", () => {
@@ -251,7 +251,7 @@ export default function RouteBuilder({
   }
 
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <div className="grid gap-5 xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
         {/* stops */}
         <div className="flex flex-col gap-4">
@@ -267,11 +267,11 @@ export default function RouteBuilder({
 
           <PlaceSearch near={stops.at(-1)} onPick={(p) => setStops([...stops, { name: p.name, lat: p.lat, lng: p.lng, day: stops.at(-1)?.day ?? 1, kind: guessKind(p.name), altitudeFt: null }])} />
 
-          <ol className="grid max-h-[26rem] gap-1.5 overflow-y-auto pr-1">
+          <ol className="grid max-h-[24rem] gap-1.5 sm:max-h-[26rem] overflow-y-auto pr-1">
             {stops.map((st, i) => (
               <li key={i} className="grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-center gap-2 rounded-xl border border-[#1C2226]/10 bg-white p-2">
                 <span className="text-center text-sm font-bold tabular-nums text-[#1C2226]/50">{i + 1}</span>
-                <div className="grid gap-1.5">
+                <div className="grid grid-cols-1 gap-1.5">
                   <input value={st.name} onChange={(e) => setStops(stops.map((x, k) => (k === i ? { ...x, name: e.target.value } : x)), false)} className="w-full rounded-lg px-2 py-1 font-semibold outline-none hover:bg-[#1C2226]/5 focus:bg-[#EF7F1A]/5" aria-label="Stop name" />
                   <div className="flex flex-wrap items-center gap-1.5 px-1 text-sm">
                     <label className="flex items-center gap-1 text-[#1C2226]/60">
@@ -292,13 +292,13 @@ export default function RouteBuilder({
                   </div>
                 </div>
                 <div className="flex flex-col">
-                  <button type="button" onClick={() => i > 0 && setStops(stops.map((x, k) => (k === i - 1 ? stops[i] : k === i ? stops[i - 1] : x)))} className="rounded-md p-1 hover:bg-[#1C2226]/5" aria-label="Move up">
+                  <button type="button" onClick={() => i > 0 && setStops(stops.map((x, k) => (k === i - 1 ? stops[i] : k === i ? stops[i - 1] : x)))} className="rounded-md p-2 sm:p-1 hover:bg-[#1C2226]/5" aria-label="Move up">
                     <ArrowUp className="size-3.5" />
                   </button>
-                  <button type="button" onClick={() => i < stops.length - 1 && setStops(stops.map((x, k) => (k === i + 1 ? stops[i] : k === i ? stops[i + 1] : x)))} className="rounded-md p-1 hover:bg-[#1C2226]/5" aria-label="Move down">
+                  <button type="button" onClick={() => i < stops.length - 1 && setStops(stops.map((x, k) => (k === i + 1 ? stops[i] : k === i ? stops[i + 1] : x)))} className="rounded-md p-2 sm:p-1 hover:bg-[#1C2226]/5" aria-label="Move down">
                     <ArrowDown className="size-3.5" />
                   </button>
-                  <button type="button" onClick={() => setStops(stops.filter((_, k) => k !== i))} className="rounded-md p-1 text-[#B42318] hover:bg-[#B42318]/10" aria-label="Remove stop">
+                  <button type="button" onClick={() => setStops(stops.filter((_, k) => k !== i))} className="rounded-md p-2 sm:p-1 text-[#B42318] hover:bg-[#B42318]/10" aria-label="Remove stop">
                     <X className="size-3.5" />
                   </button>
                 </div>
@@ -335,7 +335,7 @@ export default function RouteBuilder({
             </div>
           )}
 
-          <div className="relative h-[28rem] overflow-hidden rounded-2xl border border-[#1C2226]/10 bg-[#E4E7E5] xl:h-[32rem]">
+          <div className="relative h-80 overflow-hidden rounded-2xl border border-[#1C2226]/10 bg-[#E4E7E5] sm:h-[28rem] xl:h-[32rem]">
             {/* inline position: the map library's own CSS would override a class here */}
             <div ref={box} style={{ position: "absolute", inset: 0 }} />
             {!ready && (

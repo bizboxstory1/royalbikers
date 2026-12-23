@@ -151,10 +151,10 @@ function Tile({ id, img, onAlt, onRemove, first }: { id: string; img: TourImage;
     <li ref={setNodeRef} style={{ transform: CSS.Transform.toString(transform), transition }} className={`overflow-hidden rounded-xl border border-[#1C2226]/10 bg-white ${isDragging ? "z-10 shadow-xl" : ""}`}>
       <div className="relative aspect-[4/3] bg-[#1C2226]/5">
         <img src={thumb(img.url)} alt={img.alt} className="absolute inset-0 size-full object-cover" />
-        <button type="button" {...attributes} {...listeners} className="absolute left-2 top-2 cursor-grab rounded-lg bg-white/90 p-1.5 active:cursor-grabbing" aria-label="Drag to reorder">
+        <button type="button" {...attributes} {...listeners} className="absolute left-2 top-2 cursor-grab touch-none rounded-lg bg-white/90 p-2.5 sm:p-1.5 active:cursor-grabbing" aria-label="Drag to reorder">
           <GripVertical className="size-4" />
         </button>
-        <button type="button" onClick={onRemove} className="absolute right-2 top-2 rounded-lg bg-white/90 p-1.5 text-[#B42318]" aria-label="Remove photo">
+        <button type="button" onClick={onRemove} className="absolute right-2 top-2 rounded-lg bg-white/90 p-2.5 sm:p-1.5 text-[#B42318]" aria-label="Remove photo">
           <Trash2 className="size-4" />
         </button>
         {first && <span className="absolute bottom-2 left-2 rounded-full bg-[#1C2226] px-2 py-0.5 text-xs font-semibold text-white">Shown first</span>}

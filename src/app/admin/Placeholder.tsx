@@ -9,7 +9,7 @@ export default function Placeholder({ href }: { href: string }) {
   if (!s) notFound();
   return (
     <div className="max-w-3xl">
-      <h1 className={`${display} text-5xl sm:text-6xl`}>{s.label}</h1>
+      <h1 className={`${display} text-4xl sm:text-6xl`}>{s.label}</h1>
       <p className="mt-2 text-[#1C2226]/65">{s.about}</p>
       <div className="mt-8 rounded-2xl border-2 border-dashed border-[#1C2226]/15 bg-white p-6 sm:p-8">
         <p className="flex items-center gap-2 font-bold">

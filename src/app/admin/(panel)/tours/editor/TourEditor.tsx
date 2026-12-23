@@ -98,29 +98,35 @@ export default function TourEditor({ id, initial, categories: initialCats }: { i
   return (
     <div className="mx-auto max-w-6xl">
       {/* top bar */}
-      <div className="sticky top-0 z-30 -mx-4 mb-6 border-b border-[#1C2226]/10 bg-[#F3F4F2]/95 px-4 pb-0 pt-3 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-12 lg:top-0 lg:px-12">
-        <div className="flex flex-wrap items-center gap-3">
-          <Link href="/admin/tours" className="flex items-center gap-1 rounded-lg py-1 pr-2 text-sm font-semibold text-[#1C2226]/60 hover:text-[#1C2226]">
-            <ArrowLeft className="size-4" /> Tours
+      <div className="sticky top-14 z-30 -mx-4 -mt-6 mb-5 border-b border-[#1C2226]/10 bg-[#F3F4F2]/95 px-4 pb-0 pt-2.5 backdrop-blur sm:-mx-8 sm:mb-6 sm:mt-0 sm:px-8 lg:-mx-12 lg:top-0 lg:px-12">
+        <div className="flex items-center gap-1 sm:gap-3">
+          <Link href="/admin/tours" aria-label="All tours" className="flex shrink-0 items-center gap-1 rounded-lg py-2.5 pr-2 text-sm font-semibold text-[#1C2226]/60 hover:text-[#1C2226]">
+            <ArrowLeft className="size-5 sm:size-4" /> <span className="max-sm:hidden">Tours</span>
           </Link>
-          <h1 className="min-w-0 flex-1 truncate text-xl font-bold sm:text-2xl">{tour.title || "New tour"}</h1>
-          <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${tour.status === "published" ? "bg-[#1E3B34] text-white" : "bg-[#1C2226]/10"}`}>{tour.status === "published" ? "Published" : "Draft"}</span>
+          <div className="min-w-0 flex-1">
+            <h1 className="truncate font-bold leading-tight sm:text-2xl">{tour.title || "New tour"}</h1>
+            <p className="text-xs text-[#1C2226]/60 sm:hidden">{tour.status === "published" ? "Published" : "Draft"}</p>
+          </div>
+          <span className={`rounded-full px-2.5 py-1 text-xs font-bold max-sm:hidden ${tour.status === "published" ? "bg-[#1E3B34] text-white" : "bg-[#1C2226]/10"}`}>{tour.status === "published" ? "Published" : "Draft"}</span>
           {id && (
-            <a href={initial.status === "published" ? `/tours/${initial.slug}` : `/admin/preview/${id}`} target="_blank" className="hidden items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold hover:bg-[#1C2226]/5 sm:flex">
-              <ExternalLink className="size-4" /> {initial.status === "published" ? "View" : "Preview"}
+            <a href={initial.status === "published" ? `/tours/${initial.slug}` : `/admin/preview/${id}`} target="_blank" className="flex shrink-0 items-center gap-1.5 rounded-xl p-3 text-sm font-semibold hover:bg-[#1C2226]/5 sm:px-3 sm:py-2">
+              <ExternalLink className="size-4" /> <span className="max-sm:sr-only">{initial.status === "published" ? "View" : "Preview"}</span>
             </a>
           )}
-          <button type="button" onClick={save} disabled={pending || (!dirty && !!id)} className="flex items-center gap-2 rounded-xl bg-[#1C2226] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-black disabled:opacity-40">
+          <button type="button" onClick={save} disabled={pending || (!dirty && !!id)} className="flex shrink-0 items-center gap-2 rounded-xl bg-[#1C2226] px-4 py-2.5 text-sm font-bold sm:px-5 text-white transition hover:bg-black disabled:opacity-40">
             {pending ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" />}
-            {pending ? "Saving" : id ? (dirty ? "Save changes" : "Saved") : "Create tour"}
+            {pending ? "Saving" : id ? (dirty ? "Save" : "Saved") : "Create"}
           </button>
         </div>
-        <nav className="-mb-px mt-3 flex gap-1 overflow-x-auto [scrollbar-width:none]" aria-label="Tour sections">
+        <nav className="-mb-px mt-1.5 flex gap-1 overflow-x-auto max-sm:-mx-4 max-sm:px-3 sm:mt-3 [scrollbar-width:none]" aria-label="Tour sections">
           {TABS.map((t) => (
             <button
               key={t.key}
               type="button"
-              onClick={() => setTab(t.key)}
+              onClick={(e) => {
+                setTab(t.key);
+                e.currentTarget.scrollIntoView({ inline: "center", block: "nearest" });
+              }}
               aria-current={tab === t.key}
               className={`relative shrink-0 border-b-2 px-3 py-2.5 text-sm font-semibold transition ${tab === t.key ? "border-[#EF7F1A] text-[#1C2226]" : "border-transparent text-[#1C2226]/55 hover:text-[#1C2226]"}`}
             >
@@ -154,10 +160,10 @@ export default function TourEditor({ id, initial, categories: initialCats }: { i
 
       {/* ------------ BASICS ------------ */}
       {tab === "basics" && (
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <div className="grid content-start gap-5">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <div className="grid grid-cols-1 content-start gap-5">
             <Card title="Tour">
-              <div className="grid gap-5">
+              <div className="grid grid-cols-1 gap-5">
                 <Text
                   label="Tour name"
                   value={tour.title}
@@ -167,7 +173,7 @@ export default function TourEditor({ id, initial, categories: initialCats }: { i
                 />
                 <Text
                   label="Page address"
-                  prefix="royalbikers.com/tours/"
+                  prefix="/tours/"
                   value={tour.slug}
                   error={err("slug")}
                   onChange={(v) => {
@@ -209,9 +215,9 @@ export default function TourEditor({ id, initial, categories: initialCats }: { i
             </Card>
           </div>
 
-          <div className="grid content-start gap-5">
+          <div className="grid grid-cols-1 content-start gap-5">
             <Card title="Visibility">
-              <div className="grid gap-4">
+              <div className="grid grid-cols-1 gap-4">
                 <Toggle label="Published" hint="Show this tour on the website." checked={tour.status === "published"} onChange={(v) => set({ status: v ? "published" : "draft" })} />
                 <Toggle label="Featured" hint="Show on the home page." checked={tour.featured} onChange={(v) => set({ featured: v })} />
                 <Num label="Sort order" value={tour.order} onChange={(v) => set({ order: v ?? 0 })} hint="Lower numbers show first." />
@@ -229,7 +235,7 @@ export default function TourEditor({ id, initial, categories: initialCats }: { i
 
       {/* ------------ PHOTOS ------------ */}
       {tab === "photos" && (
-        <div className="grid gap-5">
+        <div className="grid grid-cols-1 gap-5">
           <Card title="Cover photo" hint="The big photo at the top of the tour page and on tour cards. Landscape works best.">
             <ImageField value={tour.hero} onChange={(v) => set({ hero: v })} />
           </Card>
@@ -267,8 +273,8 @@ export default function TourEditor({ id, initial, categories: initialCats }: { i
 
       {/* ------------ DETAILS ------------ */}
       {tab === "details" && (
-        <div className="grid gap-5">
-          <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <Card title="Included">
               <ListEditor items={tour.inclusions} onChange={(v) => set({ inclusions: v })} placeholder="Fuel for the whole ride" />
             </Card>
@@ -311,7 +317,7 @@ function Categories({ value, onChange, all, onCreated }: { value: string[]; onCh
       }
     });
   return (
-    <div className="grid gap-3">
+    <div className="grid grid-cols-1 gap-3">
       {all.length ? <Chips options={all.map((c) => ({ value: c.id, label: c.name }))} value={value} onChange={onChange} /> : <p className="text-sm text-[#1C2226]/55">No categories yet.</p>}
       <div className="flex gap-2">
         <input value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), name.trim() && add())} placeholder="New category" className={`${inputCls} py-2`} />
@@ -332,47 +338,38 @@ function Prices({ prices, onChange }: { prices: TourInput["prices"]; onChange: (
   ] as const;
   const setCell = (row: (typeof rows)[number]["key"], cur: keyof Money, v: number | null) => onChange({ ...prices, [row]: { ...prices[row], [cur]: v } });
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <Card title="Price per person" hint="Type the price for every currency you sell in. Leave a row empty to hide that option on the website.">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] table-fixed border-separate border-spacing-y-2">
-            <thead>
-              <tr className="text-left text-sm text-[#1C2226]/55">
-                <th className="w-56 font-semibold" />
-                {CURRENCIES.map((c) => (
-                  <th key={c} className="px-1.5 font-semibold">
-                    {c}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.key}>
-                  <th className="w-56 pr-4 text-left align-middle">
-                    <span className="block font-bold">{r.label}</span>
-                    <span className="block text-sm font-normal text-[#1C2226]/55">{r.hint}</span>
-                  </th>
-                  {CURRENCIES.map((c) => (
-                    <td key={c} className="px-1.5">
-                      <div className={`${inputCls} flex items-center gap-1 p-0`}>
-                        <span className="pl-3 text-[#1C2226]/45">{SYMBOL[c]}</span>
-                        <input
-                          type="number"
-                          min={0}
-                          inputMode="numeric"
-                          aria-label={`${r.label} price in ${c}`}
-                          value={prices[r.key][c] ?? ""}
-                          onChange={(e) => setCell(r.key, c, e.target.value === "" ? null : Number(e.target.value))}
-                          className="min-w-0 flex-1 bg-transparent py-2.5 pr-3 tabular-nums outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
-                        />
-                      </div>
-                    </td>
-                  ))}
-                </tr>
+        <div className="grid gap-5 md:gap-3">
+          <div className="hidden gap-3 text-sm font-semibold text-[#1C2226]/55 md:grid md:grid-cols-[11rem_repeat(4,minmax(0,1fr))]" aria-hidden>
+            <span />
+            {CURRENCIES.map((c) => (
+              <span key={c}>{c}</span>
+            ))}
+          </div>
+          {rows.map((r) => (
+            <div key={r.key} role="group" aria-label={r.label} className="grid grid-cols-2 items-center gap-2.5 md:grid-cols-[11rem_repeat(4,minmax(0,1fr))] md:gap-3">
+              <div className="max-md:col-span-2">
+                <span className="block font-bold">{r.label}</span>
+                <span className="block text-sm text-[#1C2226]/55">{r.hint}</span>
+              </div>
+              {CURRENCIES.map((c) => (
+                <div key={c} className={`${inputCls} flex items-center gap-1 !p-0`}>
+                  <span className="pl-3 text-[#1C2226]/45">{SYMBOL[c]}</span>
+                  <input
+                    type="number"
+                    min={0}
+                    inputMode="numeric"
+                    aria-label={`${r.label} price in ${c}`}
+                    value={prices[r.key][c] ?? ""}
+                    onChange={(e) => setCell(r.key, c, e.target.value === "" ? null : Number(e.target.value))}
+                    className="min-w-0 flex-1 bg-transparent py-2.5 pr-3 tabular-nums outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+                  />
+                  <span className="pr-3 text-sm text-[#1C2226]/45 md:hidden">{c}</span>
+                </div>
               ))}
-            </tbody>
-          </table>
+            </div>
+          ))}
         </div>
       </Card>
       <Card title="Deposit" hint="What riders pay to hold a seat. The rest is due before the tour.">
@@ -392,13 +389,13 @@ function Dates({ departures, nights, onChange, errors }: { departures: Departure
   };
   const today = new Date().toISOString().slice(0, 10);
   return (
-    <Card title="Departure dates" hint={`Each date is a group. The end date fills in from the ${nights} nights; change it if needed.`} action={<span className="text-sm text-[#1C2226]/55">{departures.filter((d) => d.startDate >= today).length} upcoming</span>}>
-      <div className="grid gap-2.5">
+    <Card title="Departure dates" hint={`Each date is a group. The end date fills in from the ${nights} nights; change it if needed.`} action={<span className="whitespace-nowrap text-sm text-[#1C2226]/55">{departures.filter((d) => d.startDate >= today).length} upcoming</span>}>
+      <div className="grid grid-cols-1 gap-2.5">
         {departures.map((d, i) => {
           const left = Math.max(0, d.totalSeats - d.bookedSeats);
           const past = d.endDate < today;
           return (
-            <div key={d._id ?? i} className={`grid grid-cols-2 items-end gap-3 rounded-2xl border p-4 sm:grid-cols-[1fr_1fr_6rem_6rem_9rem_auto] ${past ? "border-[#1C2226]/5 bg-[#1C2226]/[0.02] opacity-60" : "border-[#1C2226]/10"}`}>
+            <div key={d._id ?? i} className={`grid grid-cols-2 items-end gap-3 rounded-2xl border p-3 sm:grid-cols-[1fr_1fr_6rem_6rem_9rem_auto] sm:p-4 ${past ? "border-[#1C2226]/5 bg-[#1C2226]/[0.02] opacity-60" : "border-[#1C2226]/10"}`}>
               <Field label="Starts" error={errors[`departures.${i}.startDate`]}>
                 {(fid) => <input id={fid} type="date" value={d.startDate} onChange={(e) => set(i, { startDate: e.target.value, endDate: e.target.value ? addDays(e.target.value, nights) : d.endDate })} className={inputCls} />}
               </Field>
@@ -437,7 +434,7 @@ function Dates({ departures, nights, onChange, errors }: { departures: Departure
 
 function Faqs({ value, onChange }: { value: TourInput["faqs"]; onChange: (v: TourInput["faqs"]) => void }) {
   return (
-    <div className="grid gap-3">
+    <div className="grid grid-cols-1 gap-3">
       {value.map((f, i) => (
         <div key={i} className="grid gap-2 rounded-2xl border border-[#1C2226]/10 p-4">
           <div className="flex gap-2">
