@@ -50,7 +50,7 @@ export default function BookForm({ ride, gateways, riders }: { ride: Bookable; g
     setFail(null);
     start(async () => {
       try {
-        const r = await createBooking({ departure: ride.id, counts, currency: cur, part, gateway, ...who, trap: trap.current?.value ?? "" });
+        const r = await createBooking({ departure: ride.id, counts, currency: cur, total: bill?.total ?? 0, part, gateway, ...who, trap: trap.current?.value ?? "" });
         if (r.ok) {
           setOpening(true);
           await goPay(r.pay, (href) => {

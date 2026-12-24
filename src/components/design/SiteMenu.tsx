@@ -1,12 +1,13 @@
 import { Archivo } from "next/font/google";
+import LocaleSwitch from "@/components/locale/LocaleSwitch";
 import FullMenu from "./FullMenu";
 
 /* The menu from option 3 (Survey map), shared by every design. */
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"] });
 const wide = `${archivo.className} [font-stretch:125%] font-extrabold tracking-[-0.02em]`;
 
-export default function SiteMenu({ trigger = "light" }: { trigger?: "light" | "dark" }) {
-  return (
+export default function SiteMenu({ trigger = "light", locale = true }: { trigger?: "light" | "dark"; locale?: boolean }) {
+  const menu = (
     <FullMenu
       theme={{
         panel: `bg-[#F4F7F6] text-[#13201C] ${archivo.className}`,
@@ -20,5 +21,12 @@ export default function SiteMenu({ trigger = "light" }: { trigger?: "light" | "d
       }`}
       triggerLabel="Menu"
     />
+  );
+  if (!locale) return menu;
+  return (
+    <div className="flex items-center gap-2 sm:gap-3">
+      <LocaleSwitch trigger={trigger === "light" ? "glass" : "light"} />
+      {menu}
+    </div>
   );
 }

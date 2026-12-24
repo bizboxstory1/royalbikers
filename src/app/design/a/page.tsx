@@ -52,7 +52,6 @@ export default async function DirectionA() {
         <header className={`relative z-40 flex items-center justify-between py-5 ${wrap}`}>
           <img src="/brand/logo.png" alt="Royal Bikers" className="h-10 w-auto sm:h-12" />
           <div className="flex items-center gap-3">
-            <span className="hidden rounded-full bg-white/90 px-3 py-1.5 text-sm font-semibold sm:inline">GBP £</span>
             <SiteMenu trigger="dark" />
           </div>
         </header>

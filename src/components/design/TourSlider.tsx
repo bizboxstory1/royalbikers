@@ -9,7 +9,7 @@ import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
 import { sampleCards, pricedIn, type TourCardData } from "@/lib/tours/cards";
-import { fmt } from "@/lib/money";
+import { Price } from "@/components/locale/currency";
 import TourLink from "./TourLink";
 
 /** 3D coverflow slider of tours. `font` is the display font of the page it sits on. */
@@ -56,7 +56,7 @@ function TourSliderInner({ font, dark = false, id = "tours", titleSize = "text-4
                 <p className="mt-2 line-clamp-2 text-sm text-white/75">{t.places}</p>
                 <p className="mt-4 flex items-baseline justify-between">
                   <span className="text-sm text-white/70">
-                    {pricedIn(t.prices)[0] ? <>From <span className="text-xl font-bold text-white">{fmt(t.prices[pricedIn(t.prices)[0]]!, pricedIn(t.prices)[0])}</span></> : "Price on request"}
+                    {pricedIn(t.prices).length ? <>From <Price prices={t.prices} className="text-xl font-bold text-white" /></> : "Price on request"}
                   </span>
                   {t.altFt && <span className="text-sm text-white/70">Up to {t.altFt.toLocaleString("en-GB")} ft</span>}
                 </p>

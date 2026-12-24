@@ -1,12 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
 /* Section variants so each home page option has its own take on every block.
    Server components only; the interactive ones live in SectionsClient.tsx. */
-import { ChevronDown, Globe, Mountain } from "lucide-react";
+import { ChevronDown, Mountain } from "lucide-react";
 import { topoLines } from "@/app/design/home/RouteMap";
 import { homeTours } from "@/app/design/home/content";
 import type { Quote } from "@/lib/people/schema";
 import RiderPhoto from "./RiderPhoto";
 import SiteMenu from "./SiteMenu";
+import { Price } from "@/components/locale/currency";
+import LocaleSwitch from "@/components/locale/LocaleSwitch";
 
 /* ---------------- Topographic contour lines as a section background ---------------- */
 const lines = topoLines(1600, 1100, 34);
@@ -47,17 +49,12 @@ export function GlassHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <span aria-hidden className="mx-2 hidden h-7 w-px bg-[#13201C]/15 xl:block" />
-          <button className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold hover:bg-white/70 md:flex">
-            <Globe className="size-4" /> EN <ChevronDown className="size-3.5" />
-          </button>
-          <button className="hidden items-center gap-1 rounded-full px-3 py-2 text-sm font-semibold hover:bg-white/70 md:flex">
-            £ GBP <ChevronDown className="size-3.5" />
-          </button>
+          <LocaleSwitch trigger="light" />
           <a href="#" className="hidden rounded-full bg-[#1E3B34] px-5 py-3 text-sm font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,.25)] hover:bg-[#EF7F1A] hover:text-[#13201C] sm:block">
             Custom tour
           </a>
           <div className="xl:hidden">
-            <SiteMenu trigger="dark" />
+            <SiteMenu trigger="dark" locale={false} />
           </div>
         </div>
       </div>
@@ -84,7 +81,7 @@ export function TourAtlas({ font }: { font: string }) {
               <h3 className={`${font} ${i === 0 ? "text-2xl sm:text-5xl" : "text-2xl"} leading-tight`}>{t.name}</h3>
               <p className="mt-2 line-clamp-2 text-white/75">{t.places}</p>
               <p className="mt-4 flex items-center justify-between border-t border-white/20 pt-4 font-semibold">
-                From £{t.priceGbp.toLocaleString("en-GB")}
+                <span>From <Price prices={{ GBP: t.priceGbp }} /></span>
                 <span className="rounded-full bg-[#EF7F1A] px-4 py-2 text-sm text-[#13201C] transition group-hover:px-6">View tour</span>
               </p>
             </div>

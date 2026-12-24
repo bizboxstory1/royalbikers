@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Locale from "@/components/locale/Locale";
+import { getRates } from "@/lib/rates";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,13 +19,14 @@ export const metadata: Metadata = {
   description: "Guided Royal Enfield motorcycle tours in India, Nepal and Bhutan.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const rates = await getRates();
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col"><Locale rates={rates}>{children}</Locale></body>
     </html>
   );
 }

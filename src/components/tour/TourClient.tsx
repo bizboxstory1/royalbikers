@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -9,53 +9,11 @@ import { A11y, EffectCoverflow, Keyboard, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 import type { Money, TourImage } from "@/lib/tours/schema";
-import { fmt, SYMBOL } from "@/lib/money";
+import { fmt } from "@/lib/money";
+import { CurrencySwitch, useCurrency, type Cur } from "@/components/locale/currency";
 import { openEnquiry } from "@/components/design/Floating";
 
-/* ---------------- currency (remembered on this device) ---------------- */
-
-export type Cur = keyof Money;
-const KEY = "rb-currency";
-
-function subscribe(fn: () => void) {
-  window.addEventListener("rb:currency", fn);
-  window.addEventListener("storage", fn);
-  return () => {
-    window.removeEventListener("rb:currency", fn);
-    window.removeEventListener("storage", fn);
-  };
-}
-
-export function useCurrency(available: Cur[]): [Cur, (c: Cur) => void] {
-  const saved = useSyncExternalStore(subscribe, () => localStorage.getItem(KEY) as Cur | null, () => null);
-  const cur = saved && available.includes(saved) ? saved : (available[0] ?? "GBP");
-  const set = (c: Cur) => {
-    localStorage.setItem(KEY, c);
-    window.dispatchEvent(new Event("rb:currency"));
-  };
-  return [cur, set];
-}
-
-export function CurrencySwitch({ available, tone = "light" }: { available: Cur[]; tone?: "light" | "dark" }) {
-  const [cur, setCur] = useCurrency(available);
-  if (available.length < 2) return null;
-  return (
-    <div role="radiogroup" aria-label="Currency" className={`inline-flex rounded-full p-1 ${tone === "dark" ? "bg-white/10" : "bg-[#1C2226]/[0.07]"}`}>
-      {available.map((c) => (
-        <button
-          key={c}
-          type="button"
-          role="radio"
-          aria-checked={cur === c}
-          onClick={() => setCur(c)}
-          className={`rounded-full px-3 py-1.5 text-sm font-bold transition ${cur === c ? (tone === "dark" ? "bg-white text-[#1C2226]" : "bg-[#1C2226] text-white") : "opacity-70 hover:opacity-100"}`}
-        >
-          {SYMBOL[c]} {c}
-        </button>
-      ))}
-    </div>
-  );
-}
+export { CurrencySwitch, useCurrency, type Cur };
 
 export function EnquireButton({ tour, title, className, children }: { tour: string; title: string; className?: string; children: React.ReactNode }) {
   return (

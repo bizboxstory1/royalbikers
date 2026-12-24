@@ -101,7 +101,7 @@ export default function RouteExperience({ days, line, stops, name, slug }: { day
                       ) : null}
                       {d.rideHours ? (
                         <li className="flex items-center gap-1.5 rounded-full bg-[#1C2226]/[0.06] px-3 py-1">
-                          <Clock className="size-3.5" /> About {d.rideHours} h riding
+                          <Clock className="size-3.5" /> {`About ${d.rideHours} h riding`}
                         </li>
                       ) : null}
                       {d.highPoint ? (

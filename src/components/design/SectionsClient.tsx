@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ArrowUpRight, Quote } from "lucide-react";
 import { homeTours } from "@/app/design/home/content";
 import type { Quote as RiderQuote } from "@/lib/people/schema";
+import { Price } from "@/components/locale/currency";
 import RiderPhoto from "./RiderPhoto";
 
 /* ---------------- Tours as a big name list; the photo follows the row you point at ---------------- */
@@ -30,7 +31,7 @@ export function TourHoverList({ font }: { font: string }) {
               </span>
               <span className="hidden shrink-0 text-right sm:block">
                 <span className="block text-xs text-white/45">From</span>
-                <span className="font-semibold">£{t.priceGbp.toLocaleString("en-GB")}</span>
+                <Price prices={{ GBP: t.priceGbp }} className="font-semibold" />
               </span>
               <ArrowUpRight className={`size-7 shrink-0 transition ${active === i ? "rotate-45 text-[#EF7F1A]" : "text-white/40"}`} />
             </a>

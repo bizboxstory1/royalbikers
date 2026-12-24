@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import { Saira } from "next/font/google";
+import LocaleSwitch from "@/components/locale/LocaleSwitch";
 import FullMenu from "@/components/design/FullMenu";
 import { phone, photos, stats, testimonial, tours } from "../data";
 import BikePicker from "./BikePicker";
@@ -96,7 +97,7 @@ export default function DirectionD() {
         <header className="relative z-40 mx-auto flex max-w-[90rem] items-center justify-between px-4 py-5 sm:px-8">
           <img src="/brand/logo.png" alt="Royal Bikers" className="h-10 w-auto sm:h-12" />
           <div className="flex items-center gap-3">
-            <span className="hidden rounded-full border border-white/40 px-3 py-1.5 text-sm font-semibold sm:inline">GBP</span>
+            <LocaleSwitch />
             <FullMenu
               theme={{
                 panel: "bg-[#1C2226] text-[#E4E7E5]",

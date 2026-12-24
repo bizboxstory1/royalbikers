@@ -116,13 +116,6 @@ export default function FullMenu({
 
           <div className={`mt-6 flex flex-wrap items-center justify-between gap-3 text-sm sm:mt-10 ${theme.note}`}>
             <span>Guided Royal Enfield tours in India, Nepal and Bhutan</span>
-            <span className="flex gap-2">
-              {["INR", "GBP", "USD", "EUR"].map((c) => (
-                <span key={c} className="rounded-full border border-current px-3 py-1">
-                  {c}
-                </span>
-              ))}
-            </span>
           </div>
         </div>
       </div>

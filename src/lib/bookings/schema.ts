@@ -19,6 +19,8 @@ export const bookingSchema = z.object({
   departure: z.string().regex(/^[a-f0-9]{24}$/),
   counts: z.object({ rider: count.min(1, "Add at least one rider"), pillion: count, seat: count, singleRoom: count }),
   currency: z.enum(CURRENCIES),
+  /** the total the customer saw, so nobody is charged a price that changed meanwhile */
+  total: z.number().int(),
   part: z.enum(["deposit", "full"]),
   gateway: z.enum(GATEWAYS.map((g) => g.key) as ["stripe", "razorpay"]),
   name: z.string().trim().min(2, "Please enter your name").max(80, "That name is too long").refine((s) => !/:\/\/|www\./i.test(s), "Please enter your name"),

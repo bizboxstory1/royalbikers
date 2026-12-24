@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Mountain } from "lucide-react";
 import { categories, homeTours } from "@/app/design/home/content";
 import { sampleCards, type TourCardData } from "@/lib/tours/cards";
+import { Price } from "@/components/locale/currency";
 import TourCard, { CategoryChips } from "./TourCard";
 
 type Look = "trail" | "livery" | "survey" | "night";
@@ -15,7 +16,6 @@ const toursOf = (key: string) => {
   return c.tours.map((slug) => homeTours.find((t) => t.slug === slug)!).filter(Boolean);
 };
 const coverOf = (key: string) => toursOf(key)[0]?.image;
-const price = (n: number) => `£${n.toLocaleString("en-GB")}`;
 
 export default function TourCategories({ look, font, tours = sampleCards }: { look: Look; font: string; tours?: TourCardData[] }) {
   const [active, setActive] = useState(categories[0].key);
@@ -152,7 +152,7 @@ export default function TourCategories({ look, font, tours = sampleCards }: { lo
                   {t.nights} nights, {t.distanceKm.toLocaleString("en-GB")} km, up to {t.maxAlt}
                 </p>
                 <h3 className={`${font} mt-1 text-4xl leading-none`}>{t.name}</h3>
-                <p className="mt-3 text-white/70">From {price(t.priceGbp)}</p>
+                <p className="mt-3 text-white/70">From <Price prices={{ GBP: t.priceGbp }} /></p>
               </div>
             </a>
           </li>

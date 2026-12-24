@@ -56,6 +56,8 @@ export async function createBooking(input: unknown): Promise<PayResult> {
     const bill = quote(ride.prices, ride.depositPercent, q.counts, q.currency);
     if (!bill || bill.total <= 0) return { ok: false, error: "This tour has no price in that currency yet. Please choose another currency." };
 
+    if (bill.total !== q.total) return { ok: false, error: `The price has just been updated to ${cash(bill.total, q.currency)}. Please refresh this page and book again.` };
+
     const b = await Booking.create({
       ref: makeRef(),
       token: randomBytes(24).toString("base64url"),

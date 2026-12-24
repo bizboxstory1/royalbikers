@@ -8,6 +8,8 @@ import { tourSchema, type TourInput } from "./schema";
 import { monthsText, type CardCategory, type TourCardData } from "./cards";
 import type { AvailabilityTour, Ride } from "./availability";
 import { thumb } from "@/lib/images";
+import { fillPrices } from "@/lib/money";
+import { getRates } from "@/lib/rates";
 
 export type TourRecord = TourInput & { id: string; updatedAt: string };
 export type CategoryRecord = { id: string; name: string; slug: string; description: string; order: number };
@@ -15,6 +17,13 @@ export type PublicDeparture = { id: string; startDate: string; endDate: string; 
 
 const seatsLeft = (d: { totalSeats?: number | null; bookedSeats?: number | null; onlineSeats?: number | null }) => (d.totalSeats ?? 0) - (d.bookedSeats ?? 0) - (d.onlineSeats ?? 0);
 const day = (d: Date | string) => new Date(d).toISOString().slice(0, 10);
+
+/** The same tour with a price in every currency, for the public pages. The admin keeps seeing only what was typed in. */
+export async function withAllPrices<T extends { prices: TourInput["prices"] }>(t: T): Promise<T> {
+  const r = await getRates();
+  const p = t.prices;
+  return { ...t, prices: { ...p, rider: fillPrices(p.rider, r), pillion: fillPrices(p.pillion, r), seat: fillPrices(p.seat, r), singleRoom: fillPrices(p.singleRoom, r) } };
+}
 
 /* Mongo document → plain, validated object that is safe to pass to the browser */
 function toRecord(doc: Record<string, unknown>, departures: unknown[] = []): TourRecord {
@@ -48,16 +57,16 @@ export async function getPublishedTour(slug: string): Promise<TourRecord | null>
   const deps = await Departure.find({ tour: doc._id, status: { $ne: "cancelled" }, startDate: { $gte: new Date(Date.now() - 864e5) } })
     .sort({ startDate: 1 })
     .lean();
-  return toRecord(doc as unknown as Record<string, unknown>, deps);
+  return withAllPrices(toRecord(doc as unknown as Record<string, unknown>, deps));
 }
 
 export async function listPublishedTours(): Promise<TourRecord[]> {
   "use cache";
   cacheTag("tours");
-  cacheLife("max");
+  cacheLife("days"); // prices follow the daily exchange rates
   await connectDB();
   const docs = await Tour.find({ status: "published" }).sort({ order: 1, createdAt: 1 }).lean();
-  return docs.map((d) => toRecord(d as unknown as Record<string, unknown>));
+  return Promise.all(docs.map((d) => withAllPrices(toRecord(d as unknown as Record<string, unknown>))));
 }
 
 /** Published tours with their open dates, trimmed to what the cards show. */

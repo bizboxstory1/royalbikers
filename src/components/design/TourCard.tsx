@@ -2,9 +2,8 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { CalendarCheck, CalendarDays, Clock, MapPin, Mountain, Route, type LucideIcon } from "lucide-react";
-import { useCurrency } from "@/components/tour/TourClient";
+import { Price } from "@/components/locale/currency";
 import { formatDate } from "@/app/design/home/content";
-import { fmt } from "@/lib/money";
 import { pricedIn, type CardCategory, type TourCardData } from "@/lib/tours/cards";
 import TourLink from "./TourLink";
 
@@ -13,8 +12,6 @@ const miles = (km: number) => Math.round(km * 0.621371).toLocaleString("en-GB");
 
 /** Full specification card. `wide` puts the photo beside the details, for a tour shown on its own. */
 export default function TourCard({ tour: t, font, wide = false, showDate = false }: { tour: TourCardData; font: string; wide?: boolean; showDate?: boolean }) {
-  const priced = pricedIn(t.prices);
-  const [cur] = useCurrency(priced);
   const next = t.departures[0];
   const facts: [LucideIcon, string, string | false | null][] = [
     [MapPin, "Route", t.from && (t.from === t.to ? `Starts and ends in ${t.from}` : `${t.from} to ${t.to}`)],
@@ -51,9 +48,9 @@ export default function TourCard({ tour: t, font, wide = false, showDate = false
           )}
         </span>
         <span className="mt-auto flex items-end justify-between border-t border-dashed border-[#1C2226]/20 pt-5">
-          {priced.length ? (
+          {pricedIn(t.prices).length ? (
             <span>
-              <span className={`${font} text-3xl`}>{fmt(t.prices[cur]!, cur)}</span>
+              <span className={`${font} text-3xl`}><Price prices={t.prices} /></span>
               <span className="text-sm text-[#1C2226]/65"> per rider</span>
             </span>
           ) : (

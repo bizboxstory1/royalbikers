@@ -75,12 +75,6 @@ export default async function HomePreview() {
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <select aria-label="Currency" className="hidden rounded-full border border-white/40 bg-transparent px-3 py-2 text-sm font-semibold sm:block [&>option]:text-black">
-              <option>GBP £</option>
-              <option>USD $</option>
-              <option>EUR €</option>
-              <option>INR ₹</option>
-            </select>
             <SiteMenu />
           </div>
         </header>

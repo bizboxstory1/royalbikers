@@ -2,7 +2,7 @@ import "server-only";
 import { connectDB } from "@/lib/db";
 import { thumb } from "@/lib/images";
 import { gatewayName } from "@/lib/payments/types";
-import { adminGetTour } from "@/lib/tours/data";
+import { adminGetTour, withAllPrices } from "@/lib/tours/data";
 import type { Currency } from "@/lib/tours/schema";
 import { Booking, type BookingDoc } from "@/models/Booking";
 import { Departure } from "@/models/Departure";
@@ -18,8 +18,9 @@ export async function getBookable(id: string): Promise<Bookable | null> {
   await connectDB();
   const d = await Departure.findById(id).lean();
   if (!d || d.status === "cancelled" || new Date(d.startDate).getTime() <= Date.now()) return null;
-  const t = await adminGetTour(String(d.tour));
-  if (!t || t.status !== "published") return null;
+  const found = await adminGetTour(String(d.tour));
+  if (!found || found.status !== "published") return null;
+  const t = await withAllPrices(found);
   const { depositPercent, ...prices } = t.prices;
   const image = t.hero ?? t.gallery[0];
   return {

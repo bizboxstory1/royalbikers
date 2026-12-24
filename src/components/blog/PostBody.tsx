@@ -7,6 +7,7 @@ import { OpenEnquiry } from "@/components/design/Floating";
 import { getPostCards } from "@/lib/blog/data";
 import { postJsonLd } from "@/lib/blog/jsonld";
 import { longDate, plain, readMinutes, type Post } from "@/lib/blog/schema";
+import { Price } from "@/components/locale/currency";
 import { thumb } from "@/lib/images";
 import { initials } from "@/lib/people/schema";
 import { withSamples } from "@/lib/tours/cards";
@@ -143,7 +144,7 @@ export default async function PostBody({ post }: { post: Post }) {
                     <span className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
                       <span className={`${display} block text-3xl leading-none sm:text-4xl`}>{t.name}</span>
                       <span className="mt-2 block text-white/85">
-                        {t.nights} nights{t.prices.GBP ? `, from £${t.prices.GBP.toLocaleString("en-GB")}` : ""}
+                        {t.nights} nights, from <Price prices={t.prices} />
                       </span>
                     </span>
                   </Link>

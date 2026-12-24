@@ -24,13 +24,13 @@ export default function HowToPay({ gateways, gateway, setGateway, part, setPart,
   return (
     <div className="grid grid-cols-1 gap-3">
       {deposit > 0 && deposit < all && (
-        <div role="radiogroup" aria-label="How much to pay now" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div role="radiogroup" aria-label="How much to pay now" className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-3">
           <Option name="part" on={part === "deposit"} onPick={() => setPart("deposit")} title="Pay the deposit" sub={`Then ${cash(all - deposit, currency)} before the ride`} right={cash(deposit, currency)} />
           <Option name="part" on={part === "full"} onPick={() => setPart("full")} title="Pay in full" sub="Nothing left to pay later" right={cash(all, currency)} />
         </div>
       )}
       {gateways.length > 1 && (
-        <div role="radiogroup" aria-label="Pay with" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div role="radiogroup" aria-label="Pay with" className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-3">
           {gateways.map((g) => {
             const info = GATEWAYS.find((x) => x.key === g.key)!;
             return <Option key={g.key} name="gateway" on={gateway === g.key} onPick={() => setGateway(g.key)} title={info.name} sub={info.pays} />;

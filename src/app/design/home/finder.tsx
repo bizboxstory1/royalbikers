@@ -8,8 +8,8 @@ import { A11y, FreeMode, Keyboard, Mousewheel, Navigation, Pagination } from "sw
 import "swiper/css";
 import "swiper/css/pagination";
 import TourLink from "@/components/design/TourLink";
-import { fmt } from "@/lib/money";
-import { pricedIn, sampleCards, type TourCardData } from "@/lib/tours/cards";
+import { Price } from "@/components/locale/currency";
+import { sampleCards, type TourCardData } from "@/lib/tours/cards";
 import { destinations, formatDate, months } from "./content";
 
 /* ---- tiny shared store so the hero search and the results section stay in sync ---- */
@@ -36,10 +36,7 @@ const searchable = (tours: TourCardData[]) => {
   };
 };
 const monthLabel = (key: string) => new Date(`${key}-01T00:00:00Z`).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
-const priceOf = (t: TourCardData) => {
-  const [c] = pricedIn(t.prices);
-  return c ? fmt(t.prices[c]!, c) : "On request";
-};
+const priceOf = (t: TourCardData) => <Price prices={t.prices} />;
 const useQuery = () => useSyncExternalStore(store.subscribe, store.get, store.get);
 
 const display = "italic font-extrabold [font-stretch:62%]";
@@ -257,7 +254,7 @@ function DepartureSlider({ rows, font, dark }: { rows: Row[]; font: string; dark
                       </span>
                     </li>
                   ))}
-                  {t.deps.length > SHOWN && <li className="py-2 text-sm text-[#1C2226]/65 sm:py-2.5">and {t.deps.length - SHOWN} more {t.deps.length - SHOWN === 1 ? "date" : "dates"}</li>}
+                  {t.deps.length > SHOWN && <li className="py-2 text-sm text-[#1C2226]/65 sm:py-2.5">{`and ${t.deps.length - SHOWN} more ${t.deps.length - SHOWN === 1 ? "date" : "dates"}`}</li>}
                 </ul>
                 <div className="mt-auto flex items-end justify-between pt-4 sm:pt-5">
                   <p>
