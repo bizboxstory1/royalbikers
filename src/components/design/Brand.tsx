@@ -238,7 +238,7 @@ export function SiteFooter({
           <ul className="mt-4 grid gap-2.5 text-white/65">
             {company.map((l) => (
               <li key={l}>
-                <a href="#" className="hover:text-white">
+                <a href={l === "Blog" ? "/blog" : "#"} className="hover:text-white">
                   {l}
                 </a>
               </li>

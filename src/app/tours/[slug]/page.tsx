@@ -5,10 +5,10 @@ import { notFound } from "next/navigation";
 import { Saira } from "next/font/google";
 import TourBody from "@/components/tour/TourBody";
 import { getPublishedTour, listPublishedSlugs } from "@/lib/tours/data";
+import { SITE_URL as SITE } from "@/lib/site";
 
 const saira = Saira({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"] });
 const wrap = "mx-auto w-full max-w-[90rem] px-4 sm:px-8";
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://royalbikers.com";
 
 const cld = (url: string, t: string) => (url.includes("res.cloudinary.com") ? url.replace("/upload/", `/upload/${t}/`) : url);
 const strip = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();

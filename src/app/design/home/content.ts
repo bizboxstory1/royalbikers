@@ -238,21 +238,6 @@ export const categories = [
   },
 ];
 
-export const posts = [
-  {
-    title: "Royal Enfield motorcycle tours in India from the UK (2027): costs, flights, visas and what's included",
-    image: `${UP}/2026/12/image_20261210_022046.jpg`,
-  },
-  {
-    title: "Winter motorcycle tours for UK riders: swap the garage for Rajasthan, Kerala and the North-East",
-    image: `${UP}/2026/12/image_20261210_021643.jpg`,
-  },
-  {
-    title: "Ladakh vs Spiti Valley: which Himalayan motorcycle adventure is right for you?",
-    image: `${UP}/2026/11/image_20261115_010445.jpg`,
-  },
-];
-
 export const socialProjects = [
   { name: "Spread warmth at Puga", about: "Warm clothes, comfort and schooling for nomadic children in Puga, Ladakh.", image: `${UP}/2025/10/img4.jpg` },
   { name: "Lamas of Light", about: "Supporting the monastery school at Hanle.", image: `${UP}/2023/10/DSC00283.jpg` },

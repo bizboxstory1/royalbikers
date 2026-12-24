@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Saira } from "next/font/google";
 import SiteMenu from "@/components/design/SiteMenu";
 import TourSlider from "@/components/design/TourSlider";
@@ -10,8 +11,8 @@ import { PartnersStrip, RePartnerBadge, SiteFooter } from "@/components/design/B
 import { Team } from "@/components/design/People";
 import { Topo } from "@/components/design/Sections";
 import { photos, stats } from "../data";
-import { posts } from "./content";
 import { Departures, HeroSearch } from "./finder";
+import { getPostCards } from "@/lib/blog/data";
 import { getTeam, getTestimonials } from "@/lib/people/data";
 import { getTourCards } from "@/lib/tours/data";
 import { withSamples } from "@/lib/tours/cards";
@@ -31,10 +32,11 @@ const c = {
 const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const wrap = "mx-auto max-w-[90rem] px-4 sm:px-8";
 
-const nav = [["Tours", "/tours"], ["Dates", "/availability"], ["Track my tour", "#"], ["About", "#"], ["Blog", "#"]];
+const nav = [["Tours", "/tours"], ["Dates", "/availability"], ["Track my tour", "#"], ["About", "#"], ["Blog", "/blog"]];
 
 export default async function HomePreview() {
-  const [cards, team, quotes] = await Promise.all([getTourCards(), getTeam(), getTestimonials()]);
+  const [cards, team, quotes, allPosts] = await Promise.all([getTourCards(), getTeam(), getTestimonials(), getPostCards()]);
+  const posts = allPosts.slice(0, 3);
   const tours = withSamples(cards.tours);
   const pending = tours.filter((t) => !t.href);
   return (
@@ -209,18 +211,18 @@ export default async function HomePreview() {
       <PartnersStrip font={display} />
 
       {/* ================= BLOG: one lead story, two beside it ================= */}
-      <section className="py-24">
+      {posts.length > 0 && <section className="py-24">
         <div className={wrap}>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className={`${display} text-5xl sm:text-7xl`}>Plan your ride</h2>
-            <a href="#" className="font-semibold underline decoration-[#EF7F1A] decoration-2 underline-offset-8">
+            <Link href="/blog" className="font-semibold underline decoration-[#EF7F1A] decoration-2 underline-offset-8">
               All articles
-            </a>
+            </Link>
           </div>
           <ul className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
             {posts.map((p, i) => (
-              <li key={p.title} className={i === 0 ? "lg:row-span-2" : ""}>
-                <a href="#" className={`group grid h-full gap-4 ${i === 0 ? "" : "sm:grid-cols-[minmax(0,15rem)_1fr] sm:items-center"}`}>
+              <li key={p.id} className={i === 0 ? "lg:row-span-2" : ""}>
+                <a href={`/blog/${p.slug}`} className={`group grid h-full gap-4 ${i === 0 ? "" : "sm:grid-cols-[minmax(0,15rem)_1fr] sm:items-center"}`}>
                   <div className={`overflow-hidden rounded-2xl ${i === 0 ? "aspect-[16/10]" : "aspect-[16/10] sm:aspect-[4/3]"}`}>
                     <img src={p.image} alt="" className="size-full object-cover transition duration-700 group-hover:scale-105" />
                   </div>
@@ -235,7 +237,7 @@ export default async function HomePreview() {
             ))}
           </ul>
         </div>
-      </section>
+      </section>}
 
       <SiteFooter font={display} tours={tours} />
     </div>

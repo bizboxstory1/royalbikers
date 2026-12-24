@@ -1,0 +1,66 @@
+import { business } from "@/lib/business";
+import { metaDescription, parseCustomSchema, wordCount, type Author, type PostInput } from "./schema";
+
+/** Everything Google reads about a post. Used on the page and for the preview in the editor. */
+export function postJsonLd(p: PostInput, by: Author, site: string, updatedAt?: string): object[] {
+  const url = p.seo.canonical || `${site}/blog/${p.slug}`;
+  const org = { "@id": `${site}/#business` };
+  const out: object[] = [];
+
+  if (p.schema.article !== "none") {
+    const image = p.seo.ogImage?.url ?? p.cover?.url;
+    const keywords = [...new Set([p.seo.focusKeyword, ...p.seo.keywords, ...p.tags].filter(Boolean))];
+    out.push({
+      "@type": p.schema.article,
+      "@id": `${url}#article`,
+      headline: p.title,
+      description: metaDescription(p),
+      ...(image && { image: [image] }),
+      datePublished: p.date,
+      ...(updatedAt && { dateModified: updatedAt }),
+      author: by.person ? { "@type": "Person", name: by.name, ...(by.role && { jobTitle: by.role }), ...(by.about && { description: by.about }) } : { "@type": "Organization", name: by.name, url: site },
+      publisher: { "@type": "Organization", ...org, name: business.name, logo: { "@type": "ImageObject", url: `${site}/brand/logo.png` } },
+      mainEntityOfPage: url,
+      ...(p.category && { articleSection: p.category }),
+      ...(keywords.length && { keywords: keywords.join(", ") }),
+      wordCount: wordCount(p.body),
+      inLanguage: "en-GB",
+    });
+  }
+  if (p.schema.breadcrumb)
+    out.push({
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: site },
+        { "@type": "ListItem", position: 2, name: "Blog", item: `${site}/blog` },
+        { "@type": "ListItem", position: 3, name: p.title, item: url },
+      ],
+    });
+  const faqs = p.faqs.filter((f) => f.q && f.a);
+  if (p.schema.faq && faqs.length)
+    out.push({ "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
+  if (p.schema.business)
+    out.push({
+      "@type": "TravelAgency",
+      ...org,
+      name: business.name,
+      legalName: business.legalName,
+      description: business.description,
+      url: site,
+      logo: `${site}/brand/logo.png`,
+      image: `${site}/brand/logo.png`,
+      foundingDate: business.founded,
+      email: business.email,
+      telephone: business.phone,
+      address: { "@type": "PostalAddress", streetAddress: business.uk.street, addressLocality: business.uk.city, postalCode: business.uk.postcode, addressCountry: "GB" },
+      contactPoint: [
+        { "@type": "ContactPoint", telephone: business.phones.uk, contactType: "customer service", areaServed: "GB" },
+        { "@type": "ContactPoint", telephone: business.phones.india, contactType: "customer service", areaServed: "IN" },
+      ],
+      sameAs: business.sameAs,
+    });
+
+  const blocks: object[] = out.length ? [{ "@context": "https://schema.org", "@graph": out }] : [];
+  for (const c of parseCustomSchema(p.schema.custom) ?? []) blocks.push({ "@context": "https://schema.org", ...c });
+  return blocks;
+}

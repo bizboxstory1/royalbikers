@@ -9,11 +9,11 @@ import { SiteFooter } from "@/components/design/Brand";
 import { getAvailability, getTourCards } from "@/lib/tours/data";
 import { withSamples } from "@/lib/tours/cards";
 import Checker, { CheckerView } from "./Checker";
+import { SITE_URL as SITE } from "@/lib/site";
 
 const saira = Saira({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"] });
 const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const wrap = "mx-auto w-full max-w-[90rem] px-4 sm:px-8";
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://royalbikers.com";
 
 const title = "Tour Dates and Availability | Royal Bikers";
 const description = "Pick a motorcycle tour and a date to see the seats left. If no ride starts that day, you get the closest dates that do.";

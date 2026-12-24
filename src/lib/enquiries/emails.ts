@@ -1,5 +1,6 @@
 import "server-only";
 import { escapeHtml as e, sendEmail, teamEmails } from "@/lib/email";
+import { SITE_URL } from "@/lib/site";
 
 export type EnquiryMail = {
   id: string;
@@ -12,7 +13,7 @@ export type EnquiryMail = {
   message: string;
 };
 
-const site = () => (process.env.NEXT_PUBLIC_SITE_URL || "https://royalbikers.com").replace(/\/+$/, "");
+const site = () => SITE_URL;
 const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 
 const shell = (body: string) => `<!doctype html><html><body style="margin:0;background:#E4E7E5;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#1C2226">

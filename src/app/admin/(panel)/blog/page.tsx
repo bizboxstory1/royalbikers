@@ -1,8 +1,60 @@
+/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
-import Placeholder from "../../Placeholder";
+import Link from "next/link";
+import { Suspense } from "react";
+import { BookOpen, Plus } from "lucide-react";
+import { requireAdmin } from "@/lib/auth";
+import { adminListPosts } from "@/lib/blog/data";
+import { longDate } from "@/lib/blog/schema";
+import { display } from "../../ui";
 
 export const metadata: Metadata = { title: "Blog" };
 
 export default function Page() {
-  return <Placeholder href="/admin/blog" />;
+  return (
+    <div className="mx-auto max-w-6xl">
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <h1 className={`${display} text-4xl sm:text-6xl`}>Blog</h1>
+          <p className="mt-1 text-[#1C2226]/65">Ride guides and stories. Newest first.</p>
+        </div>
+        <Link href="/admin/blog/new" className="flex shrink-0 items-center gap-2 rounded-xl bg-[#EF7F1A] px-4 py-3 text-sm font-bold sm:px-5">
+          <Plus className="size-4" /> New post
+        </Link>
+      </div>
+      <Suspense fallback={<div className="mt-6 h-96 animate-pulse rounded-2xl bg-[#1C2226]/5" />}>
+        <List />
+      </Suspense>
+    </div>
+  );
+}
+
+async function List() {
+  await requireAdmin();
+  const posts = await adminListPosts();
+  if (!posts.length)
+    return (
+      <div className="mt-6 rounded-2xl border-2 border-dashed border-[#1C2226]/15 p-10 text-center">
+        <p className="font-bold">No posts yet</p>
+        <p className="mt-1 text-[#1C2226]/65">Write the first one. It stays a draft until you publish it.</p>
+      </div>
+    );
+  return (
+    <ul className="mt-6 grid grid-cols-1 gap-2.5">
+      {posts.map((p) => (
+        <li key={p.id}>
+          <Link href={`/admin/blog/${p.id}`} className="flex items-center gap-3 rounded-2xl border border-[#1C2226]/10 bg-white p-2.5 transition hover:border-[#1C2226]/35 sm:gap-5 sm:p-3">
+            <span className="grid h-20 w-24 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#1C2226]/8 sm:w-32">{p.image ? <img src={p.image} alt="" className="size-full object-cover" /> : <BookOpen className="size-6 text-[#1C2226]/40" />}</span>
+            <span className="min-w-0 flex-1">
+              <span className="line-clamp-2 font-bold leading-snug sm:text-lg">{p.title}</span>
+              <span className="mt-1 block text-sm text-[#1C2226]/65">
+                {longDate(p.date)} by {p.by}
+              </span>
+            </span>
+            <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${p.status === "published" ? "bg-[#1E3B34] text-white" : "bg-[#1C2226]/10"}`}>{p.status === "published" ? "Published" : "Draft"}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
 }

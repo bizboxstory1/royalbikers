@@ -51,3 +51,10 @@ body {
 .rb-prose a { text-decoration: underline; text-underline-offset: 3px; color: #B3530A; }
 .rb-prose blockquote { border-left: 3px solid #EF7F1A; padding-left: 1em; font-style: italic; }
 .rb-prose strong { font-weight: 700; }
+
+/* Blog posts: larger headings and photos, in the editor and on the page */
+.rb-article h2 { font-size: 1.55em; font-weight: 800; line-height: 1.2; margin-top: 1.7em; scroll-margin-top: 6rem; }
+.rb-article h3 { margin-top: 1.5em; }
+.rb-article > :first-child { margin-top: 0; }
+.rb-article img { display: block; width: 100%; height: auto; border-radius: 1rem; margin-block: 1.6em; }
+.rb-article img.ProseMirror-selectednode { outline: 3px solid #EF7F1A; outline-offset: 3px; }

@@ -11,10 +11,10 @@ import RiderPhoto from "@/components/design/RiderPhoto";
 import { CURRENCIES, DESTINATIONS } from "@/lib/tours/schema";
 import { monthsText, withSamples } from "@/lib/tours/cards";
 import type { Pt } from "@/lib/map/route";
+import { SITE_URL as SITE } from "@/lib/site";
 
 const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const wrap = "mx-auto w-full max-w-[90rem] px-4 sm:px-8";
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://royalbikers.com";
 
 const cld = (url: string, t: string) => (url.includes("res.cloudinary.com") ? url.replace("/upload/", `/upload/${t}/`) : url);
 const strip = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();

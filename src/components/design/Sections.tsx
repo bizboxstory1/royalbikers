@@ -37,7 +37,7 @@ export function GlassHeader() {
           <ul className="flex items-center gap-7 text-[15px] font-semibold">
             {nav.map((n) => (
               <li key={n}>
-                <a href="#" className={`flex items-center gap-1 hover:text-[#EF7F1A] ${n === "Tours" ? "text-[#1E3B34]" : ""}`}>
+                <a href={n === "Blog" ? "/blog" : "#"} className={`flex items-center gap-1 hover:text-[#EF7F1A] ${n === "Tours" ? "text-[#1E3B34]" : ""}`}>
                   {n}
                   {n === "Tours" && <ChevronDown className="size-4" />}
                 </a>
