@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
+import Image from "@/components/Image";
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
@@ -108,7 +108,7 @@ function RowCard({ row, href, busy, onVisible, onDelete }: { row: Row; href: str
         <GripVertical className="size-5" />
       </button>
       <span className={`grid aspect-square place-items-center overflow-hidden rounded-xl bg-[#1C2226]/10 font-bold text-[#1C2226]/60 ${row.visible ? "" : "opacity-45"}`}>
-        {row.photo ? <img src={faceThumb(row.photo, 200)} alt="" className="size-full object-cover" /> : initials(row.name)}
+        {row.photo ? <Image src={faceThumb(row.photo, 200)} width={64} height={64} alt="" className="size-full object-cover" /> : initials(row.name)}
       </span>
       <div className={`min-w-0 ${row.visible ? "" : "opacity-60"}`}>
         <p className="flex flex-wrap items-center gap-x-2 font-bold leading-snug sm:text-lg">

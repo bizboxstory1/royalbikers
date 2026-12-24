@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "@/components/Image";
 import type { Metadata } from "next";
 import { Saira } from "next/font/google";
 import LocaleSwitch from "@/components/locale/LocaleSwitch";
@@ -95,7 +95,7 @@ export default function DirectionD() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/10 to-black/70" />
 
         <header className="relative z-40 mx-auto flex max-w-[90rem] items-center justify-between px-4 py-5 sm:px-8">
-          <img src="/brand/logo.png" alt="Royal Bikers" className="h-10 w-auto sm:h-12" />
+          <Image src="/brand/logo.png" width={135} height={48} alt="Royal Bikers" className="h-10 w-auto sm:h-12" />
           <div className="flex items-center gap-3">
             <LocaleSwitch />
             <FullMenu
@@ -159,7 +159,7 @@ export default function DirectionD() {
               <li key={t.slug} className="border-t border-[#1C2226]/15">
                 <a href="#" className="group grid grid-cols-[120px_1fr] items-center gap-5 py-5 sm:grid-cols-[180px_1fr_auto]">
                   <div className="aspect-[16/10] overflow-hidden" style={{ clipPath: "polygon(12% 0,100% 0,88% 100%,0 100%)" }}>
-                    <img src={t.image} alt="" className="size-full object-cover transition duration-500 group-hover:scale-105" />
+                    <Image src={t.image} width={900} height={675} sizes="(min-width: 640px) 280px, 45vw" alt="" className="size-full object-cover transition duration-500 group-hover:scale-105" />
                   </div>
                   <div>
                     <h3 className={`${display} text-3xl transition-colors group-hover:text-[#EF7F1A] sm:text-4xl`}>{t.name}</h3>
@@ -261,7 +261,7 @@ export default function DirectionD() {
 
       {/* ---------- Testimonial over a ride photo (C) ---------- */}
       <section className="relative overflow-hidden text-white" style={{ background: c.graphite }}>
-        <img src={photos.ride1} alt="" className="absolute inset-0 size-full object-cover opacity-30" />
+        <Image src={photos.ride1} width={900} height={675} sizes="100vw" alt="" className="absolute inset-0 size-full object-cover opacity-30" />
         <figure className="relative mx-auto max-w-5xl px-4 py-28 sm:px-8">
           <blockquote className={`${display} text-5xl leading-[0.95] sm:text-7xl`}>&ldquo;{testimonial.quote}&rdquo;</blockquote>
           <figcaption className="mt-8 text-white/75">
@@ -272,7 +272,7 @@ export default function DirectionD() {
 
       <footer className="py-12" style={{ background: c.graphite, color: c.stone }}>
         <div className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-6 px-4 sm:px-8">
-          <img src="/brand/logo.png" alt="Royal Bikers" className="h-10 w-auto" />
+          <Image src="/brand/logo.png" width={135} height={48} alt="Royal Bikers" className="h-10 w-auto" />
           <a href={`tel:${phone.replace(/\s/g, "")}`} className="text-lg font-semibold">
             {phone}
           </a>

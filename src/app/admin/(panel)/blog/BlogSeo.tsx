@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
+import Image from "@/components/Image";
 import { CircleAlert, CircleCheck } from "lucide-react";
 import { metaDescription, metaTitle, plain, wordCount, type PostInput } from "@/lib/blog/schema";
 import { thumb } from "@/lib/images";
@@ -70,7 +70,7 @@ export default function BlogSeo({ post, onChange, err, site }: { post: PostInput
           <ImageField value={seo.ogImage} onChange={(ogImage) => onChange({ ogImage })} folder="blog" ratio="aspect-[1200/630]" />
           {share && (
             <div className="mt-5 max-w-sm overflow-hidden rounded-2xl border border-[#1C2226]/10 bg-[#FAFAF9]">
-              <img src={thumb(share.url, 700)} alt="" className="aspect-[1200/630] w-full object-cover" />
+              <Image src={thumb(share.url, 700)} width={900} height={675} sizes="600px" alt="" className="aspect-[1200/630] w-full object-cover" />
               <div className="p-3.5">
                 <p className="line-clamp-2 font-bold leading-snug">{metaTitle(post)}</p>
                 <p className="mt-1 text-sm text-[#1C2226]/60">{host}</p>

@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "@/components/Image";
 import type { Metadata } from "next";
 import { Saira } from "next/font/google";
 import SiteMenu from "@/components/design/SiteMenu";
@@ -50,7 +50,7 @@ export default async function DirectionA() {
         </div>
 
         <header className={`relative z-40 flex items-center justify-between py-5 ${wrap}`}>
-          <img src="/brand/logo.png" alt="Royal Bikers" className="h-10 w-auto sm:h-12" />
+          <Image src="/brand/logo.png" width={135} height={48} alt="Royal Bikers" className="h-10 w-auto sm:h-12" />
           <div className="flex items-center gap-3">
             <SiteMenu trigger="dark" />
           </div>
@@ -66,8 +66,8 @@ export default async function DirectionA() {
         </div>
 
         {/* one bike, used as a design element at the edge of the panel */}
-        <img
-          src="/bikes/himalayan-450.png"
+        <Image
+          src="/bikes/himalayan-450.png" width={700} height={450}
           alt=""
           className="a-ride pointer-events-none absolute -bottom-4 right-[-4%] z-10 hidden w-[min(560px,38vw)] drop-shadow-[0_24px_24px_rgba(0,0,0,.45)] lg:block"
         />
@@ -102,7 +102,7 @@ export default async function DirectionA() {
               <li key={t.slug} className="border-t border-white/15 last:border-b">
                 <a href="#" className="group grid items-center gap-x-8 gap-y-3 py-6 md:grid-cols-[220px_1fr_auto]">
                   <div className="aspect-[16/9] overflow-hidden" style={{ clipPath: "polygon(12% 0,100% 0,88% 100%,0 100%)" }}>
-                    <img src={t.image} alt="" className="size-full object-cover transition duration-500 group-hover:scale-105" />
+                    <Image src={t.image} width={900} height={675} sizes="(min-width: 640px) 320px, 45vw" alt="" className="size-full object-cover transition duration-500 group-hover:scale-105" />
                   </div>
                   <div>
                     <h3 className={`${display} text-4xl transition-colors group-hover:text-[#EF7F1A] sm:text-5xl`}>{t.name}</h3>
@@ -138,7 +138,7 @@ export default async function DirectionA() {
           </div>
           <div className="relative">
             <div aria-hidden className="absolute inset-x-6 bottom-6 h-1/2 -skew-x-[18deg]" style={{ background: c.orange }} />
-            <img src="/bikes/himalayan-750.png" alt="Royal Enfield Himalayan 750" className="relative w-full" />
+            <Image src="/bikes/himalayan-750.png" width={700} height={450} alt="Royal Enfield Himalayan 750" className="relative w-full" />
           </div>
         </div>
       </section>}

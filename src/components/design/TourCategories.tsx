@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 /* "Discover adventures that fit you": tours grouped by category, one look per home page option. */
+import Image from "@/components/Image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Mountain } from "lucide-react";
@@ -43,7 +43,7 @@ export default function TourCategories({ look, font, tours = sampleCards }: { lo
                 style={{ flexBasis: 0 }}
               >
                 <button onClick={() => setActive(c.key)} aria-expanded={on} className="absolute inset-0 z-10 lg:hidden" aria-label={c.name} />
-                <img src={coverOf(c.key)} alt="" className="absolute inset-0 size-full object-cover" />
+                <Image src={coverOf(c.key)} width={900} height={675} sizes="(min-width: 1024px) 50vw, 100vw" alt="" className="absolute inset-0 size-full object-cover" />
                 <div className={`absolute inset-0 transition ${on ? "bg-gradient-to-t from-black/90 via-black/40 to-black/10" : "bg-[#1C2226]/70"}`} />
                 <div className="relative flex h-full flex-col justify-end p-6 text-white lg:px-12">
                   <h3 className={`${font} text-4xl leading-none ${on ? "lg:text-6xl" : "lg:text-3xl"}`}>{c.name}</h3>
@@ -83,7 +83,7 @@ export default function TourCategories({ look, font, tours = sampleCards }: { lo
             return (
               <li key={c.key} className="grid overflow-hidden rounded-[1.75rem] bg-white/80 ring-1 ring-[#13201C]/10 backdrop-blur sm:grid-cols-[11rem_1fr]">
                 <div className="relative h-40 sm:h-full">
-                  <img src={coverOf(c.key)} alt="" className="absolute inset-0 size-full object-cover" />
+                  <Image src={coverOf(c.key)} width={900} height={675} sizes="(min-width: 1024px) 50vw, 100vw" alt="" className="absolute inset-0 size-full object-cover" />
                   <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-sm font-bold text-[#1E3B34]">
                     {tours.length} {tours.length === 1 ? "tour" : "tours"}
                   </span>
@@ -145,7 +145,7 @@ export default function TourCategories({ look, font, tours = sampleCards }: { lo
         {list.map((t, i) => (
           <li key={t.slug} className="w-[min(80vw,340px)] shrink-0 snap-start animate-[rb-cat-in_.5s_both]" style={{ animationDelay: `${i * 80}ms` }}>
             <a href="#" className="group relative block aspect-[3/4] overflow-hidden rounded-xl">
-              <img src={t.image} alt="" className="absolute inset-0 size-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
+              <Image src={t.image} width={900} height={675} sizes="(min-width: 640px) 360px, 80vw" alt="" className="absolute inset-0 size-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5">
                 <p className="text-sm text-[#EF7F1A]">

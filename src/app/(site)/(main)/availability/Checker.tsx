@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
+import Image from "@/components/Image";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -61,7 +61,7 @@ export function CheckerView({ online, today, tours, rides, query }: Data & { que
   const currencies = CURRENCIES.filter((c) => tours.some((t) => t.prices[c] != null));
 
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,27rem)_minmax(0,1fr)] lg:gap-8">
+    <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,27rem)_minmax(0,1fr)] lg:gap-8">
       <section aria-label="Your choice" className="rounded-[1.75rem] bg-white p-4 shadow-[0_20px_50px_rgba(28,34,38,.14)] sm:p-6 lg:sticky lg:top-6">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3">
           <label className="block">
@@ -302,7 +302,7 @@ function RideRow({ online, ride, tour, riders, asked, currencies }: { online: bo
   return (
     <li className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-3 rounded-[1.5rem] bg-white p-3 sm:grid-cols-[8.5rem_minmax(0,1fr)_auto] sm:gap-x-5">
       <Link href={`/tours/${tour.slug}`} tabIndex={-1} aria-hidden className={`relative block aspect-square overflow-hidden rounded-2xl bg-[#1C2226]/10 sm:aspect-[4/3] ${ok ? "" : "grayscale"}`}>
-        {tour.image && <img src={tour.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />}
+        {tour.image && <Image src={tour.image} width={900} height={675} sizes="(min-width: 640px) 240px, 130px" alt="" className="absolute inset-0 size-full object-cover" />}
       </Link>
       <div className="min-w-0">
         <p className="text-lg font-bold leading-tight tabular-nums sm:text-xl">{when}</p>

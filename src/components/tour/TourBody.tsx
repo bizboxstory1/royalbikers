@@ -1,15 +1,14 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "@/components/Image";
 import Link from "next/link";
 import { Check, ChevronRight, Minus } from "lucide-react";
-import SiteMenu from "@/components/design/SiteMenu";
-import { RePartnerBadge, SiteFooter } from "@/components/design/Brand";
+import { RePartnerBadge } from "@/components/design/Brand";
 import RouteExperience from "@/components/tour/RouteExperience";
 import { BookingBar, CurrencySwitch, Dates, Depth, EnquireButton, Gallery, PriceFrom, PriceTable, type Cur } from "@/components/tour/TourClient";
-import { getTourCards, listCategoriesCached, listPublishedTours, type TourRecord } from "@/lib/tours/data";
+import { listCategoriesCached, listPublishedTours, type TourRecord } from "@/lib/tours/data";
 import { getTestimonials } from "@/lib/people/data";
 import RiderPhoto from "@/components/design/RiderPhoto";
 import { CURRENCIES, DESTINATIONS } from "@/lib/tours/schema";
-import { monthsText, withSamples } from "@/lib/tours/cards";
+import { monthsText } from "@/lib/tours/cards";
 import type { Pt } from "@/lib/map/route";
 import { onlineBooking } from "@/lib/payments/settings";
 import { SITE_URL as SITE } from "@/lib/site";
@@ -22,10 +21,9 @@ const strip = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " 
 
 /** The whole tour page for one tour. Used by the public page and by the admin preview. */
 export default async function TourBody({ t }: { t: TourRecord }) {
-  const [all, cats, cards, said, online] = await Promise.all([
+  const [all, cats, said, online] = await Promise.all([
     listPublishedTours().catch(() => []),
     listCategoriesCached().catch(() => []),
-    getTourCards().catch(() => ({ tours: [] })),
     getTestimonials().catch(() => []),
     onlineBooking().catch(() => false),
   ]);
@@ -102,34 +100,20 @@ export default async function TourBody({ t }: { t: TourRecord }) {
       <section id="tour-hero" className="relative flex min-h-[78svh] flex-col overflow-hidden bg-[#1C2226] text-white sm:min-h-[88svh]">
         {t.hero && (
           <Depth speed={0.35} className="absolute inset-0">
-          <img
-            src={cld(t.hero.url, "f_auto,q_auto,c_fill,g_auto,w_2000")}
-            srcSet={[800, 1400, 2000].map((w) => `${cld(t.hero!.url, `f_auto,q_auto,c_fill,g_auto,w_${w}`)} ${w}w`).join(", ")}
-            sizes="100vw"
+          <Image
+            src={t.hero.url} width={1600} height={900} sizes="100vw" loading="eager" fetchPriority="high"
             alt={t.hero.alt}
             className="absolute inset-0 size-full scale-110 object-cover"
-            fetchPriority="high"
           />
           </Depth>
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/10 to-black/80" />
 
-        <header className={`${wrap} relative z-40 flex items-center justify-between gap-6 py-5`}>
-          <a href="/design/home">
-            <img src="/brand/logo.png" alt="Royal Bikers" className="h-10 w-auto sm:h-12" />
-          </a>
-          <nav className="hidden items-center gap-7 font-semibold lg:flex" aria-label="Main">
-            <Link href="/tours" className="hover:text-[#F4B223]">Tours</Link>
-            <a href="#dates" className="hover:text-[#F4B223]">Dates</a>
-            <a href="/design/home" className="hover:text-[#F4B223]">Track my tour</a>
-            <a href="/design/home" className="hover:text-[#F4B223]">About</a>
-          </nav>
-          <SiteMenu />
-        </header>
+        <div className="h-20 sm:h-[5.5rem] shrink-0" />
 
         <Depth speed={-0.12} fade className={`${wrap} relative z-10 mt-auto pb-6 sm:pb-12`}>
           <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1 text-[13px] text-white/80 sm:mb-4 sm:text-sm">
-            <a href="/design/home" className="hover:text-white">Home</a>
+            <Link href="/design/home" className="hover:text-white">Home</Link>
             <ChevronRight className="size-3.5" />
             <Link href="/tours" className="hover:text-white">Tours</Link>
             {dest && (
@@ -142,7 +126,7 @@ export default async function TourBody({ t }: { t: TourRecord }) {
           <RePartnerBadge className="mb-4 origin-left scale-[0.85] sm:mb-5 sm:scale-100" />
           <h1 className={`${display} max-w-5xl text-[clamp(2.6rem,8vw,7.5rem)] leading-[0.86]`}>{t.title}</h1>
           {t.summary && <p className="mt-3 max-w-2xl text-[15px] leading-snug text-white/90 sm:mt-5 sm:text-xl sm:leading-normal">{t.summary}</p>}
-          <div className="mt-5 flex items-center gap-2 sm:mt-7 sm:gap-3">
+          <div className="mt-5 flex flex-wrap items-center gap-2 sm:mt-7 sm:gap-3">
             <a href="#dates" className="whitespace-nowrap rounded-full bg-[#EF7F1A] px-4 py-3 text-[15px] font-bold text-white transition hover:bg-[#d96f10] sm:px-6 sm:py-3.5 sm:text-base">
               See dates{available.length ? (
                 <>
@@ -226,7 +210,7 @@ export default async function TourBody({ t }: { t: TourRecord }) {
               <p className="max-w-md text-[#1C2226]/65">{line.length > 1 ? "Scroll through the days and the map follows the ride. Hover the altitude line to find any point on the road." : `${t.itinerary.length} days from ${t.startPoint || "start"} to ${t.endPoint || "finish"}.`}</p>
             </div>
             <RouteExperience days={t.itinerary} line={line} stops={t.route.stops} name={t.title} slug={t.slug} />
-            {line.length < 2 && t.mapImage && <img src={cld(t.mapImage.url, "f_auto,q_auto,w_1400")} alt={t.mapImage.alt} className="mt-8 w-full rounded-[1.5rem]" />}
+            {line.length < 2 && t.mapImage && <Image src={cld(t.mapImage.url, "f_auto,q_auto,w_1400")} width={1400} height={900} sizes="100vw" alt={t.mapImage.alt} className="mt-8 w-full rounded-[1.5rem]" />}
           </div>
         </section>
       )}
@@ -340,20 +324,19 @@ export default async function TourBody({ t }: { t: TourRecord }) {
           <ul className="rb-rail grid gap-4 sm:grid-cols-3">
             {related.map((r) => (
               <li key={r.slug}>
-                <a href={`/tours/${r.slug}`} className="group block overflow-hidden rounded-[1.5rem] bg-white">
-                  <div className="aspect-[4/3] overflow-hidden bg-[#1C2226]/10">{r.hero && <img src={cld(r.hero.url, "f_auto,q_auto,c_fill,w_700,h_525")} alt={r.hero.alt} loading="lazy" className="size-full object-cover transition duration-700 group-hover:scale-[1.04]" />}</div>
+                <Link href={`/tours/${r.slug}`} className="group block overflow-hidden rounded-[1.5rem] bg-white">
+                  <div className="aspect-[4/3] overflow-hidden bg-[#1C2226]/10">{r.hero && <Image src={cld(r.hero.url, "f_auto,q_auto,c_fill,w_700,h_525")} width={900} height={675} sizes="(min-width: 640px) 33vw, 80vw" alt={r.hero.alt} className="size-full object-cover transition duration-700 group-hover:scale-[1.04]" />}</div>
                   <div className="p-5">
                     <p className="text-sm text-[#1C2226]/55">{r.nights} nights</p>
                     <p className={`${display} text-3xl leading-none`}>{r.title}</p>
                   </div>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
         </section>
       )}
 
-      <SiteFooter font={display} tours={withSamples(cards.tours)} />
     </>
   );
 }

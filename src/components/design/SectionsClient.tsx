@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 /* Interactive section variants: a hover list of tours and a quote spotlight. */
+import Image from "@/components/Image";
 import { useState } from "react";
 import { ArrowUpRight, Quote } from "lucide-react";
 import { homeTours } from "@/app/design/home/content";
@@ -22,7 +22,7 @@ export function TourHoverList({ font }: { font: string }) {
               onFocus={() => setActive(i)}
               className="group flex items-center gap-5 py-5 sm:py-6"
             >
-              <img src={t.image} alt="" className="size-16 shrink-0 rounded-lg object-cover lg:hidden" />
+              <Image src={t.image} width={900} height={675} sizes="(min-width: 1024px) 40vw, 85vw" alt="" className="size-16 shrink-0 rounded-lg object-cover lg:hidden" />
               <span className="min-w-0 flex-1">
                 <span className={`${font} block text-3xl leading-none transition-colors sm:text-5xl ${active === i ? "text-[#EF7F1A]" : "text-white"}`}>{t.name}</span>
                 <span className="mt-1 block text-sm text-white/50">
@@ -40,9 +40,9 @@ export function TourHoverList({ font }: { font: string }) {
       </ul>
       <div className="sticky top-8 hidden h-[560px] overflow-hidden rounded-2xl lg:block">
         {homeTours.map((t, i) => (
-          <img
+          <Image
             key={t.slug}
-            src={t.image}
+            src={t.image} width={900} height={675} sizes="(min-width: 1024px) 40vw, 85vw"
             alt=""
             className={`absolute inset-0 size-full object-cover transition duration-700 ${active === i ? "scale-100 opacity-100" : "scale-110 opacity-0"}`}
           />

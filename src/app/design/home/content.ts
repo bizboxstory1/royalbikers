@@ -1,7 +1,6 @@
 // Home page preview content.
 // Tours, testimonials, blog posts, team and social projects are real (from royalbikers.com).
 // DEPARTURE DATES, SEATS AND PRICES ARE SAMPLE DATA for the design preview only.
-const UP = "https://royalbikers.com/wp-content/uploads";
 
 export type DestKey = "ladakh" | "spiti" | "nepal" | "bhutan" | "northeast" | "rajasthan" | "kerala";
 
@@ -48,7 +47,7 @@ export const homeTours: HomeTour[] = [
     dest: "ladakh",
     nights: 10,
     places: "Nubra Valley, Pangong Tso, Hanle, Tso Moriri",
-    image: `${UP}/2024/08/Leh.jpg`,
+    image: "/photos/leh.jpg",
     priceGbp: 2650,
     departures: [
       { start: "2027-06-14", seatsLeft: 3 },
@@ -69,7 +68,7 @@ export const homeTours: HomeTour[] = [
     dest: "ladakh",
     nights: 12,
     places: "Srinagar, Kargil, Hanle, Umling La, Pangong Tso",
-    image: `${UP}/2024/08/Ladakh-Zanskar.jpg`,
+    image: "/photos/ladakh-zanskar.jpg",
     priceGbp: 2950,
     departures: [
       { start: "2027-07-05", seatsLeft: 2 },
@@ -89,7 +88,7 @@ export const homeTours: HomeTour[] = [
     dest: "spiti",
     nights: 10,
     places: "Hikkim, Komic, Langza, Mudh, Pin Valley, Dhankar",
-    image: `${UP}/2024/10/Spiti-1.jpg`,
+    image: "/photos/spiti-1.jpg",
     priceGbp: 2450,
     departures: [
       { start: "2027-06-21", seatsLeft: 5 },
@@ -109,7 +108,7 @@ export const homeTours: HomeTour[] = [
     dest: "nepal",
     nights: 12,
     places: "Muktinath, Jomsom, Ghiling, Lo Manthang, Kora La",
-    image: `${UP}/2024/08/Nepal.jpg`,
+    image: "/photos/nepal.jpg",
     priceGbp: 2890,
     departures: [
       { start: "2027-04-12", seatsLeft: 7 },
@@ -129,7 +128,7 @@ export const homeTours: HomeTour[] = [
     dest: "bhutan",
     nights: 9,
     places: "Phuentsholing, Thimphu, Punakha, Paro, Phobjikha",
-    image: `${UP}/2024/08/Bhutan.jpg`,
+    image: "/photos/bhutan.jpg",
     priceGbp: 2750,
     departures: [
       { start: "2027-03-22", seatsLeft: 8 },
@@ -149,7 +148,7 @@ export const homeTours: HomeTour[] = [
     dest: "northeast",
     nights: 11,
     places: "Tawang, Bomdila, Cherrapunji, Shillong, Nameri",
-    image: `${UP}/2024/08/NE-India.jpg`,
+    image: "/photos/ne-india.jpg",
     priceGbp: 2390,
     departures: [
       { start: "2027-02-08", seatsLeft: 9 },
@@ -169,7 +168,7 @@ export const homeTours: HomeTour[] = [
     dest: "kerala",
     nights: 9,
     places: "Kochi, Munnar, Thekkady, Alappuzha, Thiruvananthapuram",
-    image: `${UP}/2024/08/Kerala-1.jpg`,
+    image: "/photos/kerala-1.jpg",
     priceGbp: 2290,
     departures: [
       { start: "2027-01-25", seatsLeft: 4 },
@@ -189,7 +188,7 @@ export const homeTours: HomeTour[] = [
     bestMonths: "October to March",
     nights: 12,
     places: "Mandawa, Bikaner, Jaisalmer, Jodhpur, Jawai, Udaipur, Jaipur",
-    image: `${UP}/2024/08/Rajasthan.jpg`,
+    image: "/photos/rajasthan.jpg",
     priceGbp: 2490,
     departures: [
       { start: "2027-01-18", seatsLeft: 6 },
@@ -239,8 +238,8 @@ export const categories = [
 ];
 
 export const socialProjects = [
-  { name: "Spread warmth at Puga", about: "Warm clothes, comfort and schooling for nomadic children in Puga, Ladakh.", image: `${UP}/2025/10/img4.jpg` },
-  { name: "Lamas of Light", about: "Supporting the monastery school at Hanle.", image: `${UP}/2023/10/DSC00283.jpg` },
+  { name: "Spread warmth at Puga", about: "Warm clothes, comfort and schooling for nomadic children in Puga, Ladakh.", image: "/photos/img4.jpg" },
+  { name: "Lamas of Light", about: "Supporting the monastery school at Hanle.", image: "/photos/ladakh-riders.jpg" },
 ];
 
 /** Partner logos from the current site. Add more here as the client sends them. */

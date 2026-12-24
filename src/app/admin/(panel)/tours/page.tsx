@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "@/components/Image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -39,7 +39,7 @@ async function ToursList() {
       {tours.map((t) => (
         <li key={t.id} className="group grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-x-3 gap-y-2.5 rounded-2xl border border-[#1C2226]/10 bg-white p-3 sm:gap-4 transition hover:border-[#1C2226]/25 sm:grid-cols-[7.5rem_minmax(0,1fr)_auto]">
           <Link href={`/admin/tours/${t.id}`} className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-[#1C2226]/5">
-            {t.hero && <img src={thumb(t.hero, 300)} alt="" className="absolute inset-0 size-full object-cover" />}
+            {t.hero && <Image src={thumb(t.hero, 300)} width={900} height={675} sizes="200px" alt="" className="absolute inset-0 size-full object-cover" />}
           </Link>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">

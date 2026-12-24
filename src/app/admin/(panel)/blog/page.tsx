@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "@/components/Image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -44,7 +44,7 @@ async function List() {
       {posts.map((p) => (
         <li key={p.id}>
           <Link href={`/admin/blog/${p.id}`} className="flex items-center gap-3 rounded-2xl border border-[#1C2226]/10 bg-white p-2.5 transition hover:border-[#1C2226]/35 sm:gap-5 sm:p-3">
-            <span className="grid h-20 w-24 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#1C2226]/8 sm:w-32">{p.image ? <img src={p.image} alt="" className="size-full object-cover" /> : <BookOpen className="size-6 text-[#1C2226]/40" />}</span>
+            <span className="grid h-20 w-24 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#1C2226]/8 sm:w-32">{p.image ? <Image src={p.image} width={900} height={675} sizes="128px" alt="" className="size-full object-cover" /> : <BookOpen className="size-6 text-[#1C2226]/40" />}</span>
             <span className="min-w-0 flex-1">
               <span className="line-clamp-3 font-bold leading-snug sm:text-lg">{p.title}</span>
               <span className="mt-1 block text-sm text-[#1C2226]/65">

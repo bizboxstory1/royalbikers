@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
+import Image from "@/components/Image";
 import { useState } from "react";
 import Link from "next/link";
 import { longDate, type PostCard } from "@/lib/blog/schema";
@@ -25,7 +25,7 @@ export default function PostList({ posts, display }: { posts: PostCard[]; displa
         {list.map((p, i) => (
           <li key={p.id} className={i === 0 ? "sm:col-span-2 lg:col-span-3" : ""}>
             <Link href={`/blog/${p.slug}`} className={`group grid grid-cols-1 gap-4 ${i === 0 ? "lg:grid-cols-[1.6fr_1fr] lg:items-end lg:gap-10" : ""}`}>
-              <span className={`block overflow-hidden rounded-2xl bg-[#1C2226]/10 ${i === 0 ? "aspect-[16/10] lg:aspect-[16/8] lg:rounded-3xl" : "aspect-[16/10]"}`}>{p.image && <img src={p.image} alt={p.alt} loading={i > 2 ? "lazy" : undefined} className="size-full object-cover transition duration-700 group-hover:scale-105" />}</span>
+              <span className={`block overflow-hidden rounded-2xl bg-[#1C2226]/10 ${i === 0 ? "aspect-[16/10] lg:aspect-[16/8] lg:rounded-3xl" : "aspect-[16/10]"}`}>{p.image && <Image src={p.image} width={900} height={675} sizes={i === 0 ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 640px) 33vw, 100vw"} alt={p.alt} loading={i > 2 ? "lazy" : "eager"} className="size-full object-cover transition duration-700 group-hover:scale-105" />}</span>
               <span className="block">
                 <span className={`block group-hover:text-[#7B1E2A] ${i === 0 ? `${display} text-4xl leading-[0.98] sm:text-5xl` : "text-xl font-bold leading-snug"}`}>{p.title}</span>
                 <span className={`mt-3 text-[#1C2226]/80 ${i === 0 ? "line-clamp-4 text-lg leading-snug" : "line-clamp-2"}`}>{p.excerpt}</span>

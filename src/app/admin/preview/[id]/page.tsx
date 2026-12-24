@@ -1,14 +1,14 @@
+import { MainFooter, SiteHeader } from "@/components/design/SiteChrome";
+import { saira } from "@/lib/fonts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { Saira } from "next/font/google";
 import TourBody from "@/components/tour/TourBody";
 import { requireAdmin } from "@/lib/auth";
 import { adminGetTour } from "@/lib/tours/data";
 
 export const metadata: Metadata = { title: "Tour preview" };
-const saira = Saira({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"] });
 
 /* A tour exactly as visitors will see it, drafts included. Only for signed-in admins. */
 async function Preview({ params }: { params: Promise<{ id: string }> }) {
@@ -25,7 +25,11 @@ async function Preview({ params }: { params: Promise<{ id: string }> }) {
           Back to editing
         </Link>
       </div>
-      <TourBody t={{ ...tour, departures: tour.departures.filter((d) => d.startDate >= today) }} />
+      <div className="relative">
+        <SiteHeader />
+        <TourBody t={{ ...tour, departures: tour.departures.filter((d) => d.startDate >= today) }} />
+      </div>
+      <MainFooter />
     </>
   );
 }

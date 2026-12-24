@@ -1,14 +1,14 @@
+import { MainFooter, SiteHeader } from "@/components/design/SiteChrome";
+import { saira } from "@/lib/fonts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { Saira } from "next/font/google";
 import PostBody from "@/components/blog/PostBody";
 import { requireAdmin } from "@/lib/auth";
 import { adminGetPost } from "@/lib/blog/data";
 
 export const metadata: Metadata = { title: "Post preview" };
-const saira = Saira({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"] });
 
 /* A post exactly as visitors will see it, drafts included. Only for signed-in admins. */
 async function Preview({ params }: { params: Promise<{ id: string }> }) {
@@ -24,7 +24,11 @@ async function Preview({ params }: { params: Promise<{ id: string }> }) {
           Back to editing
         </Link>
       </div>
-      <PostBody post={post} />
+      <div className="relative">
+        <SiteHeader />
+        <PostBody post={post} />
+      </div>
+      <MainFooter />
     </>
   );
 }

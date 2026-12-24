@@ -1,13 +1,14 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { io } from "next/cache";
-import Shell, { display } from "@/components/booking/Shell";
 import { getBookable } from "@/lib/bookings/data";
 import { activeGateways } from "@/lib/payments/settings";
 import BookForm from "./BookForm";
 
 export const metadata: Metadata = { title: { absolute: "Book your ride | Royal Bikers" }, robots: { index: false } };
 
+const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 type Props = { params: Promise<{ departure: string }>; searchParams: Promise<{ riders?: string | string[] }> };
 
 async function Content({ params, searchParams }: Props) {
@@ -30,8 +31,8 @@ async function Content({ params, searchParams }: Props) {
 
 export default function BookPage(props: Props) {
   return (
-    <Shell>
+    <Suspense fallback={<div className="h-96 animate-pulse rounded-3xl bg-white/60" />}>
       <Content {...props} />
-    </Shell>
+    </Suspense>
   );
 }

@@ -1,17 +1,15 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "@/components/Image";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Saira } from "next/font/google";
-import SiteMenu from "@/components/design/SiteMenu";
 import TourSlider from "@/components/design/TourSlider";
 import TourCategories from "@/components/design/TourCategories";
 import TrackingPromo from "@/components/design/TrackingPromo";
 import TestimonialCards from "@/components/design/TestimonialCards";
-import { PartnersStrip, RePartnerBadge, SiteFooter } from "@/components/design/Brand";
+import { PartnersStrip, RePartnerBadge } from "@/components/design/Brand";
 import { Team } from "@/components/design/People";
 import { Topo } from "@/components/design/Sections";
-import { photos, stats } from "../data";
-import { Departures, HeroSearch } from "./finder";
+import { photos, stats } from "@/app/design/data";
+import { Departures, HeroSearch } from "@/app/design/home/finder";
 import { getPostCards } from "@/lib/blog/data";
 import { getTeam, getTestimonials } from "@/lib/people/data";
 import { getTourCards } from "@/lib/tours/data";
@@ -19,7 +17,6 @@ import { withSamples } from "@/lib/tours/cards";
 
 export const metadata: Metadata = { title: "Home page | Royal Bikers" };
 
-const saira = Saira({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"] });
 
 const c = {
   stone: "#E4E7E5",
@@ -32,15 +29,13 @@ const c = {
 const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const wrap = "mx-auto max-w-[90rem] px-4 sm:px-8";
 
-const nav = [["Tours", "/tours"], ["Dates", "/availability"], ["Track my tour", "#"], ["About", "#"], ["Blog", "/blog"]];
-
 export default async function HomePreview() {
   const [cards, team, quotes, allPosts] = await Promise.all([getTourCards(), getTeam(), getTestimonials(), getPostCards()]);
   const posts = allPosts.slice(0, 3);
   const tours = withSamples(cards.tours);
   const pending = tours.filter((t) => !t.href);
   return (
-    <div className={`${saira.className} min-h-screen`} style={{ background: c.stone, color: c.graphite }}>
+    <div className="min-h-screen" style={{ background: c.stone, color: c.graphite }}>
       <style>{`
         @keyframes rb-in { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
         @keyframes rb-pulse { 0%,100% { transform: scale(1); opacity: .6 } 50% { transform: scale(1.6); opacity: 0 } }
@@ -65,19 +60,6 @@ export default async function HomePreview() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/15 to-black/75" />
 
-        <header className={`relative z-40 flex items-center justify-between gap-6 py-5 ${wrap} w-full`}>
-          <img src="/brand/logo.png" alt="Royal Bikers" className="h-10 w-auto sm:h-12" />
-          <nav className="hidden items-center gap-7 font-semibold lg:flex" aria-label="Main">
-            {nav.map(([n, href]) => (
-              <a key={n} href={href} className="hover:text-[#F4B223]">
-                {n}
-              </a>
-            ))}
-          </nav>
-          <div className="flex items-center gap-3">
-            <SiteMenu />
-          </div>
-        </header>
 
         <div className={`relative z-10 flex flex-1 flex-col justify-end pb-14 sm:pb-20 ${wrap} w-full`}>
           <RePartnerBadge className="rb-in mb-5 self-start" />
@@ -139,14 +121,16 @@ export default async function HomePreview() {
       </section>
 
       {/* ================= LIVE TRACKING (3D) ================= */}
-      <TrackingPromo font={display} tone="light" />
+      <div id="track">
+        <TrackingPromo font={display} tone="light" />
+      </div>
 
       {/* ================= WHY RIDE WITH US (bike as design element) ================= */}
       <section className="relative overflow-hidden py-24 text-white" style={{ background: c.graphite }}>
         <Topo color="#ffffff" opacity={0.09} />
         <div aria-hidden className="absolute -right-40 top-1/2 hidden h-[140%] w-[45%] -translate-y-1/2 -skew-x-[18deg] lg:block" style={{ background: c.oxblood }} />
-        <img
-          src="/bikes/himalayan-450.png"
+        <Image
+          src="/bikes/himalayan-450.png" width={700} height={450}
           alt="Royal Enfield Himalayan 450"
           className="pointer-events-none absolute -right-10 bottom-10 hidden w-[44%] max-w-[720px] drop-shadow-[0_30px_30px_rgba(0,0,0,.5)] lg:block"
         />
@@ -184,7 +168,9 @@ export default async function HomePreview() {
       </section>
 
       {/* ================= TEAM ================= */}
-      <Team variant="trail" team={team} font={display} />
+      <div id="team">
+        <Team variant="trail" team={team} font={display} />
+      </div>
 
       {/* ================= TESTIMONIALS: stacked 3D cards ================= */}
       {quotes.length > 0 && <section className="overflow-hidden py-24">
@@ -216,9 +202,9 @@ export default async function HomePreview() {
           <ul className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
             {posts.map((p, i) => (
               <li key={p.id} className={i === 0 ? "lg:row-span-2" : ""}>
-                <a href={`/blog/${p.slug}`} className={`group grid h-full gap-4 ${i === 0 ? "" : "sm:grid-cols-[minmax(0,15rem)_1fr] sm:items-center"}`}>
+                <Link href={`/blog/${p.slug}`} className={`group grid h-full gap-4 ${i === 0 ? "" : "sm:grid-cols-[minmax(0,15rem)_1fr] sm:items-center"}`}>
                   <div className={`overflow-hidden rounded-2xl ${i === 0 ? "aspect-[16/10]" : "aspect-[16/10] sm:aspect-[4/3]"}`}>
-                    <img src={p.image} alt="" className="size-full object-cover transition duration-700 group-hover:scale-105" />
+                    <Image src={p.image} width={900} height={675} sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 640px) 240px, 100vw"} alt="" className="size-full object-cover transition duration-700 group-hover:scale-105" />
                   </div>
                   <div>
                     <h3 className={`font-bold leading-snug group-hover:text-[#7B1E2A] ${i === 0 ? "text-2xl sm:text-3xl" : "text-lg"}`}>{p.title}</h3>
@@ -226,14 +212,13 @@ export default async function HomePreview() {
                       Read the guide <span aria-hidden className="transition group-hover:translate-x-1">›</span>
                     </p>
                   </div>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
         </div>
       </section>}
 
-      <SiteFooter font={display} tours={tours} />
     </div>
   );
 }

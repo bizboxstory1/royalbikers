@@ -1,22 +1,26 @@
-/* eslint-disable @next/next/no-img-element */
+import { cloudinaryLoader, isCloudinary } from "@/lib/cloudinary-loader";
+import Image from "@/components/Image";
 import Link from "next/link";
 import { ChevronDown, ChevronRight } from "lucide-react";
-import SiteMenu from "@/components/design/SiteMenu";
-import { SiteFooter } from "@/components/design/Brand";
 import { OpenEnquiry } from "@/components/design/Floating";
 import { getPostCards } from "@/lib/blog/data";
 import { postJsonLd } from "@/lib/blog/jsonld";
 import { longDate, plain, readMinutes, type Post } from "@/lib/blog/schema";
 import { Price } from "@/components/locale/currency";
-import { thumb } from "@/lib/images";
 import { initials } from "@/lib/people/schema";
-import { withSamples } from "@/lib/tours/cards";
 import { getTourCards } from "@/lib/tours/data";
 import { slugify } from "@/lib/tours/schema";
 import { SITE_URL as SITE } from "@/lib/site";
 
 const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const wrap = "mx-auto w-full max-w-[90rem] px-4 sm:px-8";
+
+/** Photos inside the article: the browser picks the size that fits its screen. */
+const bodySrc = (src: string) => {
+  if (!isCloudinary(src)) return `src="${src}"`;
+  const at = (width: number) => cloudinaryLoader({ src, width });
+  return `src="${at(1200)}" srcset="${[640, 828, 1200].map((w) => `${at(w)} ${w}w`).join(", ")}" sizes="(min-width: 768px) 44rem, 100vw"`;
+};
 
 /** Gives every main heading an id, and lists them for the contents. */
 function withContents(html: string) {
@@ -30,7 +34,7 @@ function withContents(html: string) {
     items.push({ id, text });
     return `<h2${attrs} id="${id}">${inner}</h2>`;
   });
-  return { body: body.replace(/<img /g, '<img loading="lazy" '), items };
+  return { body: body.replace(/<img ([^>]*?)src="([^"]+)"/g, (_, before: string, src: string) => `<img loading="lazy" decoding="async" ${before}${bodySrc(src)}`), items };
 }
 
 /** A whole blog post page. Also used for the admin preview of a draft. */
@@ -48,15 +52,10 @@ export default async function PostBody({ post }: { post: Post }) {
       ))}
 
       <section className={`bg-[#1C2226] text-white ${post.cover ? "pb-28 sm:pb-52" : "pb-14"}`}>
-        <header className={`${wrap} relative z-40 flex items-center justify-between gap-6 py-5`}>
-          <a href="/design/home">
-            <img src="/brand/logo.png" alt="Royal Bikers" className="h-10 w-auto sm:h-12" />
-          </a>
-          <SiteMenu />
-        </header>
+        <div className="h-20 sm:h-[5.5rem]" />
         <div className={`${wrap} pt-6 sm:pt-12`}>
           <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1 text-sm text-white/75">
-            <a href="/design/home" className="hover:text-white">Home</a>
+            <Link href="/design/home" className="hover:text-white">Home</Link>
             <ChevronRight className="size-3.5" />
             <Link href="/blog" className="hover:text-white">Blog</Link>
           </nav>
@@ -75,7 +74,7 @@ export default async function PostBody({ post }: { post: Post }) {
       </section>
 
       <main className={`${wrap} pb-20 sm:pb-28`}>
-        {post.cover && <img src={thumb(post.cover.url, 1800)} alt={post.cover.alt} fetchPriority="high" className="relative -mt-16 aspect-[16/10] w-full rounded-2xl object-cover sm:-mt-40 sm:aspect-[21/9] sm:rounded-3xl" />}
+        {post.cover && <Image src={post.cover.url} width={1600} height={900} sizes="100vw" loading="eager" fetchPriority="high" alt={post.cover.alt} className="relative -mt-16 aspect-[16/10] w-full rounded-2xl object-cover sm:-mt-40 sm:aspect-[21/9] sm:rounded-3xl" />}
         <div className="mt-10 grid grid-cols-1 gap-10 sm:mt-16 lg:grid-cols-[17rem_minmax(0,44rem)] lg:gap-20">
           <aside className="lg:sticky lg:top-8 lg:self-start">
             {items.length > 1 && (
@@ -139,7 +138,7 @@ export default async function PostBody({ post }: { post: Post }) {
               {shown.map((t) => (
                 <li key={t.slug}>
                   <Link href={t.href!} className={`group relative block overflow-hidden rounded-3xl bg-[#1C2226] text-white ${shown.length === 1 ? "aspect-[4/5] sm:aspect-[21/9]" : "aspect-[4/5]"}`}>
-                    <img src={t.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" />
+                    <Image src={t.image} width={900} height={675} sizes="(min-width: 640px) 45vw, 100vw" alt="" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" />
                     <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
                     <span className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
                       <span className={`${display} block text-3xl leading-none sm:text-4xl`}>{t.name}</span>
@@ -164,7 +163,7 @@ export default async function PostBody({ post }: { post: Post }) {
               {more.map((p) => (
                 <li key={p.id}>
                   <Link href={`/blog/${p.slug}`} className="group block">
-                    <span className="block aspect-[16/10] overflow-hidden rounded-2xl bg-[#1C2226]/10">{p.image && <img src={p.image} alt="" loading="lazy" className="size-full object-cover transition duration-700 group-hover:scale-105" />}</span>
+                    <span className="block aspect-[16/10] overflow-hidden rounded-2xl bg-[#1C2226]/10">{p.image && <Image src={p.image} width={900} height={675} sizes="(min-width: 640px) 33vw, 80vw" alt="" className="size-full object-cover transition duration-700 group-hover:scale-105" />}</span>
                     <span className="mt-3 block text-lg font-bold leading-snug group-hover:text-[#7B1E2A]">{p.title}</span>
                     <span className="mt-1.5 block text-sm text-[#1C2226]/70">{longDate(p.date)}, {p.minutes} min read</span>
                   </Link>
@@ -174,7 +173,6 @@ export default async function PostBody({ post }: { post: Post }) {
           </section>
         )}
       </main>
-      <SiteFooter font={display} tours={withSamples(tours)} />
     </>
   );
 }
@@ -182,7 +180,7 @@ export default async function PostBody({ post }: { post: Post }) {
 function Face({ by, className }: { by: Post["by"]; className: string }) {
   return (
     <span className={`grid shrink-0 place-items-center overflow-hidden rounded-full bg-[#EF7F1A] font-bold text-[#1C2226] ${className}`}>
-      {by.photo ? <img src={by.photo} alt="" className="size-full object-cover" /> : by.person ? initials(by.name) : <img src="/brand/moto-icon.png" alt="" className="w-3/5" />}
+      {by.photo ? <Image src={by.photo} width={48} height={48} alt="" className="size-full object-cover" /> : by.person ? initials(by.name) : <Image src="/brand/moto-icon.png" width={54} height={36} alt="" className="w-3/5" />}
     </span>
   );
 }

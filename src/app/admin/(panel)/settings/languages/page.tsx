@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "@/components/Image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -23,7 +23,7 @@ async function Body() {
       <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         {LANGS.map((l) => (
           <li key={l.key} className="flex items-center gap-4 rounded-2xl border border-[#1C2226]/10 bg-white p-4">
-            <img src={`/flags/${l.flag}.svg`} alt="" className="h-6 w-8 rounded object-cover ring-1 ring-black/15" />
+            <Image src={`/flags/${l.flag}.svg`} width={32} height={24} alt="" className="h-6 w-8 rounded object-cover ring-1 ring-black/15" />
             <span>
               <span className="block font-bold">{l.name}</span>
               <span className="text-sm text-[#1C2226]/65">{l.key === "en" ? "What you write in the admin" : `${(counts.find((c) => c._id === l.key)?.n ?? 0).toLocaleString("en-GB")} tour and blog texts translated`}</span>

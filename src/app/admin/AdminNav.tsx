@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "@/components/Image";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -7,8 +8,7 @@ import { sections } from "./sections";
 
 function Icon({ icon, className }: { icon: (typeof sections)[number]["icon"]; className: string }) {
   if (icon === "moto") {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src="/brand/moto-icon.png" alt="" className={`${className} object-contain invert`} />;
+    return <Image src="/brand/moto-icon.png" width={54} height={36} alt="" className={`${className} object-contain invert`} />;
   }
   const I = icon;
   return <I className={className} strokeWidth={1.75} />;

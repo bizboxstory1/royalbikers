@@ -1,5 +1,6 @@
 "use client";
 
+import { getImageProps } from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import type { GeoJSONSource, Map as MLMap } from "maplibre-gl";
@@ -105,7 +106,7 @@ export default function TourMap({ line, stops, activeDay, hoverIndex, name, slug
 
         const b = document.createElement("div");
         b.className = "grid size-7 place-items-center rounded-full bg-[#EF7F1A] shadow-lg ring-[3px] ring-white sm:size-9";
-        b.innerHTML = `<img src="/brand/moto-icon.png" alt="" class="size-5 object-contain brightness-0 invert sm:size-6" />`;
+        b.innerHTML = `<img src="${getImageProps({ src: "/brand/moto-icon.png", alt: "", width: 54, height: 36 }).props.src}" alt="" class="size-5 object-contain brightness-0 invert sm:size-6" />`;
         bike.current = new maplibregl.Marker({ element: b }).setLngLat([line[0][0], line[0][1]]).addTo(m);
 
         map.current = m;

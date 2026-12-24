@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
+import Image from "@/components/Image";
 import { Suspense, type ComponentProps } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Autoplay, EffectCoverflow, Keyboard, Navigation, Pagination } from "swiper/modules";
@@ -46,7 +46,7 @@ function TourSliderInner({ font, dark = false, id = "tours", titleSize = "text-4
         {tours.map((t) => (
           <SwiperSlide key={t.slug}>
             <TourLink tour={t} className="group relative block aspect-[3/4] overflow-hidden rounded-3xl bg-black text-white">
-              <img src={t.image} alt="" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" />
+              <Image src={t.image} width={900} height={675} sizes="(min-width: 640px) 460px, 80vw" alt="" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
               <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-sm font-semibold text-[#1C2226]">
                 {t.nights} nights

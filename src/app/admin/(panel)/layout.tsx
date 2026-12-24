@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "@/components/Image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ExternalLink, Inbox, LogOut } from "lucide-react";
@@ -14,7 +14,7 @@ function Sidebar() {
   return (
     <>
       <Link href="/admin" className="block self-start px-3 pb-6 pt-2">
-        <img src="/brand/logo.png" alt="Royal Bikers admin" className="h-10 w-auto" />
+        <Image src="/brand/logo.png" width={135} height={48} alt="Royal Bikers admin" className="h-10 w-auto" />
       </Link>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <Suspense>
@@ -50,7 +50,7 @@ export default function AdminPanel({ children }: { children: React.ReactNode }) 
           </MobileMenu>
         </Suspense>
         <Link href="/admin">
-          <img src="/brand/logo.png" alt="Royal Bikers admin" className="h-7 w-auto" />
+          <Image src="/brand/logo.png" width={135} height={48} alt="Royal Bikers admin" className="h-7 w-auto" />
         </Link>
         <Link href="/admin/enquiries" aria-label="Enquiries" className="-mr-2 ml-auto flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-2 transition hover:bg-white/10">
           <Inbox className="size-5" strokeWidth={1.75} />

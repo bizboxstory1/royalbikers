@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { openEnquiry } from "./Floating";
 
@@ -7,9 +8,9 @@ import { openEnquiry } from "./Floating";
 export default function TourLink({ tour, hash = "", className, children }: { tour: { slug: string; name: string; href?: string | null }; hash?: string; className?: string; children: ReactNode }) {
   if (tour.href)
     return (
-      <a href={tour.href + hash} className={className}>
+      <Link href={tour.href + hash} className={className}>
         {children}
-      </a>
+      </Link>
     );
   return (
     <button type="button" onClick={() => openEnquiry({ tour: tour.slug, title: tour.name })} className={`text-left ${className ?? ""}`}>

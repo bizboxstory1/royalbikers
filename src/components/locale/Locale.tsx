@@ -104,8 +104,8 @@ function run(lang: Foreign, path: string) {
     waiting.clear();
     for (const n of again) {
       if (!n.isConnected) continue;
-      if (n instanceof Text) text(n);
-      else for (const a of ATTRS) attr(n, a);
+      if (n.nodeType === Node.TEXT_NODE) text(n as Text);
+      else for (const a of ATTRS) attr(n as Element, a);
     }
     if (!waiting.size && Date.now() - began > PATIENCE) clearInterval(poll);
   }, 120);

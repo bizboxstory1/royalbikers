@@ -19,6 +19,12 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [640, 828, 1200, 1920, 2560],
+    minimumCacheTTL: 2678400, // 31 days
+    // Cloudinary photos use their own loader (src/components/Image.tsx), so no remotePatterns
+  },
   async redirects() {
     return oldPosts.map((slug) => ({ source: `/${slug}`, destination: `/blog/${slug}`, permanent: true }));
   },

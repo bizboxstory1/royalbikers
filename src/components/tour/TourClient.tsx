@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
+import Image from "@/components/Image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
@@ -49,7 +49,7 @@ export function BookingBar({ title, slug, rider, available, next }: { title: str
     <div className={`fixed inset-x-0 top-0 z-40 border-b border-[#1C2226]/10 bg-[#F6F5F2]/95 backdrop-blur transition-transform duration-300 ${shown ? "translate-y-0" : "-translate-y-full"}`} aria-hidden={!shown}>
       <div className="mx-auto flex h-14 max-w-[90rem] items-center gap-3 px-4 sm:h-16 sm:px-8">
         <a href="#top" className="hidden shrink-0 sm:block" tabIndex={shown ? 0 : -1}>
-          <img src="/brand/logo.png" alt="Royal Bikers" className="h-8 w-auto" />
+          <Image src="/brand/logo.png" width={135} height={48} alt="Royal Bikers" className="h-8 w-auto" />
         </a>
         <p className="min-w-0 flex-1 truncate font-bold sm:text-lg">{title}</p>
         {price != null && (
@@ -240,7 +240,7 @@ export function Gallery({ images }: { images: TourImage[] }) {
         {images.map((img, i) => (
           <SwiperSlide key={i}>
             <button type="button" onClick={() => setOpen(i)} className="group relative block aspect-[4/3] w-full overflow-hidden rounded-3xl bg-[#1C2226]/10 shadow-[0_30px_60px_-35px_rgba(28,34,38,.7)]" aria-label={`Open photo: ${img.alt}`}>
-              <img src={cld(img.url, 1100)} alt={img.alt} loading="lazy" className="size-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+              <Image src={cld(img.url, 1100)} width={900} height={675} sizes="(min-width: 640px) 60vw, 85vw" alt={img.alt} className="size-full object-cover transition duration-700 group-hover:scale-[1.04]" />
               <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 pt-10 text-left text-sm font-medium text-white opacity-0 transition group-hover:opacity-100">{img.alt}</span>
             </button>
           </SwiperSlide>
@@ -259,7 +259,7 @@ export function Gallery({ images }: { images: TourImage[] }) {
               </button>
             </div>
             <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 sm:px-16">
-              <img src={cld(images[open].url, 1800, false)} alt={images[open].alt} className="max-h-full max-w-full rounded-lg object-contain" />
+              <Image src={cld(images[open].url, 1800, false)} width={1800} height={1350} sizes="100vw" loading="eager" alt={images[open].alt} className="h-auto max-h-full w-auto max-w-full rounded-lg object-contain" />
               <button type="button" onClick={() => go(-1)} className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-3 hover:bg-white/20 sm:left-4" aria-label="Previous photo">
                 <ChevronLeft className="size-6" />
               </button>

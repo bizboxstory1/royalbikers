@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
+import Image from "@/components/Image";
 import { useRef, useState } from "react";
 import { DndContext, PointerSensor, KeyboardSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { SortableContext, arrayMove, rectSortingStrategy, sortableKeyboardCoordinates, useSortable } from "@dnd-kit/sortable";
@@ -104,7 +104,7 @@ export function ImageField({ value, onChange, folder = "tours", ratio = "aspect-
   return (
     <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div className={`relative overflow-hidden rounded-xl bg-[#1C2226]/5 ${ratio}`}>
-        <img src={thumb(value.url, 900)} alt={value.alt} className="absolute inset-0 size-full object-cover" />
+        <Image src={thumb(value.url, 900)} width={900} height={675} sizes="600px" alt={value.alt} className="absolute inset-0 size-full object-cover" />
       </div>
       <div className="flex flex-col gap-3">
         <label className="text-sm font-semibold">
@@ -151,7 +151,7 @@ function Tile({ id, img, onAlt, onRemove, first }: { id: string; img: TourImage;
   return (
     <li ref={setNodeRef} style={{ transform: CSS.Transform.toString(transform), transition }} className={`overflow-hidden rounded-xl border border-[#1C2226]/10 bg-white ${isDragging ? "z-10 shadow-xl" : ""}`}>
       <div className="relative aspect-[4/3] bg-[#1C2226]/5">
-        <img src={thumb(img.url)} alt={img.alt} className="absolute inset-0 size-full object-cover" />
+        <Image src={thumb(img.url)} width={900} height={675} sizes="240px" alt={img.alt} className="absolute inset-0 size-full object-cover" />
         <button type="button" {...attributes} {...listeners} className="absolute left-2 top-2 cursor-grab touch-none rounded-lg bg-white/90 p-2.5 sm:p-1.5 active:cursor-grabbing" aria-label="Drag to reorder">
           <GripVertical className="size-4" />
         </button>

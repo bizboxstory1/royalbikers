@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
+import Image from "@/components/Image";
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { LANGS } from "@/lib/i18n/languages";
@@ -11,7 +11,7 @@ import { setLang, useLang } from "./Locale";
 
 const CUR_FLAG: Record<Cur, string> = { GBP: "gb", INR: "in", USD: "us", EUR: "eu" };
 
-const Flag = ({ code, className = "h-[18px] w-6" }: { code: string; className?: string }) => <img src={`/flags/${code}.svg`} alt="" width={24} height={18} className={`${className} shrink-0 rounded-[3px] object-cover ring-1 ring-black/15`} />;
+const Flag = ({ code, className = "h-[18px] w-6" }: { code: string; className?: string }) => <Image src={`/flags/${code}.svg`} alt="" width={24} height={18} className={`${className} shrink-0 rounded-[3px] object-cover ring-1 ring-black/15`} />;
 
 /** One button for language and currency. `trigger` is the colour of the button, to match the header it sits in. */
 export default function LocaleSwitch({ trigger = "glass" }: { trigger?: "glass" | "light" }) {

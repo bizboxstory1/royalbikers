@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "@/components/Image";
+import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { CalendarCheck, MapPinned, Mountain, BookOpen, Phone, X } from "lucide-react";
 import { phone } from "@/app/design/data";
@@ -25,13 +27,12 @@ const items = (motoIcon?: string): { label: string; note: string; icon: ReactNod
     href: "/tours",
     note: "Ladakh, Spiti, Nepal, Bhutan and more",
     icon: (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src="/brand/moto-icon.png" alt="" className={`h-6 w-auto sm:h-9 ${motoIcon ?? ""}`} />
+      <Image src="/brand/moto-icon.png" width={54} height={36} alt="" className={`h-6 w-auto sm:h-9 ${motoIcon ?? ""}`} />
     ),
   },
   { label: "Availability", href: "/availability", note: "Pick a tour and a date", icon: <CalendarCheck className="size-6 sm:size-9" strokeWidth={1.5} /> },
-  { label: "Track my tour", note: "Follow the group live", icon: <MapPinned className="size-6 sm:size-9" strokeWidth={1.5} /> },
-  { label: "About us", note: "Riding since 2013", icon: <Mountain className="size-6 sm:size-9" strokeWidth={1.5} /> },
+  { label: "Track my tour", href: "/design/home#track", note: "Follow the group live", icon: <MapPinned className="size-6 sm:size-9" strokeWidth={1.5} /> },
+  { label: "About us", href: "/design/home#team", note: "Riding since 2013", icon: <Mountain className="size-6 sm:size-9" strokeWidth={1.5} /> },
   { label: "Blog", href: "/blog", note: "Stories from the road", icon: <BookOpen className="size-6 sm:size-9" strokeWidth={1.5} /> },
   { label: "Contact", note: phone, icon: <Phone className="size-6 sm:size-9" strokeWidth={1.5} /> },
 ];
@@ -76,8 +77,7 @@ export default function FullMenu({
       >
         <div className="mx-auto flex min-h-full max-w-7xl flex-col px-4 py-4 sm:px-8 sm:py-6">
           <div className="flex items-center justify-between gap-4">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/logo.png" alt="Royal Bikers" className="h-9 w-auto sm:h-12" />
+            <Image src="/brand/logo.png" width={135} height={48} alt="Royal Bikers" className="h-9 w-auto sm:h-12" />
             <button
               onClick={() => setOpen(false)}
               className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 ${theme.accent}`}
@@ -97,7 +97,7 @@ export default function FullMenu({
                     open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
                   }`}
                 >
-                  <a
+                  <Link
                     href={it.href ?? "#"}
                     tabIndex={open ? 0 : -1}
                     onClick={() => setOpen(false)}
@@ -108,7 +108,7 @@ export default function FullMenu({
                       <span className={`block leading-none transition-colors ${theme.link}`}>{it.label}</span>
                       <span className={`mt-1 block text-sm sm:mt-2 ${theme.note}`}>{it.note}</span>
                     </span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

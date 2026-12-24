@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "@/components/Image";
 import { getTeam, getTestimonials } from "@/lib/people/data";
 import type { Metadata } from "next";
 import { Big_Shoulders, Hanken_Grotesk } from "next/font/google";
@@ -41,7 +41,7 @@ export default async function DirectionC() {
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-black/60" />
 
         <header className="relative z-40 flex items-center justify-between px-4 py-5 sm:px-8">
-          <img src="/brand/logo.png" alt="Royal Bikers" className="h-10 w-auto sm:h-12" />
+          <Image src="/brand/logo.png" width={135} height={48} alt="Royal Bikers" className="h-10 w-auto sm:h-12" />
           <SiteMenu />
         </header>
 
@@ -76,7 +76,7 @@ export default async function DirectionC() {
         <p className={`${big} pointer-events-none absolute inset-x-0 bottom-10 select-none text-center text-[22vw] leading-none text-white/[0.06]`} aria-hidden>
           Himalayan
         </p>
-        <img src="/bikes/himalayan-750.png" alt="Royal Enfield Himalayan 750" className="relative mx-auto w-[min(760px,80vw)]" />
+        <Image src="/bikes/himalayan-750.png" width={700} height={450} alt="Royal Enfield Himalayan 750" className="relative mx-auto w-[min(760px,80vw)]" />
       </section>
 
       {/* Tours: 3D slider */}

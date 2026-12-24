@@ -1,16 +1,12 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "@/components/Image";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Saira } from "next/font/google";
 import { ChevronRight } from "lucide-react";
-import SiteMenu from "@/components/design/SiteMenu";
-import { SiteFooter } from "@/components/design/Brand";
 import { getTourCards } from "@/lib/tours/data";
-import { withSamples } from "@/lib/tours/cards";
 import TourFinder, { TourList } from "./TourFinder";
 import { SITE_URL as SITE } from "@/lib/site";
 
-const saira = Saira({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"] });
 const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const wrap = "mx-auto w-full max-w-[90rem] px-4 sm:px-8";
 
@@ -25,7 +21,7 @@ export const metadata: Metadata = {
 
 export default async function ToursPage() {
   const { tours, categories } = await getTourCards();
-  const cover = tours.find((t) => t.image)?.image.replace("c_fill,w_900", "c_fill,g_auto,w_2000");
+  const cover = tours.find((t) => t.image)?.image;
   const jsonLd = [
     { "@context": "https://schema.org", "@type": "ItemList", itemListElement: tours.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, url: `${SITE}/tours/${t.slug}` })) },
     {
@@ -38,20 +34,15 @@ export default async function ToursPage() {
     },
   ];
   return (
-    <div className={`${saira.className} min-h-screen bg-[#E4E7E5] text-[#1C2226]`}>
+    <div className={`min-h-screen bg-[#E4E7E5] text-[#1C2226]`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <section className="relative overflow-hidden bg-[#1C2226] text-white">
-        {cover && <img src={cover} alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover" />}
+        {cover && <Image src={cover} width={1600} height={900} sizes="100vw" loading="eager" fetchPriority="high" alt="" className="absolute inset-0 size-full object-cover" />}
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/25 to-black/75" />
-        <header className={`${wrap} relative z-40 flex items-center justify-between gap-6 py-5`}>
-          <a href="/design/home">
-            <img src="/brand/logo.png" alt="Royal Bikers" className="h-10 w-auto sm:h-12" />
-          </a>
-          <SiteMenu />
-        </header>
+        <div className="h-20 sm:h-[5.5rem]" />
         <div className={`${wrap} relative z-10 pb-10 pt-14 sm:pb-16 sm:pt-32`}>
           <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-1 text-sm text-white/85">
-            <a href="/design/home" className="hover:text-white">Home</a>
+            <Link href="/design/home" className="hover:text-white">Home</Link>
             <ChevronRight className="size-3.5" />
             <span aria-current="page">Tours</span>
           </nav>
@@ -66,7 +57,6 @@ export default async function ToursPage() {
         </Suspense>
       </main>
 
-      <SiteFooter font={display} tours={withSamples(tours)} />
     </div>
   );
 }

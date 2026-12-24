@@ -8,6 +8,8 @@ Dates | Termine | Dates | Fechas
 Tours | Touren | Circuits | Rutas
 Tour | Tour | Circuit | Ruta
 Track my tour | Tour verfolgen | Suivre mon circuit | Seguir mi ruta
+This road ends here | Diese Straße endet hier | La route s’arrête ici | El camino termina aquí
+The page you were looking for has moved or no longer exists. | Die gesuchte Seite wurde verschoben oder existiert nicht mehr. | La page que vous cherchez a été déplacée ou n’existe plus. | La página que buscas se ha movido o ya no existe.
 Menu | Menü | Menu | Menú
 Close | Schließen | Fermer | Cerrar
 Language | Sprache | Langue | Idioma

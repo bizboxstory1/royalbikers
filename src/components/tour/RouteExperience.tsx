@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
+import Image from "@/components/Image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { BedDouble, Clock, Mountain, Route as RouteIcon, Tent, Utensils } from "lucide-react";
@@ -116,7 +116,7 @@ export default function RouteExperience({ days, line, stops, name, slug }: { day
                   {d.photos.length > 0 && (
                     <div className="mt-4 flex gap-2 overflow-x-auto [scrollbar-width:none]">
                       {d.photos.map((p, k) => (
-                        <img key={k} src={cld(p.url, 520)} alt={p.alt} loading="lazy" className="h-32 w-48 shrink-0 rounded-xl object-cover" />
+                        <Image key={k} src={cld(p.url, 520)} width={192} height={128} alt={p.alt} className="h-32 w-48 shrink-0 rounded-xl object-cover" />
                       ))}
                     </div>
                   )}

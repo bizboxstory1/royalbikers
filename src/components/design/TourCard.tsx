@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
+import Image from "@/components/Image";
 import { CalendarCheck, CalendarDays, Clock, MapPin, Mountain, Route, type LucideIcon } from "lucide-react";
 import { Price } from "@/components/locale/currency";
 import { formatDate } from "@/app/design/home/content";
@@ -27,7 +27,7 @@ export default function TourCard({ tour: t, font, wide = false, showDate = false
       className={`group flex h-full w-full flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_0_rgba(0,0,0,.04)] transition hover:-translate-y-1 hover:shadow-[0_24px_50px_rgba(28,34,38,.14)] ${wide ? "lg:grid lg:grid-cols-[1.35fr_1fr]" : ""}`}
     >
       <span className={`relative block w-full overflow-hidden bg-[#1C2226]/10 ${wide ? "aspect-[16/10] lg:aspect-auto lg:min-h-[26rem]" : "aspect-[16/10]"}`}>
-        {t.image && <img src={t.image} alt="" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" />}
+        {t.image && <Image src={t.image} width={900} height={675} sizes={wide ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 33vw, 85vw"} alt="" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" />}
         {t.rideLevel && <span className="absolute bottom-3 left-3 rounded-full bg-white px-3 py-1 text-sm font-bold">{t.rideLevel}</span>}
       </span>
       <span className={`flex w-full flex-1 flex-col p-6 ${wide ? "lg:p-10" : ""}`}>

@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
+import Image from "@/components/Image";
 import { useState } from "react";
 import { bikes } from "../data";
 
@@ -34,9 +34,9 @@ export default function BikePicker({ display }: { display: string }) {
           <span className="block flex-1 -skew-x-[30deg] bg-[#7B1E2A]" />
         </div>
         {bikes.map((b, i) => (
-          <img
+          <Image
             key={b.id}
-            src={b.image}
+            src={b.image} width={700} height={450}
             alt={`Royal Enfield ${b.name}`}
             className={`absolute inset-0 size-full object-contain transition duration-700 motion-reduce:transition-none ${
               active === i ? "translate-x-0 opacity-100" : i < active ? "-translate-x-16 opacity-0" : "translate-x-16 opacity-0"

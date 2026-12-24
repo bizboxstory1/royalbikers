@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
+import Image from "@/components/Image";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -236,7 +236,7 @@ export default function BlogEditor({ id, initial, authors, tours, categories, si
             <Card title="Author">
               <AuthorPicker post={post} authors={authors} onChange={(author) => set({ author })} />
               <div className="mt-5 flex items-center gap-3 border-t border-[#1C2226]/10 pt-4">
-                <span className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-[#1C2226] font-bold text-white">{by.photo ? <img src={by.photo} alt="" className="size-full object-cover" /> : initials(by.name)}</span>
+                <span className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-[#1C2226] font-bold text-white">{by.photo ? <Image src={by.photo} width={48} height={48} alt="" className="size-full object-cover" /> : initials(by.name)}</span>
                 <span className="min-w-0">
                   <span className="block font-bold">{by.name}</span>
                   <span className="block text-sm text-[#1C2226]/65">{by.role}</span>

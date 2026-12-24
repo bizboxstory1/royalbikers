@@ -1,7 +1,7 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 /* Floating WhatsApp + quick enquiry, styled differently for each home page option,
    and the quick enquiry popup form they open. */
+import Image from "@/components/Image";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CalendarDays, Check, Loader2, Mail, Send, X } from "lucide-react";
 import { homeTours, months } from "@/app/design/home/content";
@@ -43,7 +43,10 @@ type TourOption = { slug: string; name: string };
 export function FloatingActions({ look, tours }: { look: FloatingLook; tours: TourOption[] }) {
   const [open, setOpen] = useState(false);
   const [about, setAbout] = useState<EnquiryAbout>({});
-  const enquire = () => setOpen(true);
+  const enquire = () => {
+    setAbout({});
+    setOpen(true);
+  };
 
   // openEnquiry() reaches this from any button on the page
   useEffect(() => {
@@ -160,7 +163,7 @@ function SurveyCard({ onEnquire }: { onEnquire: () => void }) {
     <div className={`rb-wa-in fixed bottom-5 right-5 z-30 w-[min(20rem,calc(100vw-2.5rem))] overflow-hidden rounded-3xl bg-white text-[#13201C] shadow-[0_20px_50px_rgba(19,32,28,.3)] ring-1 ring-[#13201C]/10 ${shut === null ? "max-sm:hidden" : ""}`}>
       <div className="flex items-center gap-3 bg-[#1E3B34] p-4 text-white">
         <span className="relative">
-          <img src="/team/sakshi-bhasin.jpg" alt="" className="size-11 rounded-full object-cover object-top ring-2 ring-white/70" />
+          <Image src="/team/sakshi-bhasin.jpg" width={48} height={48} alt="" className="size-11 rounded-full object-cover object-top ring-2 ring-white/70" />
           <span className="absolute bottom-0 right-0 size-3 rounded-full bg-[#25D366] ring-2 ring-[#1E3B34]" />
         </span>
         <p className="min-w-0 flex-1 leading-tight">
@@ -269,10 +272,10 @@ function EnquiryDialog({ open, onClose, look, about, tours }: { tours: TourOptio
       <div className="grid md:grid-cols-[0.85fr_1.15fr]">
         {/* picture side */}
         <div className="relative hidden min-h-full overflow-hidden md:block">
-          <img src={homeTours[0].image} alt="" className="absolute inset-0 size-full object-cover" />
+          <Image src={homeTours[0].image} width={900} height={675} sizes="400px" alt="" className="absolute inset-0 size-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/10" />
           <div className="absolute inset-x-0 bottom-0 p-8 text-white">
-            <img src="/brand/logo.png" alt="Royal Bikers" className="h-10 w-auto" />
+            <Image src="/brand/logo.png" width={135} height={48} alt="Royal Bikers" className="h-10 w-auto" />
             <p className="mt-5 text-2xl font-bold leading-tight">Tell us how you want to ride. We will plan the rest.</p>
             <ul className="mt-5 grid gap-2 text-sm text-white/80">
               <li className="flex gap-2">

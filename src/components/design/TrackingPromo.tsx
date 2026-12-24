@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
+import Image from "@/components/Image";
 import { useRef, type CSSProperties } from "react";
 import { Mountain, Phone, Share2 } from "lucide-react";
 import { WhatsAppIcon } from "./Floating";
@@ -162,7 +162,7 @@ export default function TrackingPromo({
                   <span>4G</span>
                 </div>
                 <div className="absolute inset-x-3 top-12 flex items-center justify-between rounded-2xl bg-white/95 px-4 py-2.5 shadow">
-                  <img src="/brand/logo.png" alt="" className="h-6 w-auto" />
+                  <Image src="/brand/logo.png" width={135} height={48} alt="" className="h-6 w-auto" />
                   <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[#1C2226]/70">
                     <span className="size-2 rounded-full bg-[#22C55E]" /> Live
                   </span>

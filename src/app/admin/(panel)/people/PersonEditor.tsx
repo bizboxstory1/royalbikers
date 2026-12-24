@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
+import Image from "@/components/Image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -197,7 +197,7 @@ export default function PersonEditor({ kind, item, tours = [] }: { kind: Kind; i
 function MemberPreview({ d }: { d: Draft }) {
   return (
     <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-[#1C2226]/15 max-lg:max-w-80">
-      {d.photo && <img src={thumb(d.photo.url, 900)} alt="" className="absolute inset-0 size-full object-cover object-top" />}
+      {d.photo && <Image src={thumb(d.photo.url, 900)} width={900} height={675} sizes="420px" alt="" className="absolute inset-0 size-full object-cover object-top" />}
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 p-5 text-white">
         {d.role && <span className="inline-block rounded-full bg-[#EF7F1A] px-3 py-1 text-sm font-bold text-[#1C2226]">{d.role}</span>}
@@ -215,7 +215,7 @@ function QuotePreview({ d }: { d: Draft }) {
       <p className={`${display} mt-4 break-words leading-[1.1] ${d.quote.length > 170 ? "text-xl" : "text-2xl"} ${d.quote ? "" : "opacity-60"}`}>{d.quote || "The rider's words appear here."}</p>
       <div className="mt-auto flex items-center gap-3 pt-6">
         <span className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-[#1C2226] font-bold ring-2 ring-white/70">
-          {d.photo ? <img src={faceThumb(d.photo.url, 160)} alt="" className="size-full object-cover" /> : initials(d.name)}
+          {d.photo ? <Image src={faceThumb(d.photo.url, 160)} width={64} height={64} alt="" className="size-full object-cover" /> : initials(d.name)}
         </span>
         <span className="min-w-0">
           <span className="block font-bold">{d.name || "Name"}</span>

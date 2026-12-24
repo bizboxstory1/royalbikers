@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
+import Image from "@/components/Image";
 import { Suspense, useId, useSyncExternalStore } from "react";
 import { Search, CalendarDays, MapPin, ArrowLeft, ArrowRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -232,7 +232,7 @@ function DepartureSlider({ rows, font, dark }: { rows: Row[]; font: string; dark
             <SwiperSlide key={t.slug} className="!h-auto">
             <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white text-[#1C2226] shadow-[0_1px_0_rgba(0,0,0,.04)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_rgba(0,0,0,.18)]">
               <div className="relative aspect-[2/1] overflow-hidden sm:aspect-[16/10]">
-                <img src={t.image} alt="" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" />
+                <Image src={t.image} width={900} height={675} sizes="(min-width: 1280px) 420px, (min-width: 640px) 45vw, 85vw" alt="" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" />
                 <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold sm:text-sm">
                   {t.nights} nights
                   {t.altFt ? `, up to ${t.altFt.toLocaleString("en-GB")} ft` : ""}
@@ -299,7 +299,7 @@ function DepartureList({ rows, font, dark }: { rows: Row[]; font: string; dark: 
               </span>
             </p>
             <div className="flex min-w-0 items-center gap-4">
-              <img src={t.image} alt="" className="hidden size-16 shrink-0 rounded-full object-cover sm:block" />
+              <Image src={t.image} width={64} height={64} alt="" className="hidden size-16 shrink-0 rounded-full object-cover sm:block" />
               <div className="min-w-0">
                 <h3 className={`${font} text-xl sm:text-2xl`}>{t.name}</h3>
                 <p className={`truncate text-sm ${dark ? "text-white/60" : "text-[#13201C]/60"}`}>
@@ -336,7 +336,7 @@ function DepartureTickets({ rows, font }: { rows: Row[]; font: string }) {
         <li key={t.slug + d.start} className="group relative grid grid-cols-[1fr_9.5rem] overflow-hidden rounded-2xl bg-white text-[#1C2226] shadow-[0_10px_30px_rgba(0,0,0,.08)] max-sm:grid-cols-[minmax(0,1fr)_8.5rem] sm:grid-cols-[minmax(0,1fr)_11rem]">
           <div className="relative flex min-w-0 gap-4 p-4 sm:p-5">
             <div className="hidden w-24 shrink-0 overflow-hidden rounded-xl min-[420px]:block sm:w-32" style={{ clipPath: "polygon(12% 0,100% 0,88% 100%,0 100%)" }}>
-              <img src={t.image} alt="" className="size-full object-cover transition duration-700 group-hover:scale-110" />
+              <Image src={t.image} width={900} height={675} sizes="(min-width: 640px) 240px, 40vw" alt="" className="size-full object-cover transition duration-700 group-hover:scale-110" />
             </div>
             <div className="min-w-0">
               <p className="text-sm font-semibold text-[#7B1E2A]">{t.nights} nights</p>

@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "@/components/Image";
 import { Star } from "lucide-react";
 import type { Member, Quote } from "@/lib/people/schema";
 import RiderPhoto from "./RiderPhoto";
@@ -19,7 +19,7 @@ export function Team({ variant, font, team }: { variant: TeamVariant; font: stri
             {team.map((m) => (
               <li key={m.id} className="group">
                 <div className="aspect-[4/5] overflow-hidden bg-[#1C2226]" style={{ clipPath: "polygon(14% 0,100% 0,86% 100%,0 100%)" }}>
-                  <img src={m.photo} alt={m.name} className="size-full object-cover object-top transition duration-700 group-hover:scale-105" />
+                  <Image src={m.photo} width={500} height={600} sizes="(min-width: 768px) 33vw, 100vw" alt={m.name} className="size-full object-cover object-top transition duration-700 group-hover:scale-105" />
                 </div>
                 <div className="mt-5 -skew-x-12 bg-[#EF7F1A] px-5 py-3">
                   <h3 className={`${font} skew-x-12 text-3xl`}>{m.name}</h3>
@@ -46,7 +46,7 @@ export function Team({ variant, font, team }: { variant: TeamVariant; font: stri
           <ul className="rb-rail grid gap-10 sm:grid-cols-3">
             {team.map((m) => (
               <li key={m.id}>
-                <img src={m.photo} alt={m.name} className="aspect-square w-full rounded-full object-cover object-top ring-4 ring-white" />
+                <Image src={m.photo} width={500} height={600} sizes="(min-width: 768px) 33vw, 100vw" alt={m.name} className="aspect-square w-full rounded-full object-cover object-top ring-4 ring-white" />
                 <h3 className={`${font} mt-5 text-xl`}>{m.name}</h3>
                 <p className="mt-1 text-sm font-semibold text-[#1E3B34]">{m.role}</p>
                 <p className="mt-2 text-[#13201C]/70">{m.about}</p>
@@ -66,7 +66,7 @@ export function Team({ variant, font, team }: { variant: TeamVariant; font: stri
         <ul className="rb-rail mt-10 grid gap-3 md:grid-cols-3">
           {team.map((m) => (
             <li key={m.id} className="group relative aspect-[3/4] overflow-hidden rounded-xl">
-              <img src={m.photo} alt={m.name} className="absolute inset-0 size-full object-cover object-top grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
+              <Image src={m.photo} width={500} height={600} sizes="(min-width: 768px) 33vw, 100vw" alt={m.name} className="absolute inset-0 size-full object-cover object-top grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6">
                 <p className="text-sm text-[#EF7F1A]">{m.role}</p>
@@ -90,7 +90,7 @@ export function Team({ variant, font, team }: { variant: TeamVariant; font: stri
         <h2 className={`${font} text-5xl sm:text-7xl`}>Meet the team</h2>
         <div className={`mt-12 grid gap-5 ${rest.length ? "lg:grid-cols-[1.25fr_1fr]" : ""}`}>
           <article className="group relative min-h-[420px] overflow-hidden rounded-3xl sm:min-h-[520px]">
-            <img src={lead.photo} alt={lead.name} className="absolute inset-0 size-full object-cover object-top transition duration-700 group-hover:scale-105" />
+            <Image src={lead.photo} width={500} height={600} sizes="(min-width: 768px) 50vw, 100vw" alt={lead.name} className="absolute inset-0 size-full object-cover object-top transition duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-8 text-white">
               <span className="rounded-full bg-[#EF7F1A] px-3 py-1 text-sm font-bold text-[#1C2226]">{lead.role}</span>
@@ -102,7 +102,7 @@ export function Team({ variant, font, team }: { variant: TeamVariant; font: stri
             {rest.map((m) => (
               <article key={m.id} className="group grid grid-cols-[42%_1fr] overflow-hidden rounded-3xl bg-white">
                 <div className="overflow-hidden">
-                  <img src={m.photo} alt={m.name} className="size-full object-cover object-top transition duration-700 group-hover:scale-105" />
+                  <Image src={m.photo} width={500} height={600} sizes="(min-width: 768px) 33vw, 100vw" alt={m.name} className="size-full object-cover object-top transition duration-700 group-hover:scale-105" />
                 </div>
                 <div className="flex flex-col justify-end p-6">
                   <p className="text-sm font-semibold text-[#7B1E2A]">{m.role}</p>
@@ -117,7 +117,7 @@ export function Team({ variant, font, team }: { variant: TeamVariant; font: stri
           <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {more.map((m) => (
               <li key={m.id} className="overflow-hidden rounded-3xl bg-white">
-                <img src={m.photo} alt={m.name} loading="lazy" className="aspect-[4/3] w-full object-cover object-top" />
+                <Image src={m.photo} width={500} height={600} sizes="(min-width: 768px) 33vw, 100vw" alt={m.name} className="aspect-[4/3] w-full object-cover object-top" />
                 <div className="p-6">
                   <p className="text-sm font-semibold text-[#7B1E2A]">{m.role}</p>
                   <h3 className={`${font} mt-1 text-4xl`}>{m.name}</h3>

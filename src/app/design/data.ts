@@ -1,13 +1,12 @@
 // Real content from the current royalbikers.com, used to preview the design directions.
-const UP = "https://royalbikers.com/wp-content/uploads";
 
 export const photos = {
-  hero1: `${UP}/2026/11/banner1-1.jpg`,
-  hero2: `${UP}/2026/11/banner2.jpg`,
-  hero3: `${UP}/2026/11/banner3.jpg`,
-  about: `${UP}/2023/10/about-main-1.jpg`,
-  ride1: `${UP}/2023/10/DSC00283.jpg`,
-  ride2: `${UP}/2025/10/img4.jpg`,
+  hero1: "/photos/banner1-1.jpg",
+  hero2: "/photos/banner2.jpg",
+  hero3: "/photos/banner3.jpg",
+  about: "/photos/about-main-1.jpg",
+  ride1: "/photos/ladakh-riders.jpg",
+  ride2: "/photos/img4.jpg",
 };
 
 export type Tour = {
@@ -26,7 +25,7 @@ export const tours: Tour[] = [
     nights: 10,
     region: "Ladakh",
     places: "Nubra Valley, Pangong Tso, Hanle, Tso Moriri",
-    image: `${UP}/2024/08/Leh.jpg`,
+    image: "/photos/leh.jpg",
   },
   {
     slug: "epic-ladakh-adventure",
@@ -34,7 +33,7 @@ export const tours: Tour[] = [
     nights: 12,
     region: "Ladakh & Zanskar",
     places: "Srinagar, Kargil, Hanle, Umling La, Pangong Tso",
-    image: `${UP}/2024/08/Ladakh-Zanskar.jpg`,
+    image: "/photos/ladakh-zanskar.jpg",
   },
   {
     slug: "spellbound-spiti",
@@ -42,7 +41,7 @@ export const tours: Tour[] = [
     nights: 10,
     region: "Himachal Pradesh",
     places: "Hikkim, Komic, Langza, Mudh, Pin Valley, Dhankar",
-    image: `${UP}/2024/10/Spiti-1.jpg`,
+    image: "/photos/spiti-1.jpg",
   },
   {
     slug: "nepal",
@@ -50,7 +49,7 @@ export const tours: Tour[] = [
     nights: 12,
     region: "Nepal",
     places: "Muktinath, Jomsom, Ghiling, Lo Manthang, Kora La",
-    image: `${UP}/2024/08/Nepal.jpg`,
+    image: "/photos/nepal.jpg",
   },
   {
     slug: "bhutan",
@@ -58,7 +57,7 @@ export const tours: Tour[] = [
     nights: 9,
     region: "Bhutan",
     places: "Phuentsholing, Thimphu, Punakha, Paro, Phobjikha",
-    image: `${UP}/2024/08/Bhutan.jpg`,
+    image: "/photos/bhutan.jpg",
   },
   {
     slug: "northeast",
@@ -66,7 +65,7 @@ export const tours: Tour[] = [
     nights: 11,
     region: "Arunachal & Meghalaya",
     places: "Tawang, Bomdila, Cherrapunji, Shillong, Nameri",
-    image: `${UP}/2024/08/NE-India.jpg`,
+    image: "/photos/ne-india.jpg",
   },
 ];
 

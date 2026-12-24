@@ -1,4 +1,5 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "@/components/Image";
+import Link from "next/link";
 import { BadgeCheck, Mail, MapPin, Star } from "lucide-react";
 import { FloatingActions, OpenEnquiry, WhatsAppIcon, WHATSAPP_URL } from "./Floating";
 import { partners } from "@/app/design/home/content";
@@ -40,7 +41,7 @@ export function RePartnerBadge({ tone = "dark", className = "" }: { tone?: "dark
       } ${className}`}
     >
       <span className="grid h-9 place-items-center rounded-full bg-white px-3">
-        <img src="/brand/royal-enfield.png" alt="Royal Enfield" className="h-3.5 w-auto" />
+        <Image src="/brand/royal-enfield.png" width={99} height={14} alt="Royal Enfield" className="h-3.5 w-auto" />
       </span>
       <span className="flex items-center gap-1.5 text-sm font-semibold">
         <BadgeCheck className="size-4 text-[#EF7F1A]" /> Official tour partner
@@ -74,7 +75,7 @@ export function PartnersStrip({
           <h2 className={`${font} text-4xl leading-none sm:text-5xl`}>Riding with good company</h2>
           <div className={`mt-6 flex items-center gap-5 rounded-2xl p-5 ${dark ? "bg-white/5 ring-1 ring-white/10" : "bg-[#F4F4F2]"}`}>
             <span className="grid h-16 w-40 shrink-0 place-items-center rounded-xl bg-white px-4">
-              <img src="/brand/royal-enfield.png" alt="Royal Enfield" className="w-full" />
+              <Image src="/brand/royal-enfield.png" width={396} height={56} alt="Royal Enfield" className="w-full" />
             </span>
             <p className="text-sm">
               <span className="block font-bold">Official tour partner</span>
@@ -86,7 +87,7 @@ export function PartnersStrip({
           <ul className="rb-marquee flex w-max gap-4">
             {loop.map((p, i) => (
               <li key={i} className="grid h-24 w-48 place-items-center rounded-2xl bg-white p-4 ring-1 ring-black/5">
-                <img src={p.logo} alt={i < rest.length ? p.name : ""} className="max-h-full max-w-full object-contain" />
+                <Image src={p.logo} width={300} height={100} alt={i < rest.length ? p.name : ""} className="h-auto w-auto max-h-full max-w-full object-contain" />
               </li>
             ))}
           </ul>
@@ -105,14 +106,14 @@ function PartnersGrid({ font }: { font: string }) {
         <h2 className={`${font} text-4xl sm:text-6xl`}>Our partners</h2>
         <ul className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-[#1C2226]/10 ring-1 ring-[#1C2226]/10 md:grid-cols-4">
           <li className="col-span-2 flex flex-col justify-center gap-4 bg-[#F6F3EE] p-8 md:row-span-2">
-            <img src="/brand/royal-enfield.png" alt="Royal Enfield" className="w-full max-w-sm" />
+            <Image src="/brand/royal-enfield.png" width={396} height={56} alt="Royal Enfield" className="w-full max-w-sm" />
             <p className="flex items-center gap-2 font-semibold">
               <BadgeCheck className="size-5 text-[#EF7F1A]" /> Official tour partner
             </p>
           </li>
           {rest.map((p) => (
             <li key={p.name} className="grid h-36 place-items-center bg-white p-6">
-              <img src={p.logo} alt={p.name} className="max-h-full max-w-full object-contain grayscale transition hover:grayscale-0" />
+              <Image src={p.logo} width={300} height={100} alt={p.name} className="h-auto w-auto max-h-full max-w-full object-contain grayscale transition hover:grayscale-0" />
             </li>
           ))}
         </ul>
@@ -124,6 +125,8 @@ function PartnersGrid({ font }: { font: string }) {
 /* ---------------- Footer ---------------- */
 const company = ["Who we are", "Photos", "Videos", "Social initiatives", "Customise my tour", "Partner with us", "Blog"];
 const help = ["Dates and availability", "FAQs", "Track my tour", "Terms and conditions", "Cancellation policy", "Refund policy", "Privacy policy"];
+/** The pages that exist so far. The rest get theirs when they are built. */
+const LINKS: Record<string, string> = { Blog: "/blog", "Who we are": "/design/home#team", "Dates and availability": "/availability", "Track my tour": "/design/home#track" };
 
 type FooterStyle = "band" | "slant" | "topo" | "wordmark";
 
@@ -149,7 +152,7 @@ export function SiteFooter({
       {look === "band" && (
         <div className="mx-auto max-w-[90rem] px-4 pt-20 sm:px-8">
           <div className="relative overflow-hidden rounded-[2rem] bg-[#EF7F1A] px-6 py-12 text-[#1C2226] sm:px-12">
-            <img src="/bikes/himalayan-450.png" alt="" className="pointer-events-none absolute -bottom-6 -right-10 hidden w-[42%] max-w-[560px] lg:block" />
+            <Image src="/bikes/himalayan-450.png" width={700} height={450} alt="" className="pointer-events-none absolute -bottom-6 -right-10 hidden w-[42%] max-w-[560px] lg:block" />
             <div className="relative max-w-2xl">
               <h2 className={`${font} text-5xl leading-[0.95] sm:text-7xl`}>Ready when you are</h2>
               <p className="mt-4 max-w-lg text-lg text-[#1C2226]/80">Tell us your dates and how you like to ride. Our team in India and the UK will plan it with you.</p>
@@ -169,7 +172,7 @@ export function SiteFooter({
       {look === "slant" && (
         <div className="mx-auto max-w-[90rem] px-4 pt-20 sm:px-8">
           <div className="relative overflow-hidden bg-[#7B1E2A] px-8 py-12 sm:px-14" style={{ clipPath: "polygon(3% 0,100% 0,97% 100%,0 100%)" }}>
-            <img src="/bikes/himalayan-750.png" alt="" className="pointer-events-none absolute -bottom-10 right-4 hidden w-[38%] max-w-[520px] lg:block" />
+            <Image src="/bikes/himalayan-750.png" width={700} height={450} alt="" className="pointer-events-none absolute -bottom-10 right-4 hidden w-[38%] max-w-[520px] lg:block" />
             <div className="relative max-w-2xl">
               <h2 className={`${font} text-5xl leading-[0.95] sm:text-7xl`}>Your road is waiting</h2>
               <p className="mt-4 max-w-lg text-lg text-white/80">Pick a departure or ask for your own dates. Our team in India and the UK will plan it with you.</p>
@@ -204,7 +207,7 @@ export function SiteFooter({
       <div className="mx-auto grid max-w-[90rem] gap-12 px-4 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1.3fr]">
         {/* brand */}
         <div>
-          <img src="/brand/logo.png" alt="Royal Bikers" className="h-12 w-auto" />
+          <Image src="/brand/logo.png" width={135} height={48} alt="Royal Bikers" className="h-12 w-auto" />
           <p className="mt-5 max-w-xs text-white/65">Guided Royal Enfield motorcycle tours in India, Nepal and Bhutan since 2013.</p>
           <div className="mt-6">
             <RePartnerBadge />
@@ -238,9 +241,9 @@ export function SiteFooter({
           <ul className="mt-4 grid gap-2.5 text-white/65">
             {company.map((l) => (
               <li key={l}>
-                <a href={l === "Blog" ? "/blog" : "#"} className="hover:text-white">
+                <Link href={LINKS[l] ?? "#"} className="hover:text-white">
                   {l}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -251,9 +254,9 @@ export function SiteFooter({
           <ul className="mt-4 grid gap-2.5 text-white/65">
             {help.map((l) => (
               <li key={l}>
-                <a href={l === "Dates and availability" ? "/availability" : "#"} className="hover:text-white">
+                <Link href={LINKS[l] ?? "#"} className="hover:text-white">
                   {l}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -295,7 +298,7 @@ export function SiteFooter({
       {/* trust row */}
       <div className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-6 border-t border-white/10 px-4 py-8 sm:px-8">
         <a href="#" className="flex items-center gap-4 rounded-2xl bg-white px-4 py-3 text-[#1C2226]">
-          <img src="/brand/badges/tripadvisor.jpg" alt="Tripadvisor" className="h-8 w-auto" />
+          <Image src="/brand/badges/tripadvisor.jpg" width={36} height={32} alt="Tripadvisor" className="h-8 w-auto" />
           <span>
             <span className="flex text-[#00AA6C]">
               {Array.from({ length: 5 }, (_, i) => (
@@ -308,10 +311,10 @@ export function SiteFooter({
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-sm text-white/55">Secure payments</span>
           <span className="grid h-11 place-items-center rounded-xl bg-white px-3">
-            <img src="/brand/badges/paypal.png" alt="PayPal" className="h-6 w-auto" />
+            <Image src="/brand/badges/paypal.png" width={59} height={24} alt="PayPal" className="h-6 w-auto" />
           </span>
           <span className="grid h-11 place-items-center rounded-xl bg-white px-3">
-            <img src="/brand/badges/razorpay.png" alt="Razorpay" className="h-6 w-auto" />
+            <Image src="/brand/badges/razorpay.png" width={81} height={24} alt="Razorpay" className="h-6 w-auto" />
           </span>
           <span className="flex h-11 items-center rounded-xl bg-white/10 px-4 text-sm font-semibold">Pay in £ $ € ₹</span>
         </div>

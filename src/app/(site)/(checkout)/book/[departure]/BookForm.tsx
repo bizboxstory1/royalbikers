@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
+import Image from "@/components/Image";
 import { useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -144,7 +144,7 @@ export default function BookForm({ ride, gateways, riders }: { ride: Bookable; g
       </div>
 
       <aside className="overflow-hidden rounded-[1.75rem] bg-[#1C2226] text-white lg:sticky lg:top-6">
-        {ride.image && <img src={ride.image} alt="" className="aspect-[16/9] w-full object-cover max-lg:hidden" />}
+        {ride.image && <Image src={ride.image} width={900} height={675} sizes="(min-width: 1024px) 420px, 1px" alt="" className="aspect-[16/9] w-full object-cover max-lg:hidden" />}
         <div className="p-5 sm:p-7">
           <Link href={`/tours/${ride.slug}`} className={`${display} text-3xl leading-none hover:underline`}>{ride.title}</Link>
           <p className="mt-2 text-white/80">

@@ -1,6 +1,7 @@
-/* eslint-disable @next/next/no-img-element */
 /* Section variants so each home page option has its own take on every block.
    Server components only; the interactive ones live in SectionsClient.tsx. */
+import Image from "@/components/Image";
+import Link from "next/link";
 import { ChevronDown, Mountain } from "lucide-react";
 import { topoLines } from "@/app/design/home/RouteMap";
 import { homeTours } from "@/app/design/home/content";
@@ -34,15 +35,15 @@ export function GlassHeader() {
       <div className="relative mx-auto flex max-w-[86rem] items-center justify-between gap-4 rounded-full py-2.5 pl-5 pr-2.5 text-[#13201C] shadow-[0_10px_40px_rgba(0,0,0,.18)] ring-1 ring-white/60">
         {/* the blur sits on its own layer, so the full-page menu inside is not trapped by backdrop-filter */}
         <div aria-hidden className="absolute inset-0 -z-10 rounded-full bg-white/70 backdrop-blur-xl" />
-        <img src="/brand/logo.png" alt="Royal Bikers" className="h-9 w-auto sm:h-10" />
+        <Image src="/brand/logo.png" width={135} height={48} alt="Royal Bikers" className="h-9 w-auto sm:h-10" />
         <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-7 text-[15px] font-semibold">
             {nav.map((n) => (
               <li key={n}>
-                <a href={n === "Blog" ? "/blog" : "#"} className={`flex items-center gap-1 hover:text-[#EF7F1A] ${n === "Tours" ? "text-[#1E3B34]" : ""}`}>
+                <Link href={n === "Blog" ? "/blog" : "#"} className={`flex items-center gap-1 hover:text-[#EF7F1A] ${n === "Tours" ? "text-[#1E3B34]" : ""}`}>
                   {n}
                   {n === "Tours" && <ChevronDown className="size-4" />}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -69,7 +70,7 @@ export function TourAtlas({ font }: { font: string }) {
       {homeTours.map((t, i) => (
         <li key={t.slug} className={i === 0 ? "sm:col-span-2 lg:row-span-2" : i === homeTours.length - 1 ? "sm:col-span-2" : ""}>
           <a href="#" className="group relative flex h-full min-h-[300px] flex-col justify-end overflow-hidden rounded-[1.75rem] text-white">
-            <img src={t.image} alt="" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" />
+            <Image src={t.image} width={900} height={675} sizes="(min-width: 1024px) 40vw, 85vw" alt="" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#13201C] via-[#13201C]/30 to-transparent" />
             <span className="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-sm font-bold text-[#13201C]">{t.nights} nights</span>
             {t.maxAlt && (

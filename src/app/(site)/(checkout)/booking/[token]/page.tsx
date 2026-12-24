@@ -1,8 +1,8 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { io } from "next/cache";
 import { notFound } from "next/navigation";
-import Shell, { display } from "@/components/booking/Shell";
 import { bookingByToken, publicBooking } from "@/lib/bookings/data";
 import { cash } from "@/lib/bookings/schema";
 import { activeGateways } from "@/lib/payments/settings";
@@ -11,6 +11,7 @@ import PayPanel from "./PayPanel";
 // the address holds a private code, so it must not leak to other sites or to Google
 export const metadata: Metadata = { title: { absolute: "Your booking | Royal Bikers" }, robots: { index: false }, referrer: "no-referrer" };
 
+const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 type Props = { params: Promise<{ token: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 const day = (iso: string) => new Date(iso.length === 10 ? `${iso}T00:00:00Z` : iso).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -57,8 +58,8 @@ async function Content({ params, searchParams }: Props) {
 
 export default function BookingPage(props: Props) {
   return (
-    <Shell>
+    <Suspense fallback={<div className="h-96 animate-pulse rounded-3xl bg-white/60" />}>
       <Content {...props} />
-    </Shell>
+    </Suspense>
   );
 }

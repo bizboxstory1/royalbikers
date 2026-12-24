@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound, permanentRedirect } from "next/navigation";
-import { Saira } from "next/font/google";
 import PostBody from "@/components/blog/PostBody";
 import { getPostCards, getPublishedPost } from "@/lib/blog/data";
 import { metaDescription, metaTitle } from "@/lib/blog/schema";
 import { SITE_URL as SITE } from "@/lib/site";
 
-const saira = Saira({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"] });
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
@@ -48,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function PostPage({ params }: Props) {
   return (
-    <div className={`${saira.className} min-h-screen bg-[#E4E7E5] text-[#1C2226]`}>
+    <div className={`min-h-screen bg-[#E4E7E5] text-[#1C2226]`}>
       <Suspense fallback={<div className="min-h-[70svh] bg-[#1C2226]" />}>
         <PostContent params={params} />
       </Suspense>
