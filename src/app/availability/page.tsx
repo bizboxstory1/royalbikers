@@ -9,6 +9,7 @@ import { SiteFooter } from "@/components/design/Brand";
 import { getAvailability, getTourCards } from "@/lib/tours/data";
 import { withSamples } from "@/lib/tours/cards";
 import Checker, { CheckerView } from "./Checker";
+import { onlineBooking } from "@/lib/payments/settings";
 import { SITE_URL as SITE } from "@/lib/site";
 
 const saira = Saira({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"] });
@@ -25,7 +26,8 @@ export const metadata: Metadata = {
 };
 
 export default async function AvailabilityPage() {
-  const [data, { tours }] = await Promise.all([getAvailability(), getTourCards()]);
+  const [rides, { tours }, online] = await Promise.all([getAvailability(), getTourCards(), onlineBooking().catch(() => false)]);
+  const data = { ...rides, online };
   return (
     <div className={`${saira.className} min-h-screen bg-[#E4E7E5] text-[#1C2226]`}>
       <section className="bg-[#1C2226] pb-40 text-white sm:pb-44">

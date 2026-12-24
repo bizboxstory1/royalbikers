@@ -1,8 +1,38 @@
 import type { Metadata } from "next";
-import Placeholder from "../../Placeholder";
+import Link from "next/link";
+import { Suspense } from "react";
+import { ChevronRight, CreditCard } from "lucide-react";
+import { requireAdmin } from "@/lib/auth";
+import { activeGateways } from "@/lib/payments/settings";
+import { gatewayName } from "@/lib/payments/types";
+import { display } from "../../ui";
 
 export const metadata: Metadata = { title: "Settings" };
 
+async function PaymentState() {
+  await requireAdmin();
+  const on = await activeGateways();
+  return <>{on.length ? on.map((g) => `${gatewayName(g.key)} is on${g.test ? " (test)" : ""}`).join(", ") : "Not set up yet. Customers can only send enquiries."}</>;
+}
+
 export default function Page() {
-  return <Placeholder href="/admin/settings" />;
+  return (
+    <div className="max-w-3xl">
+      <h1 className={`${display} text-4xl sm:text-6xl`}>Settings</h1>
+      <Link href="/admin/settings/payments" className="mt-6 flex items-center gap-4 rounded-2xl border border-[#1C2226]/10 bg-white p-4 transition hover:border-[#1C2226]/35 sm:p-5">
+        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#EF7F1A]">
+          <CreditCard className="size-6" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-lg font-bold">Payments</span>
+          <span className="block text-[#1C2226]/65">
+            <Suspense fallback="Razorpay and Stripe keys">
+              <PaymentState />
+            </Suspense>
+          </span>
+        </span>
+        <ChevronRight className="size-5 shrink-0 text-[#1C2226]/45" />
+      </Link>
+    </div>
+  );
 }

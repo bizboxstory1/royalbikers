@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, EffectCoverflow, Keyboard, Navigation } from "swiper/modules";
@@ -122,7 +123,22 @@ export const range = (a: string, b: string) => {
   return sameMonth ? `${d(s, { day: "numeric" })} – ${d(e, { day: "numeric", month: "short" })}` : `${d(s, { day: "numeric", month: "short" })} – ${d(e, { day: "numeric", month: "short" })}`;
 };
 
-export function Dates({ deps, slug, title, rider, available }: { deps: Dep[]; slug: string; title: string; rider: Money; available: Cur[] }) {
+/** Opens the booking page, or the enquiry form while online payment is off. */
+export function BookButton({ online, disabled, ride, tour, title, when, riders, className, label, children }: { online: boolean; disabled: boolean; ride: string; tour: string; title: string; when: string; riders?: number; className: string; label: string; children: React.ReactNode }) {
+  if (online && !disabled)
+    return (
+      <Link href={`/book/${ride}${riders && riders > 1 ? `?riders=${riders}` : ""}`} prefetch={false} aria-label={label} className={`${className} text-center`}>
+        {children}
+      </Link>
+    );
+  return (
+    <button type="button" disabled={disabled} onClick={() => openEnquiry({ tour, title, departure: { id: ride, label: when }, riders })} aria-label={label} className={className}>
+      {children}
+    </button>
+  );
+}
+
+export function Dates({ deps, slug, title, rider, available, online }: { deps: Dep[]; slug: string; title: string; rider: Money; available: Cur[]; online: boolean }) {
   const [cur] = useCurrency(available);
   const years = [...new Set(deps.map((d) => d.startDate.slice(0, 4)))];
   const [year, setYear] = useState(years[0]);
@@ -163,15 +179,18 @@ export function Dates({ deps, slug, title, rider, available }: { deps: Dep[]; sl
                 {sold ? "Sold out" : d.status === "guaranteed" ? `Guaranteed to run · ${d.seatsLeft} seats left` : `${d.seatsLeft} seat${d.seatsLeft === 1 ? "" : "s"} left`}
               </p>
               {rider[cur] != null && <p className="hidden text-right font-bold tabular-nums sm:block">{fmt(rider[cur]!, cur)}</p>}
-              <button
-                type="button"
+              <BookButton
+                online={online}
                 disabled={sold}
-                onClick={() => openEnquiry({ tour: slug, title, departure: { id: d.id, label: `${range(d.startDate, d.endDate)} ${d.endDate.slice(0, 4)}` } })}
+                ride={d.id}
+                tour={slug}
+                title={title}
+                when={`${range(d.startDate, d.endDate)} ${d.endDate.slice(0, 4)}`}
                 className="rounded-full bg-[#1C2226] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-black disabled:bg-[#1C2226]/30"
-                aria-label={`${sold ? "Sold out" : "Book"} ${title}, ${range(d.startDate, d.endDate)} ${d.startDate.slice(0, 4)}`}
+                label={`${sold ? "Sold out" : "Book"} ${title}, ${range(d.startDate, d.endDate)} ${d.startDate.slice(0, 4)}`}
               >
                 {sold ? "Full" : "Book"}
-              </button>
+              </BookButton>
             </li>
           );
         })}

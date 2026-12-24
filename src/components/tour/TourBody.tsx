@@ -11,6 +11,7 @@ import RiderPhoto from "@/components/design/RiderPhoto";
 import { CURRENCIES, DESTINATIONS } from "@/lib/tours/schema";
 import { monthsText, withSamples } from "@/lib/tours/cards";
 import type { Pt } from "@/lib/map/route";
+import { onlineBooking } from "@/lib/payments/settings";
 import { SITE_URL as SITE } from "@/lib/site";
 
 const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
@@ -21,11 +22,12 @@ const strip = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " 
 
 /** The whole tour page for one tour. Used by the public page and by the admin preview. */
 export default async function TourBody({ t }: { t: TourRecord }) {
-  const [all, cats, cards, said] = await Promise.all([
+  const [all, cats, cards, said, online] = await Promise.all([
     listPublishedTours().catch(() => []),
     listCategoriesCached().catch(() => []),
     getTourCards().catch(() => ({ tours: [] })),
     getTestimonials().catch(() => []),
+    onlineBooking().catch(() => false),
   ]);
   const quotes = said.filter((q) => q.tour === t.id);
 
@@ -33,7 +35,7 @@ export default async function TourBody({ t }: { t: TourRecord }) {
   // past dates are already left out by the page that loads the tour
   const deps = t.departures
     .filter((d) => d.status !== "cancelled")
-    .map((d) => ({ id: d._id ?? d.startDate, startDate: d.startDate, endDate: d.endDate, status: d.status, seatsLeft: Math.max(0, d.totalSeats - d.bookedSeats) }));
+    .map((d) => ({ id: d._id ?? d.startDate, startDate: d.startDate, endDate: d.endDate, status: d.status, seatsLeft: Math.max(0, d.totalSeats - d.bookedSeats - d.onlineSeats) }));
   const next = deps.find((d) => d.status !== "sold_out" && d.seatsLeft > 0);
   const nextText = next ? new Date(`${next.startDate}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : null;
   const dest = DESTINATIONS.find((d) => d.key === t.destination)?.name ?? "";
@@ -237,7 +239,7 @@ export default async function TourBody({ t }: { t: TourRecord }) {
               <h2 className={`${display} text-5xl leading-[0.9] sm:text-6xl`}>Dates</h2>
               <CurrencySwitch available={available} />
             </div>
-            <Dates deps={deps} slug={t.slug} title={t.title} rider={t.prices.rider} available={available} />
+            <Dates deps={deps} slug={t.slug} title={t.title} rider={t.prices.rider} available={available} online={online} />
             <Link href={`/availability?tour=${t.slug}`} className="mt-5 inline-block font-bold underline decoration-[#EF7F1A] decoration-2 underline-offset-4">
               Check the date that suits you
             </Link>

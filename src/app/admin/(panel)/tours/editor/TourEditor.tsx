@@ -409,7 +409,7 @@ function Dates({ departures, nights, onChange, errors }: { departures: Departure
     <Card title="Departure dates" hint={`Each date is a group. The end date fills in from the ${nights} nights; change it if needed.`} action={<span className="whitespace-nowrap text-sm text-[#1C2226]/55">{departures.filter((d) => d.startDate >= today).length} upcoming</span>}>
       <div className="grid grid-cols-1 gap-2.5">
         {departures.map((d, i) => {
-          const left = Math.max(0, d.totalSeats - d.bookedSeats);
+          const left = Math.max(0, d.totalSeats - d.bookedSeats - d.onlineSeats);
           const past = d.endDate < today;
           return (
             <div key={d._id ?? i} className={`grid grid-cols-2 items-end gap-3 rounded-2xl border p-3 sm:grid-cols-[1fr_1fr_6rem_6rem_9rem_auto] sm:p-4 ${past ? "border-[#1C2226]/5 bg-[#1C2226]/[0.02] opacity-60" : "border-[#1C2226]/10"}`}>
@@ -437,6 +437,7 @@ function Dates({ departures, nights, onChange, errors }: { departures: Departure
               </button>
               <p className={`col-span-2 -mt-1 text-sm sm:col-span-6 ${left <= 3 && d.status === "open" ? "font-semibold text-[#B42318]" : "text-[#1C2226]/55"}`}>
                 {past ? "Finished" : d.status === "cancelled" ? "Hidden from the website" : d.status === "sold_out" || left === 0 ? "Shown as sold out" : `${left} seat${left === 1 ? "" : "s"} left`}
+                {d.onlineSeats > 0 && `, ${d.onlineSeats} booked on the website`}
               </p>
             </div>
           );

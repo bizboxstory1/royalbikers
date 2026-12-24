@@ -13,6 +13,7 @@ export type TourRecord = TourInput & { id: string; updatedAt: string };
 export type CategoryRecord = { id: string; name: string; slug: string; description: string; order: number };
 export type PublicDeparture = { id: string; startDate: string; endDate: string; seatsLeft: number; status: string; note: string };
 
+const seatsLeft = (d: { totalSeats?: number | null; bookedSeats?: number | null; onlineSeats?: number | null }) => (d.totalSeats ?? 0) - (d.bookedSeats ?? 0) - (d.onlineSeats ?? 0);
 const day = (d: Date | string) => new Date(d).toISOString().slice(0, 10);
 
 /* Mongo document → plain, validated object that is safe to pass to the browser */
@@ -27,6 +28,7 @@ function toRecord(doc: Record<string, unknown>, departures: unknown[] = []): Tou
       endDate: day(d.endDate as Date),
       totalSeats: d.totalSeats,
       bookedSeats: d.bookedSeats,
+      onlineSeats: d.onlineSeats ?? 0,
       status: d.status,
       note: d.note ?? "",
     })),
@@ -83,8 +85,8 @@ export async function getTourCards(): Promise<{ tours: TourCardData[]; categorie
       prices: t.prices.rider,
       categories: cats.filter((c) => t.categories.includes(c.id)).map((c) => c.slug),
       departures: deps
-        .filter((d) => String(d.tour) === t.id && (d.totalSeats ?? 0) > (d.bookedSeats ?? 0))
-        .map((d) => ({ start: day(d.startDate), seatsLeft: (d.totalSeats ?? 0) - (d.bookedSeats ?? 0) })),
+        .filter((d) => String(d.tour) === t.id && seatsLeft(d) > 0)
+        .map((d) => ({ start: day(d.startDate), seatsLeft: seatsLeft(d) })),
     })),
     categories: cats.map((c) => ({ key: c.slug, name: c.name, about: c.description })),
   };
@@ -114,7 +116,7 @@ export async function getAvailability(): Promise<{ today: string; tours: Availab
     rides: deps.flatMap((d) => {
       const tour = slugs.get(String(d.tour));
       if (!tour) return [];
-      const left = d.status === "sold_out" ? 0 : Math.max(0, (d.totalSeats ?? 0) - (d.bookedSeats ?? 0));
+      const left = d.status === "sold_out" ? 0 : Math.max(0, seatsLeft(d));
       return [{ id: String(d._id), tour, start: day(d.startDate), end: day(d.endDate), seatsLeft: left, guaranteed: d.status === "guaranteed" }];
     }),
   };

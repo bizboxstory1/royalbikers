@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CalendarCheck, CalendarX, ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
-import { CurrencySwitch, range, useCurrency, type Cur } from "@/components/tour/TourClient";
+import { BookButton, CurrencySwitch, range, useCurrency, type Cur } from "@/components/tour/TourClient";
 import { openEnquiry } from "@/components/design/Floating";
 import { CURRENCIES } from "@/lib/tours/schema";
 import { fmt } from "@/lib/money";
@@ -13,7 +13,7 @@ import { addDays, addMonths, findRides, gapText, hasRoom, isDay, utc, type Avail
 
 const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const MAX_RIDERS = 12;
-type Data = { today: string; tours: AvailabilityTour[]; rides: Ride[] };
+type Data = { online: boolean; today: string; tours: AvailabilityTour[]; rides: Ride[] };
 type Query = { tour: string; date: string; riders: number };
 
 const say = (iso: string, o: Intl.DateTimeFormatOptions) => utc(iso).toLocaleDateString("en-GB", { timeZone: "UTC", ...o });
@@ -39,7 +39,7 @@ export default function Checker(props: Data) {
 }
 
 /** Also rendered on the server with nothing chosen, so the next dates are in the page's HTML. */
-export function CheckerView({ today, tours, rides, query }: Data & { query: Query }) {
+export function CheckerView({ online, today, tours, rides, query }: Data & { query: Query }) {
   const { tour, date, riders } = query;
   const results = useRef<HTMLElement>(null);
   const go = (next: Partial<Query>) => {
@@ -93,7 +93,7 @@ export function CheckerView({ today, tours, rides, query }: Data & { query: Quer
       </section>
 
       <section ref={results} aria-label="Availability" className="scroll-mt-4 lg:pt-1">
-        <Result tours={tours} rides={rides} query={query} chosen={chosen} currencies={currencies} onClear={() => go({ date: "" })} />
+        <Result online={online} tours={tours} rides={rides} query={query} chosen={chosen} currencies={currencies} onClear={() => go({ date: "" })} />
       </section>
     </div>
   );
@@ -218,7 +218,7 @@ function Calendar({ today, rides, riders, date, onPick }: { today: string; rides
 
 /* ---------------- answer ---------------- */
 
-function Result({ tours, rides, query, chosen, currencies, onClear }: { tours: AvailabilityTour[]; rides: Ride[]; query: Query; chosen?: AvailabilityTour; currencies: Cur[]; onClear: () => void }) {
+function Result({ online, tours, rides, query, chosen, currencies, onClear }: { online: boolean; tours: AvailabilityTour[]; rides: Ride[]; query: Query; chosen?: AvailabilityTour; currencies: Cur[]; onClear: () => void }) {
   const { tour, date, riders } = query;
   const { exact, near } = findRides(rides, query, date ? 4 : 6);
   const free = exact.filter((r) => hasRoom(r, riders));
@@ -242,7 +242,7 @@ function Result({ tours, rides, query, chosen, currencies, onClear }: { tours: A
   }
   const yes = free.length > 0;
   const Icon = yes ? CalendarCheck : CalendarX;
-  const row = (r: Ride) => <RideRow key={r.id} ride={r} tour={tours.find((t) => t.slug === r.tour)!} riders={riders} asked={date} currencies={currencies} />;
+  const row = (r: Ride) => <RideRow key={r.id} online={online} ride={r} tour={tours.find((t) => t.slug === r.tour)!} riders={riders} asked={date} currencies={currencies} />;
 
   return (
     <>
@@ -293,7 +293,7 @@ function Result({ tours, rides, query, chosen, currencies, onClear }: { tours: A
   );
 }
 
-function RideRow({ ride, tour, riders, asked, currencies }: { ride: Ride; tour: AvailabilityTour; riders: number; asked: string; currencies: Cur[] }) {
+function RideRow({ online, ride, tour, riders, asked, currencies }: { online: boolean; ride: Ride; tour: AvailabilityTour; riders: number; asked: string; currencies: Cur[] }) {
   const [cur] = useCurrency(currencies);
   const ok = hasRoom(ride, riders);
   const price = tour.prices[cur];
@@ -324,15 +324,19 @@ function RideRow({ ride, tour, riders, asked, currencies }: { ride: Ride; tour: 
         ) : (
           <span />
         )}
-        <button
-          type="button"
+        <BookButton
+          online={online}
           disabled={!ok}
-          onClick={() => openEnquiry({ tour: tour.slug, title: tour.name, departure: { id: ride.id, label: when }, riders })}
-          aria-label={`${ok ? "Book" : "Not available:"} ${tour.name}, ${when}`}
+          ride={ride.id}
+          tour={tour.slug}
+          title={tour.name}
+          when={when}
+          riders={riders}
+          label={`${ok ? "Book" : "Not available:"} ${tour.name}, ${when}`}
           className="rounded-full bg-[#EF7F1A] px-6 py-2.5 font-bold text-[#1C2226] transition hover:bg-[#F4B223] disabled:bg-[#1C2226]/10 disabled:text-[#1C2226]/50"
         >
           {ok ? "Book" : n ? "Too few seats" : "Full"}
-        </button>
+        </BookButton>
       </div>
     </li>
   );

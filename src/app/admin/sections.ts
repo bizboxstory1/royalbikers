@@ -74,7 +74,7 @@ export const sections: AdminSection[] = [
     href: "/admin/settings",
     label: "Settings",
     icon: Settings,
-    about: "Contact details and site-wide options.",
+    about: "Payment keys and site-wide options.",
     plan: ["Phone, WhatsApp and email", "Social links", "Currency rates and defaults"],
   },
 ];

@@ -8,6 +8,7 @@ import { requireEnv } from "@/lib/env";
 import { Tour } from "@/models/Tour";
 import { Departure } from "@/models/Departure";
 import { Category } from "@/models/Category";
+import { Booking } from "@/models/Booking";
 import { tourSchema, slugify, type RouteStop } from "@/lib/tours/schema";
 import { thin } from "@/lib/map/route";
 import { roadRoute } from "@/lib/map/roads";
@@ -29,6 +30,10 @@ export async function saveTour(id: string | null, input: unknown): Promise<SaveR
   const clash = await Tour.findOne({ slug: tour.slug, ...(id ? { _id: { $ne: id } } : {}) }).select("_id").lean();
   if (clash) return { ok: false, error: "Another tour already uses this URL.", fields: { slug: "Already used by another tour" } };
 
+  const keep = departures.filter((d) => d._id).map((d) => d._id!);
+  const gone = id ? await Departure.find({ tour: id, _id: { $nin: keep } }).distinct("_id") : [];
+  if (gone.length && (await Booking.exists({ departure: { $in: gone }, status: "confirmed" }))) return { ok: false, error: "A date you removed has paid bookings. Set it to Cancelled instead, or cancel those bookings first." };
+
   const previous = id ? await Tour.findById(id).select("slug").lean() : null;
   const saved = id
     ? await Tour.findByIdAndUpdate(id, tour, { new: true, runValidators: true })
@@ -36,8 +41,7 @@ export async function saveTour(id: string | null, input: unknown): Promise<SaveR
   if (!saved) return { ok: false, error: "This tour no longer exists." };
 
   // keep departures in step with the form: update, add, and remove the ones taken out
-  const keep = departures.filter((d) => d._id).map((d) => d._id!);
-  await Departure.deleteMany({ tour: saved._id, _id: { $nin: keep } });
+  await Departure.deleteMany({ _id: { $in: gone } });
   for (const d of departures) {
     const data = { tour: saved._id, startDate: new Date(d.startDate), endDate: new Date(d.endDate), totalSeats: d.totalSeats, bookedSeats: d.bookedSeats, status: d.status, note: d.note };
     if (d._id) await Departure.findByIdAndUpdate(d._id, data);

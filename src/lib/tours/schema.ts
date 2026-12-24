@@ -71,6 +71,8 @@ export const departureSchema = z.object({
   endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Pick an end date"),
   totalSeats: z.coerce.number().int().min(0).default(12),
   bookedSeats: z.coerce.number().int().min(0).default(0),
+  /** paid on the website. Shown in the form, never saved from it */
+  onlineSeats: z.coerce.number().int().default(0),
   status: z.enum(["open", "guaranteed", "sold_out", "cancelled"]).default("open"),
   note: text(160),
 });
