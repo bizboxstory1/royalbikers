@@ -4,6 +4,7 @@ import { createHmac, randomBytes, randomInt } from "node:crypto";
 import { headers } from "next/headers";
 import { updateTag } from "next/cache";
 import { after } from "next/server";
+import { customerEmail } from "@/lib/account/session";
 import { connectDB } from "@/lib/db";
 import { requireEnv } from "@/lib/env";
 import { createPayment, GatewayError } from "@/lib/payments/gateways";
@@ -70,6 +71,7 @@ export async function createBooking(input: unknown): Promise<PayResult> {
       name: q.name,
       email: q.email,
       phone: q.phone,
+      account: (await customerEmail()) ?? "",
       message: q.message,
       seats,
       ...bill,

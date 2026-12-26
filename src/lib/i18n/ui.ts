@@ -357,6 +357,46 @@ Starts | Beginn | Début | Empieza
 Ends | Ende | Fin | Termina
 Places | Plätze | Places | Plazas
 Paid {n} | Bezahlt {n} | Payé {n} | Pagado {n}
+My bookings | Meine Buchungen | Mes réservations | Mis reservas
+Your tours and payments | Deine Touren und Zahlungen | Vos circuits et paiements | Tus rutas y pagos
+See your tours, your payments and what is left to pay. | Sieh deine Touren, deine Zahlungen und was noch offen ist. | Retrouvez vos circuits, vos paiements et ce qu'il reste à payer. | Consulta tus rutas, tus pagos y lo que queda por pagar.
+Sign in with your email | Mit E-Mail anmelden | Se connecter par e-mail | Entrar con tu correo
+No password needed. We send you a code, and you see all your bookings in one place. | Ohne Passwort. Wir schicken dir einen Code und du siehst alle Buchungen auf einen Blick. | Sans mot de passe. Nous vous envoyons un code et vous retrouvez toutes vos réservations. | Sin contraseña. Te enviamos un código y ves todas tus reservas en un solo sitio.
+We have sent you a code with # digits. It works for # minutes. | Wir haben dir einen Code mit # Ziffern geschickt. Er gilt # Minuten. | Nous vous avons envoyé un code à # chiffres. Il est valable # minutes. | Te hemos enviado un código de # cifras. Sirve durante # minutos.
+Code from the email | Code aus der E-Mail | Code reçu par e-mail | Código del correo
+Send me a code | Code senden | Recevoir un code | Enviarme un código
+Send a new code | Neuen Code senden | Envoyer un nouveau code | Enviar otro código
+Use another email | Andere E-Mail verwenden | Utiliser un autre e-mail | Usar otro correo
+Sign in | Anmelden | Se connecter | Entrar
+Sign out | Abmelden | Se déconnecter | Salir
+Open one booking | Eine Buchung öffnen | Ouvrir une réservation | Abrir una reserva
+Open my booking | Meine Buchung öffnen | Ouvrir ma réservation | Abrir mi reserva
+Booked as a guest? Your booking number and email are enough. | Als Gast gebucht? Buchungsnummer und E-Mail genügen. | Réservé sans compte ? Votre numéro de réservation et votre e-mail suffisent. | ¿Reservaste como invitado? Basta con tu número de reserva y tu correo.
+Booking number | Buchungsnummer | Numéro de réservation | Número de reserva
+That code isn't right, or it has expired. | Der Code stimmt nicht oder ist abgelaufen. | Ce code est incorrect ou a expiré. | El código no es correcto o ha caducado.
+We can't find a booking with that number and email. | Wir finden keine Buchung mit dieser Nummer und E-Mail. | Aucune réservation avec ce numéro et cet e-mail. | No encontramos ninguna reserva con ese número y correo.
+Too many tries. Please wait # minutes and try again. | Zu viele Versuche. Bitte warte # Minuten und versuche es erneut. | Trop d'essais. Attendez # minutes et réessayez. | Demasiados intentos. Espera # minutos y prueba de nuevo.
+Something went wrong on our side. Please try again in a minute. | Bei uns ist etwas schiefgelaufen. Bitte versuche es gleich noch einmal. | Un problème est survenu de notre côté. Réessayez dans une minute. | Ha fallado algo por nuestra parte. Inténtalo en un minuto.
+We couldn't reach the server. Check your connection and try again. | Der Server ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut. | Serveur injoignable. Vérifiez votre connexion et réessayez. | No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.
+Coming up | Demnächst | À venir | Próximas
+Past and cancelled | Vergangene und stornierte | Passées et annulées | Pasadas y canceladas
+No rides coming up | Keine Touren geplant | Aucun circuit à venir | No tienes rutas próximas
+Bookings made with this email address show up here. Used another one? Sign out and sign in with that. | Buchungen mit dieser E-Mail-Adresse erscheinen hier. Eine andere benutzt? Melde dich ab und damit wieder an. | Les réservations faites avec cette adresse s'affichent ici. Vous en avez utilisé une autre ? Déconnectez-vous et utilisez-la. | Aquí aparecen las reservas hechas con este correo. ¿Usaste otro? Sal y entra con ese.
+Booked | Gebucht | Réservé | Reservado
+Cancelled | Storniert | Annulé | Cancelada
+Not paid yet | Noch nicht bezahlt | Pas encore payé | Sin pagar
+Paid in full | Vollständig bezahlt | Entièrement payé | Pagado por completo
+Test booking | Testbuchung | Réservation test | Reserva de prueba
+{n} left to pay | Noch {n} offen | {n} restant à payer | Quedan {n} por pagar
+Nothing left to pay | Nichts mehr offen | Plus rien à payer | Nada pendiente de pago
+See booking | Buchung ansehen | Voir la réservation | Ver reserva
+See booking and pay | Ansehen und bezahlen | Voir et payer | Ver reserva y pagar
+Thank you, we have your payment of {n} | Danke, deine Zahlung über {n} ist da | Merci, nous avons reçu votre paiement de {n} | Gracias, hemos recibido tu pago de {n}
+We have also emailed you the details. | Die Details haben wir dir auch per E-Mail geschickt. | Nous vous avons aussi envoyé les détails par e-mail. | También te hemos enviado los detalles por correo.
+Add to calendar | Zum Kalender hinzufügen | Ajouter au calendrier | Añadir al calendario
+Copy booking link | Buchungslink kopieren | Copier le lien | Copiar enlace de la reserva
+Link copied | Link kopiert | Lien copié | Enlace copiado
+All my bookings | Alle meine Buchungen | Toutes mes réservations | Todas mis reservas
 Left to pay | Noch offen | Reste à payer | Pendiente de pago
 Confirming your payment | Zahlung wird bestätigt | Confirmation du paiement | Confirmando tu pago
 Please check the highlighted fields. | Bitte prüfe die markierten Felder. | Vérifiez les champs signalés. | Revisa los campos marcados.

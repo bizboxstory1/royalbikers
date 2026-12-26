@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { UserRound } from "lucide-react";
 import Image from "@/components/Image";
 import { withSamples } from "@/lib/tours/cards";
 import { getTourCards } from "@/lib/tours/data";
@@ -22,7 +23,12 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <SiteMenu />
+        <div className="flex items-center gap-2 sm:gap-3">
+          <Link href="/account" aria-label="My bookings" title="My bookings" className="hidden size-10 place-items-center rounded-full border border-white/40 hover:border-[#F4B223] hover:text-[#F4B223] sm:grid">
+            <UserRound className="size-5" />
+          </Link>
+          <SiteMenu />
+        </div>
       </div>
     </header>
   );

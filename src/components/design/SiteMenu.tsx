@@ -11,7 +11,7 @@ export default function SiteMenu({ trigger = "light", locale = true }: { trigger
     <FullMenu
       theme={{
         panel: `bg-[#F4F7F6] text-[#13201C] ${archivo.className}`,
-        link: `${wide} text-[1.65rem] sm:text-6xl group-hover:text-[#1E3B34] group-hover:underline decoration-[#EF7F1A] decoration-4 underline-offset-8`,
+        link: `${wide} text-2xl sm:text-6xl group-hover:text-[#1E3B34] group-hover:underline decoration-[#EF7F1A] decoration-4 underline-offset-8`,
         tile: "rounded-full border-2 border-[#1E3B34] text-[#1E3B34] transition-colors group-hover:bg-[#1E3B34] group-hover:text-white",
         note: "text-[#13201C]/60 text-sm sm:text-base",
         accent: "bg-[#1E3B34] text-white",

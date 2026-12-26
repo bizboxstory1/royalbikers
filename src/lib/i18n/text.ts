@@ -23,7 +23,7 @@ function date(s: string, lang: Foreign) {
   const words = s.match(/\p{L}+/gu) ?? [];
   if (!words.length || !words.every((w) => EN.includes(w)) || words.every((w) => w === "to" || (w === "May" && s.trim() !== "May" && !/[\d#]/.test(s)))) return null;
   let out = s.replace(/\p{L}+/gu, (w) => DATE_WORDS[lang][EN.indexOf(w)]);
-  if (lang === "de") out = out.replace(/(\d{1,2}) (?=\p{L})/gu, "$1. ").replace(/(\d{1,2}) (?=–)/g, "$1. ");
+  if (lang === "de") out = out.replace(/(?<!\d)(\d{1,2}) (?=\p{L})/gu, "$1. ").replace(/(\d{1,2}) (?=–)/g, "$1. ");
   if (lang === "es") out = out.replace(/(\p{L}) (\d{4})/gu, "$1 de $2");
   return out;
 }

@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { io } from "next/cache";
+import { lastDetails } from "@/lib/account/data";
+import { customerEmail } from "@/lib/account/session";
 import { getBookable } from "@/lib/bookings/data";
 import { activeGateways } from "@/lib/payments/settings";
 import BookForm from "./BookForm";
@@ -26,7 +28,9 @@ async function Content({ params, searchParams }: Props) {
       </div>
     );
   const riders = Math.min(Math.max(1, Number.parseInt(String(sp.riders ?? "1"), 10) || 1), ride.seatsLeft, 20);
-  return <BookForm key={ride.id} ride={ride} gateways={gateways} riders={riders} />;
+  const email = await customerEmail();
+  const me = email ? await lastDetails(email) : null;
+  return <BookForm key={`${ride.id}${email ?? ""}`} ride={ride} gateways={gateways} riders={riders} me={me} />;
 }
 
 export default function BookPage(props: Props) {

@@ -19,6 +19,7 @@ const BookingSchema = new Schema(
     name: String,
     email: { type: String, index: true },
     phone: String,
+    account: { type: String, default: "", index: true }, // who was signed in, when the booking has another email
     message: { type: String, default: "" },
     seats: Number,
     items: [new Schema({ key: String, label: String, qty: Number, each: Number }, { _id: false })],
@@ -53,6 +54,7 @@ export type BookingDoc = {
   name: string;
   email: string;
   phone: string;
+  account?: string;
   message: string;
   seats: number;
   items: { key: string; label: string; qty: number; each: number }[];

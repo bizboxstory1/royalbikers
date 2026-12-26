@@ -18,12 +18,12 @@ import { CURRENCIES } from "@/lib/tours/schema";
 const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const box = "w-full rounded-xl border border-[#1C2226]/25 bg-white px-4 py-3 outline-none transition focus:border-[#EF7F1A] focus:ring-2 focus:ring-[#EF7F1A]/30 aria-[invalid=true]:border-[#B42318]";
 
-export default function BookForm({ ride, gateways, riders }: { ride: Bookable; gateways: PublicGateway[]; riders: number }) {
+export default function BookForm({ ride, gateways, riders, me }: { ride: Bookable; gateways: PublicGateway[]; riders: number; me: { name: string; email: string; phone: string } | null }) {
   const router = useRouter();
   const available = CURRENCIES.filter((c) => ride.prices.rider[c] != null && gateways.some((g) => g.currencies.includes(c)));
   const [cur] = useCurrency(available);
   const [chosen, setCounts] = useState<Counts>({ rider: riders, pillion: 0, seat: 0, singleRoom: 0 });
-  const [who, setWho] = useState({ name: "", email: "", phone: "", message: "" });
+  const [who, setWho] = useState({ name: me?.name ?? "", email: me?.email ?? "", phone: me?.phone ?? "", message: "" });
   const [part, setPart] = useState<Part>("deposit");
   const [picked, setGateway] = useState(gateways[0].key);
   const [fail, setFail] = useState<{ error: string; fields: Record<string, string> } | null>(null);
