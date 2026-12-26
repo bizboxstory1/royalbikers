@@ -32,6 +32,8 @@ export async function goPay(pay: Pay, then: (href: string) => void) {
     name: "Royal Bikers",
     image: `${window.location.origin}/brand/logo.png`,
     theme: { color: "#EF7F1A" },
+    // only used when the browser blocks the popup and Razorpay has to leave this page
+    callback_url: `${window.location.origin}/api/payments/razorpay/return?t=${encodeURIComponent(pay.token)}`,
     handler: () => then(`${page}?paid=1`),
     modal: { ondismiss: () => then(page), confirm_close: true },
   }).open();
