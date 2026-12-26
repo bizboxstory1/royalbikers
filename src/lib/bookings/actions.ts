@@ -4,6 +4,7 @@ import { createHmac, randomBytes, randomInt } from "node:crypto";
 import { headers } from "next/headers";
 import { updateTag } from "next/cache";
 import { after } from "next/server";
+import { remember } from "@/lib/account/customers";
 import { customerEmail } from "@/lib/account/session";
 import { connectDB } from "@/lib/db";
 import { requireEnv } from "@/lib/env";
@@ -78,6 +79,7 @@ export async function createBooking(input: unknown): Promise<PayResult> {
       currency: q.currency,
       sender,
     });
+    await remember(q.email, { name: q.name, phone: q.phone });
     return await openPayment(b.toObject() as BookingDoc, q.gateway, q.part);
   } catch (err) {
     console.error("Booking not saved:", err);

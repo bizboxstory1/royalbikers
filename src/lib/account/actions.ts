@@ -9,6 +9,7 @@ import { emailReady, sendEmail } from "@/lib/email";
 import { shell } from "@/lib/enquiries/emails";
 import { Booking } from "@/models/Booking";
 import { SignIn } from "@/models/SignIn";
+import { remember } from "./customers";
 import { endSession, same, secretHash, startSession } from "./session";
 
 /* Public: anyone can call these. Answers never tell whether an email address has bookings. */
@@ -79,6 +80,7 @@ export async function checkCode(input: string, typed: string): Promise<Answer> {
     if (!row || !same(row.hash, secretHash("code", `${email}|${code}`))) return wrong;
     const mine = await SignIn.findOneAndUpdate({ _id: row._id, used: false }, { used: true });
     if (!mine) return wrong;
+    await remember(email, { lastSignIn: new Date() });
     await startSession(email);
     return { ok: true };
   } catch (err) {

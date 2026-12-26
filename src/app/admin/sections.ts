@@ -6,6 +6,7 @@ import {
   MessageSquareQuote,
   Settings,
   Ticket,
+  UserRound,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -42,6 +43,7 @@ export const sections: AdminSection[] = [
     about: "Paid and pending bookings.",
     plan: ["Every booking with rider details", "Deposit and balance payments", "Tracking link for the family"],
   },
+  { href: "/admin/customers", label: "Customers", icon: UserRound, about: "Everyone who has booked or signed in." },
   {
     href: "/admin/enquiries",
     label: "Enquiries",
