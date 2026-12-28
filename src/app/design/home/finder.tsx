@@ -53,17 +53,17 @@ export function HeroSearch({ tours }: { tours?: TourCardData[] } = {}) {
         store.set({ searched: true });
         document.getElementById("departures")?.scrollIntoView({ behavior: "smooth", block: "start" });
       }}
-      className="grid w-full max-w-3xl gap-2 rounded-2xl bg-white p-2 text-[#1C2226] shadow-[0_20px_60px_rgba(0,0,0,.35)] sm:grid-cols-[1fr_1fr_auto]"
+      className="grid w-full max-w-3xl grid-cols-[1.18fr_1fr] gap-1.5 rounded-2xl bg-white p-2 text-[#1C2226] shadow-[0_20px_60px_rgba(0,0,0,.35)] sm:grid-cols-[1fr_1fr_auto] sm:gap-2"
       aria-label="Find a tour"
     >
-      <label className="flex items-center gap-3 rounded-xl px-4 py-2.5 hover:bg-[#E4E7E5]/60 focus-within:bg-[#E4E7E5]/60">
-        <MapPin className="size-5 shrink-0 text-[#EF7F1A]" />
-        <span className="flex-1">
+      <label className="flex min-w-0 items-center gap-3 rounded-xl px-3 py-2 hover:bg-[#E4E7E5]/60 focus-within:bg-[#E4E7E5]/60 sm:px-4 sm:py-2.5">
+        <MapPin className="size-5 shrink-0 text-[#EF7F1A] max-sm:hidden" />
+        <span className="min-w-0 flex-1">
           <span className="block text-xs text-[#1C2226]/60">Where</span>
           <select
             value={q.dest}
             onChange={(e) => store.set({ dest: e.target.value })}
-            className="w-full bg-transparent font-semibold outline-none"
+            className="-ml-1 w-full truncate bg-transparent font-semibold outline-none"
           >
             <option value="">Any destination</option>
             {options.dests.map((d) => (
@@ -74,14 +74,14 @@ export function HeroSearch({ tours }: { tours?: TourCardData[] } = {}) {
           </select>
         </span>
       </label>
-      <label className="flex items-center gap-3 rounded-xl px-4 py-2.5 hover:bg-[#E4E7E5]/60 focus-within:bg-[#E4E7E5]/60 sm:border-l sm:border-[#1C2226]/10">
-        <CalendarDays className="size-5 shrink-0 text-[#EF7F1A]" />
-        <span className="flex-1">
+      <label className="flex min-w-0 items-center gap-3 rounded-xl border-l border-[#1C2226]/10 px-3 py-2 hover:bg-[#E4E7E5]/60 focus-within:bg-[#E4E7E5]/60 sm:px-4 sm:py-2.5 sm:border-l sm:border-[#1C2226]/10">
+        <CalendarDays className="size-5 shrink-0 text-[#EF7F1A] max-sm:hidden" />
+        <span className="min-w-0 flex-1">
           <span className="block text-xs text-[#1C2226]/60">When</span>
           <select
             value={q.month}
             onChange={(e) => store.set({ month: e.target.value })}
-            className="w-full bg-transparent font-semibold outline-none"
+            className="-ml-1 w-full truncate bg-transparent font-semibold outline-none"
           >
             <option value="">Any month</option>
             {options.months.map((m) => (
@@ -94,7 +94,7 @@ export function HeroSearch({ tours }: { tours?: TourCardData[] } = {}) {
       </label>
       <button
         type="submit"
-        className="flex items-center justify-center gap-2 rounded-xl bg-[#EF7F1A] px-7 py-3.5 font-bold text-[#1C2226] transition hover:bg-[#F4B223] focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="flex items-center justify-center gap-2 rounded-xl bg-[#EF7F1A] px-7 py-3 font-bold max-sm:col-span-2 sm:py-3.5 text-[#1C2226] transition hover:bg-[#F4B223] focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         <Search className="size-5" /> Find tours
       </button>

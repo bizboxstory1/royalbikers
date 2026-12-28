@@ -61,16 +61,16 @@ export default async function HomePreview() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/15 to-black/75" />
 
 
-        <div className={`relative z-10 flex flex-1 flex-col justify-end pb-14 sm:pb-20 ${wrap} w-full`}>
-          <RePartnerBadge className="rb-in mb-5 self-start" />
-          <p className="rb-in max-w-xl text-lg text-white/90">Guided Royal Enfield tours in India, Nepal and Bhutan since 2013</p>
-          <h1 className={`rb-in mt-2 max-w-5xl text-[clamp(3rem,7vw,6.5rem)] leading-[0.9] ${display}`} style={{ animationDelay: ".1s" }}>
+        <div className={`relative z-10 flex flex-1 flex-col justify-end pb-24 pt-24 sm:pb-20 ${wrap} w-full`}>
+          <RePartnerBadge className="rb-in mb-3 self-start max-sm:origin-left max-sm:scale-[.82] sm:mb-5" />
+          <p className="rb-in max-w-xl text-white/90 max-sm:order-1 max-sm:mt-3 sm:text-lg">Guided Royal Enfield tours in India, Nepal and Bhutan since 2013</p>
+          <h1 className={`rb-in max-w-5xl text-[clamp(2.9rem,7vw,6.5rem)] leading-[0.92] sm:mt-2 sm:leading-[0.9] ${display}`} style={{ animationDelay: ".1s" }}>
             Ride the Himalaya with people who live there
           </h1>
-          <div className="rb-in mt-8" style={{ animationDelay: ".25s" }}>
+          <div className="rb-in mt-5 max-sm:order-2 sm:mt-8" style={{ animationDelay: ".25s" }}>
             <HeroSearch tours={tours} />
           </div>
-          <ul className="rb-in mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80" style={{ animationDelay: ".35s" }}>
+          <ul className="rb-in mt-5 flex flex-wrap max-sm:hidden gap-x-6 gap-y-2 text-sm text-white/80" style={{ animationDelay: ".35s" }}>
             <li>Pay in £, $, € or ₹</li>
             <li>Founder-led rides</li>
             <li>Family can follow your ride live</li>
