@@ -8,8 +8,6 @@ import { homeTours, months } from "@/app/design/home/content";
 import { sendEnquiry } from "@/lib/enquiries/actions";
 import type { EnquiryField } from "@/lib/enquiries/schema";
 
-export const WHATSAPP_URL = "https://wa.me/919891599599";
-
 /** The official WhatsApp glyph */
 export function WhatsAppIcon({ className = "size-5" }: { className?: string }) {
   return (
@@ -40,7 +38,7 @@ export type FloatingLook = "trail" | "livery" | "survey" | "night";
 /* ======================= floating buttons ======================= */
 type TourOption = { slug: string; name: string };
 
-export function FloatingActions({ look, tours }: { look: FloatingLook; tours: TourOption[] }) {
+export function FloatingActions({ look, tours, whatsapp }: { look: FloatingLook; tours: TourOption[]; /** wa.me link */ whatsapp: string }) {
   const [open, setOpen] = useState(false);
   const [about, setAbout] = useState<EnquiryAbout>({});
   const enquire = () => {
@@ -77,7 +75,7 @@ export function FloatingActions({ look, tours }: { look: FloatingLook; tours: To
           <button onClick={enquire} className="flex h-10 items-center gap-2 rounded-full pl-3 pr-3.5 text-sm font-bold text-white">
             <Mail className="size-4 text-[#EF7F1A]" /> Enquire
           </button>
-          <a href={WHATSAPP_URL} aria-label="Chat on WhatsApp" className="grid size-10 place-items-center rounded-full bg-[#25D366] text-white">
+          <a href={whatsapp} aria-label="Chat on WhatsApp" className="grid size-10 place-items-center rounded-full bg-[#25D366] text-white">
             <WhatsAppIcon className="size-5" />
           </a>
         </div>
@@ -85,7 +83,7 @@ export function FloatingActions({ look, tours }: { look: FloatingLook; tours: To
           <button onClick={enquire} className="flex items-center gap-2 rounded-full bg-[#EF7F1A] py-3.5 pl-4 pr-5 font-bold text-[#1C2226] shadow-[0_12px_30px_rgba(239,127,26,.45)] transition hover:-translate-y-0.5">
             <Mail className="size-5" /> Quick enquiry
           </button>
-          <a href={WHATSAPP_URL} aria-label="Chat on WhatsApp" className="relative grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_rgba(37,211,102,.45)]">
+          <a href={whatsapp} aria-label="Chat on WhatsApp" className="relative grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_rgba(37,211,102,.45)]">
             <span aria-hidden className="rb-wa-ring absolute inset-0 rounded-full bg-[#25D366]" />
             <WhatsAppIcon className="relative size-7" />
           </a>
@@ -96,7 +94,7 @@ export function FloatingActions({ look, tours }: { look: FloatingLook; tours: To
       {look === "livery" && (
         /* Slanted tabs, like the logo lettering */
         <div className="rb-wa-in fixed bottom-6 right-0 z-30 flex flex-col items-end gap-2">
-          <a href={WHATSAPP_URL} className="group flex -skew-x-12 items-center gap-3 bg-[#25D366] py-3 pl-5 pr-8 font-bold text-white shadow-lg transition hover:pr-10">
+          <a href={whatsapp} className="group flex -skew-x-12 items-center gap-3 bg-[#25D366] py-3 pl-5 pr-8 font-bold text-white shadow-lg transition hover:pr-10">
             <span className="flex skew-x-12 items-center gap-2.5">
               <WhatsAppIcon className="size-6" />
               <span className="max-sm:hidden">WhatsApp us</span>
@@ -113,7 +111,7 @@ export function FloatingActions({ look, tours }: { look: FloatingLook; tours: To
 
       {look === "survey" && (
         /* A chat-style card: a real person, two clear choices */
-        <SurveyCard onEnquire={enquire} />
+        <SurveyCard onEnquire={enquire} whatsapp={whatsapp} />
       )}
 
       {look === "night" && (
@@ -129,7 +127,7 @@ export function FloatingActions({ look, tours }: { look: FloatingLook; tours: To
             <button onClick={enquire} aria-label="Quick enquiry" className="grid size-14 place-items-center rounded-xl bg-[#EF7F1A] text-black sm:hidden">
               <Mail className="size-6" />
             </button>
-            <a href={WHATSAPP_URL} className="group flex h-14 items-center overflow-hidden rounded-xl bg-white/10 text-white ring-1 ring-white/20 backdrop-blur-md transition-all hover:bg-[#25D366]">
+            <a href={whatsapp} className="group flex h-14 items-center overflow-hidden rounded-xl bg-white/10 text-white ring-1 ring-white/20 backdrop-blur-md transition-all hover:bg-[#25D366]">
               <span className="grid size-14 shrink-0 place-items-center text-[#25D366] group-hover:text-white">
                 <WhatsAppIcon className="size-7" />
               </span>
@@ -139,12 +137,12 @@ export function FloatingActions({ look, tours }: { look: FloatingLook; tours: To
         </>
       )}
 
-      <EnquiryDialog key={`${about.tour ?? ""}|${about.departure?.id ?? ""}|${about.riders ?? ""}|${about.message ?? ""}`} about={about} open={open} onClose={() => setOpen(false)} look={look} tours={tours} />
+      <EnquiryDialog key={`${about.tour ?? ""}|${about.departure?.id ?? ""}|${about.riders ?? ""}|${about.message ?? ""}`} about={about} open={open} onClose={() => setOpen(false)} look={look} tours={tours} whatsapp={whatsapp} />
     </>
   );
 }
 
-function SurveyCard({ onEnquire }: { onEnquire: () => void }) {
+function SurveyCard({ onEnquire, whatsapp }: { onEnquire: () => void; whatsapp: string }) {
   /* null: card open on desktop, folded to a button on phones */
   const [shut, setShut] = useState<boolean | null>(null);
   const bubble = (
@@ -176,7 +174,7 @@ function SurveyCard({ onEnquire }: { onEnquire: () => void }) {
       </div>
       <p className="m-4 rounded-2xl rounded-tl-sm bg-[#D9E2E1] px-4 py-3 text-[15px]">Planning a ride? Ask us about dates, bikes or a custom tour.</p>
       <div className="grid grid-cols-2 gap-2 p-4 pt-0 text-sm font-bold">
-        <a href={WHATSAPP_URL} className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 text-white">
+        <a href={whatsapp} className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 text-white">
           <WhatsAppIcon className="size-5" /> WhatsApp
         </a>
         <button onClick={onEnquire} className="flex items-center justify-center gap-2 rounded-full border-2 border-[#1E3B34] py-3 text-[#1E3B34]">
@@ -196,7 +194,7 @@ const accents: Record<FloatingLook, { btn: string; ring: string }> = {
   night: { btn: "bg-[#EF7F1A] text-black", ring: "focus:ring-[#EF7F1A]" },
 };
 
-function EnquiryDialog({ open, onClose, look, about, tours }: { tours: TourOption[]; open: boolean; onClose: () => void; look: FloatingLook; about: EnquiryAbout }) {
+function EnquiryDialog({ open, onClose, look, about, tours, whatsapp }: { whatsapp: string; tours: TourOption[]; open: boolean; onClose: () => void; look: FloatingLook; about: EnquiryAbout }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [sent, setSent] = useState<string | null>(null);
   const [riders, setRiders] = useState(about.riders ?? 1);
@@ -401,7 +399,7 @@ function EnquiryDialog({ open, onClose, look, about, tours }: { tours: TourOptio
                   <button type="submit" disabled={busy} className={`flex disabled:opacity-70 items-center gap-2 rounded-full px-7 py-3.5 font-bold transition hover:-translate-y-0.5 ${a.btn}`}>
                     {busy ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />} {busy ? "Sending" : "Send enquiry"}
                   </button>
-                  <a href={WHATSAPP_URL} className="flex items-center gap-2 font-semibold text-[#128C4A]">
+                  <a href={whatsapp} className="flex items-center gap-2 font-semibold text-[#128C4A]">
                     <WhatsAppIcon className="size-5" /> Or chat on WhatsApp
                   </a>
                 </div>

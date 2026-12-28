@@ -1,7 +1,9 @@
 import Image from "@/components/Image";
 import Link from "next/link";
 import { BadgeCheck, Mail, MapPin, Star } from "lucide-react";
-import { FloatingActions, OpenEnquiry, WhatsAppIcon, WHATSAPP_URL } from "./Floating";
+import { getContact } from "@/lib/contact/data";
+import { telLink, ukAddress, waLink, type Contact } from "@/lib/contact/schema";
+import { FloatingActions, OpenEnquiry, WhatsAppIcon } from "./Floating";
 import { partners } from "@/app/design/home/content";
 import { sampleCards } from "@/lib/tours/cards";
 import TourLink from "./TourLink";
@@ -25,12 +27,12 @@ const YouTube = () => (
   </svg>
 );
 
-const socials = [
-  { name: "Instagram", href: "https://www.instagram.com/royal.bikers/", icon: <Instagram /> },
-  { name: "Facebook", href: "https://www.facebook.com/groups/royalbikers/", icon: <Facebook /> },
-  { name: "YouTube", href: "https://www.youtube.com/channel/UC5SE1x1Qt9nRf1E7ehDNzCg", icon: <YouTube /> },
-  { name: "WhatsApp", href: WHATSAPP_URL, icon: <WhatsAppIcon className="size-5" /> },
-];
+const socialsOf = (c: Contact) => [
+  { name: "Instagram", href: c.instagram, icon: <Instagram /> },
+  { name: "Facebook", href: c.facebook, icon: <Facebook /> },
+  { name: "YouTube", href: c.youtube, icon: <YouTube /> },
+  { name: "WhatsApp", href: waLink(c), icon: <WhatsAppIcon className="size-5" /> },
+].filter((s) => s.href);
 
 /* ---------------- Royal Enfield official partner badge ---------------- */
 export function RePartnerBadge({ tone = "dark", className = "" }: { tone?: "dark" | "light"; className?: string }) {
@@ -43,7 +45,7 @@ export function RePartnerBadge({ tone = "dark", className = "" }: { tone?: "dark
       <span className="grid h-9 place-items-center rounded-full bg-white px-3">
         <Image src="/brand/royal-enfield.png" width={99} height={14} alt="Royal Enfield" className="h-3.5 w-auto" />
       </span>
-      <span className="flex items-center gap-1.5 text-sm font-semibold">
+      <span className="flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold">
         <BadgeCheck className="size-4 text-[#EF7F1A]" /> Official tour partner
       </span>
     </div>
@@ -130,7 +132,7 @@ const LINKS: Record<string, string> = { Blog: "/blog", "Who we are": "/design/ho
 
 type FooterStyle = "band" | "slant" | "topo" | "wordmark";
 
-export function SiteFooter({
+export async function SiteFooter({
   font,
   tone = "graphite",
   look = "band",
@@ -144,6 +146,8 @@ export function SiteFooter({
   look?: FooterStyle;
   backdrop?: React.ReactNode;
 }) {
+  const contact = await getContact();
+  const whatsapp = waLink(contact);
   const bg = { graphite: "#1C2226", spruce: "#13201C", black: "#000" }[tone];
   return (
     <footer className="relative overflow-hidden text-white" style={{ background: bg }}>
@@ -160,7 +164,7 @@ export function SiteFooter({
                 <OpenEnquiry className="rounded-full bg-[#1C2226] px-7 py-3.5 text-white">
                   Plan my tour
                 </OpenEnquiry>
-                <a href={WHATSAPP_URL} className="flex items-center gap-2 rounded-full bg-white px-7 py-3.5">
+                <a href={whatsapp} className="flex items-center gap-2 rounded-full bg-white px-7 py-3.5">
                   <WhatsAppIcon className="size-5 text-[#25D366]" /> WhatsApp us
                 </a>
               </div>
@@ -180,7 +184,7 @@ export function SiteFooter({
                 <OpenEnquiry className="-skew-x-12 bg-[#F4B223] px-7 py-3.5 text-[#1C2226]">
                   <span className="inline-block skew-x-12">Plan my tour</span>
                 </OpenEnquiry>
-                <a href={WHATSAPP_URL} className="flex -skew-x-12 items-center gap-2 bg-white px-7 py-3.5 text-[#1C2226]">
+                <a href={whatsapp} className="flex -skew-x-12 items-center gap-2 bg-white px-7 py-3.5 text-[#1C2226]">
                   <span className="flex skew-x-12 items-center gap-2">
                     <WhatsAppIcon className="size-5 text-[#25D366]" /> WhatsApp us
                   </span>
@@ -197,7 +201,7 @@ export function SiteFooter({
             <OpenEnquiry className="rounded-full bg-[#EF7F1A] px-7 py-3.5 text-[#1C2226]">
               Plan my tour
             </OpenEnquiry>
-            <a href={WHATSAPP_URL} className="flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 hover:border-white">
+            <a href={whatsapp} className="flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 hover:border-white">
               <WhatsAppIcon className="size-5 text-[#25D366]" /> WhatsApp us
             </a>
           </div>
@@ -213,7 +217,7 @@ export function SiteFooter({
             <RePartnerBadge />
           </div>
           <ul className="mt-6 flex gap-2">
-            {socials.map((s) => (
+            {socialsOf(contact).map((s) => (
               <li key={s.name}>
                 <a href={s.href} aria-label={s.name} className="grid size-11 place-items-center rounded-full bg-white/10 transition hover:bg-[#EF7F1A] hover:text-[#1C2226]">
                   {s.icon}
@@ -269,26 +273,30 @@ export function SiteFooter({
               <MapPin className="mt-0.5 size-5 shrink-0 text-[#EF7F1A]" />
               <span>
                 <span className="block font-semibold text-white">United Kingdom</span>
-                56 Guildford St, Chertsey KT16 9BE
-                <a href="tel:+447436828877" className="block hover:text-white">
-                  +44 7436 828877
-                </a>
+                {ukAddress(contact)}
+                {contact.ukPhone && (
+                  <a href={telLink(contact.ukPhone)} className="block hover:text-white">
+                    {contact.ukPhone}
+                  </a>
+                )}
               </span>
             </li>
             <li className="flex gap-3">
               <MapPin className="mt-0.5 size-5 shrink-0 text-[#EF7F1A]" />
               <span>
                 <span className="block font-semibold text-white">India</span>
-                Bikers Essentials Pvt Ltd, New Delhi
-                <a href="tel:+919891599599" className="block hover:text-white">
-                  +91 98915 99599
-                </a>
+                {contact.indiaAddress}
+                {contact.indiaPhone && (
+                  <a href={telLink(contact.indiaPhone)} className="block hover:text-white">
+                    {contact.indiaPhone}
+                  </a>
+                )}
               </span>
             </li>
             <li className="flex gap-3">
               <Mail className="mt-0.5 size-5 shrink-0 text-[#EF7F1A]" />
-              <a href="mailto:info@royalbikers.com" className="hover:text-white">
-                info@royalbikers.com
+              <a href={`mailto:${contact.email}`} className="break-all hover:text-white">
+                {contact.email}
               </a>
             </li>
           </ul>
@@ -297,7 +305,7 @@ export function SiteFooter({
 
       {/* trust row */}
       <div className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-6 border-t border-white/10 px-4 py-8 sm:px-8">
-        <a href="#" className="flex items-center gap-4 rounded-2xl bg-white px-4 py-3 text-[#1C2226]">
+        <a {...(contact.tripadvisor && { href: contact.tripadvisor, target: "_blank", rel: "noreferrer" })} className="flex items-center gap-4 rounded-2xl bg-white px-4 py-3 text-[#1C2226]">
           <Image src="/brand/badges/tripadvisor.jpg" width={36} height={32} alt="Tripadvisor" className="h-8 w-auto" />
           <span>
             <span className="flex text-[#00AA6C]">
@@ -330,7 +338,7 @@ export function SiteFooter({
         <p>Royal Enfield and Himalayan are trademarks of Royal Enfield.</p>
       </div>
 
-      <FloatingActions tours={tours.map((t) => ({ slug: t.slug, name: t.name }))} look={({ band: "trail", slant: "livery", topo: "survey", wordmark: "night" } as const)[look]} />
+      <FloatingActions whatsapp={whatsapp} tours={tours.map((t) => ({ slug: t.slug, name: t.name }))} look={({ band: "trail", slant: "livery", topo: "survey", wordmark: "night" } as const)[look]} />
     </footer>
   );
 }

@@ -4,7 +4,6 @@ import Image from "@/components/Image";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { CalendarCheck, MapPinned, Mountain, UserRound, BookOpen, Phone, X } from "lucide-react";
-import { phone } from "@/app/design/data";
 
 export type MenuTheme = {
   /** overlay background + text colour classes */
@@ -21,7 +20,7 @@ export type MenuTheme = {
   accent: string;
 };
 
-const items = (motoIcon?: string): { label: string; note: string; icon: ReactNode; href?: string }[] => [
+const items = (phone: string, motoIcon?: string): { label: string; note: string; icon: ReactNode; href?: string }[] => [
   {
     label: "Tours",
     href: "/tours",
@@ -35,15 +34,17 @@ const items = (motoIcon?: string): { label: string; note: string; icon: ReactNod
   { label: "My bookings", href: "/account", note: "Your tours and payments", icon: <UserRound className="size-6 sm:size-9" strokeWidth={1.5} /> },
   { label: "About us", href: "/design/home#team", note: "Riding since 2013", icon: <Mountain className="size-6 sm:size-9" strokeWidth={1.5} /> },
   { label: "Blog", href: "/blog", note: "Stories from the road", icon: <BookOpen className="size-6 sm:size-9" strokeWidth={1.5} /> },
-  { label: "Contact", note: phone, icon: <Phone className="size-6 sm:size-9" strokeWidth={1.5} /> },
+  { label: "Contact", href: `tel:${phone.replace(/[^\d+]/g, "")}`, note: phone, icon: <Phone className="size-6 sm:size-9" strokeWidth={1.5} /> },
 ];
 
 export default function FullMenu({
+  phone,
   theme,
   triggerClass,
   triggerLabel,
   triggerAria,
 }: {
+  phone: string;
   theme: MenuTheme;
   triggerClass: string;
   triggerLabel: ReactNode;
@@ -90,7 +91,7 @@ export default function FullMenu({
 
           <nav className="mt-4 flex-1 sm:mt-8">
             <ul className="grid gap-x-10 gap-y-0.5 sm:gap-y-2 md:grid-cols-2">
-              {items(theme.motoIcon).map((it, i) => (
+              {items(phone, theme.motoIcon).map((it, i) => (
                 <li
                   key={it.label}
                   style={{ transitionDelay: open ? `${120 + i * 50}ms` : "0ms" }}

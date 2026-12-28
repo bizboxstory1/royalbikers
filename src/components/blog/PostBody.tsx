@@ -5,6 +5,7 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 import { OpenEnquiry } from "@/components/design/Floating";
 import { getPostCards } from "@/lib/blog/data";
 import { postJsonLd } from "@/lib/blog/jsonld";
+import { getContact } from "@/lib/contact/data";
 import { longDate, plain, readMinutes, type Post } from "@/lib/blog/schema";
 import { Price } from "@/components/locale/currency";
 import { initials } from "@/lib/people/schema";
@@ -39,6 +40,7 @@ function withContents(html: string) {
 
 /** A whole blog post page. Also used for the admin preview of a draft. */
 export default async function PostBody({ post }: { post: Post }) {
+  const contact = await getContact();
   const [{ tours }, cards] = await Promise.all([getTourCards(), getPostCards()]);
   const { body, items } = withContents(post.body);
   const links = post.faqs.length ? [...items, { id: "faqs", text: "Questions riders ask" }] : items;
@@ -47,7 +49,7 @@ export default async function PostBody({ post }: { post: Post }) {
   const more = [...others.filter((c) => post.category && c.category === post.category), ...others.filter((c) => !post.category || c.category !== post.category)].slice(0, 3);
   return (
     <>
-      {postJsonLd(post, post.by, SITE, post.updatedAt).map((block, i) => (
+      {postJsonLd(post, post.by, SITE, contact, post.updatedAt).map((block, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(block).replace(/</g, "\\u003c") }} />
       ))}
 

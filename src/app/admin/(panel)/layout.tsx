@@ -37,13 +37,13 @@ function Sidebar() {
 
 export default function AdminPanel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="lg:grid lg:grid-cols-[16rem_1fr]">
-      <aside className="sticky top-0 hidden h-screen flex-col bg-[#1C2226] p-4 text-white lg:flex">
+    <div className="lg:grid lg:grid-cols-[16rem_1fr] print:block">
+      <aside className="sticky top-0 hidden h-screen flex-col bg-[#1C2226] p-4 text-white lg:flex print:hidden">
         <Sidebar />
       </aside>
 
       {/* phones and tablets; the tour editor's own bar sticks right under this one (top-14) */}
-      <header className="sticky top-0 z-40 flex h-14 items-center gap-2 bg-[#1C2226] px-4 text-white sm:px-8 lg:hidden">
+      <header className="sticky top-0 z-40 flex h-14 items-center gap-2 bg-[#1C2226] px-4 text-white sm:px-8 lg:hidden print:hidden">
         <Suspense>
           <MobileMenu>
             <Sidebar />

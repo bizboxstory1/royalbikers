@@ -99,6 +99,7 @@ export default function DirectionD() {
           <div className="flex items-center gap-3">
             <LocaleSwitch />
             <FullMenu
+              phone={phone}
               theme={{
                 panel: "bg-[#1C2226] text-[#E4E7E5]",
                 link: `${display} text-5xl sm:text-7xl group-hover:text-[#EF7F1A]`,

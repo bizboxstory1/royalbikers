@@ -1,8 +1,9 @@
 import { business } from "@/lib/business";
+import type { Contact } from "@/lib/contact/schema";
 import { metaDescription, parseCustomSchema, wordCount, type Author, type PostInput } from "./schema";
 
 /** Everything Google reads about a post. Used on the page and for the preview in the editor. */
-export function postJsonLd(p: PostInput, by: Author, site: string, updatedAt?: string): object[] {
+export function postJsonLd(p: PostInput, by: Author, site: string, contact: Contact, updatedAt?: string): object[] {
   const url = p.seo.canonical || `${site}/blog/${p.slug}`;
   const org = { "@id": `${site}/#business` };
   const out: object[] = [];
@@ -50,14 +51,11 @@ export function postJsonLd(p: PostInput, by: Author, site: string, updatedAt?: s
       logo: `${site}/brand/logo.png`,
       image: `${site}/brand/logo.png`,
       foundingDate: business.founded,
-      email: business.email,
-      telephone: business.phone,
-      address: { "@type": "PostalAddress", streetAddress: business.uk.street, addressLocality: business.uk.city, postalCode: business.uk.postcode, addressCountry: "GB" },
-      contactPoint: [
-        { "@type": "ContactPoint", telephone: business.phones.uk, contactType: "customer service", areaServed: "GB" },
-        { "@type": "ContactPoint", telephone: business.phones.india, contactType: "customer service", areaServed: "IN" },
-      ],
-      sameAs: business.sameAs,
+      email: contact.email,
+      telephone: contact.ukPhone || contact.indiaPhone || contact.whatsapp,
+      address: { "@type": "PostalAddress", streetAddress: contact.ukStreet, addressLocality: contact.ukCity, postalCode: contact.ukPostcode, addressCountry: "GB" },
+      contactPoint: [[contact.ukPhone, "GB"], [contact.indiaPhone, "IN"]].filter(([n]) => n).map(([telephone, areaServed]) => ({ "@type": "ContactPoint", telephone, contactType: "customer service", areaServed })),
+      sameAs: [contact.instagram, contact.facebook, contact.youtube, contact.tripadvisor].filter(Boolean),
     });
 
   const blocks: object[] = out.length ? [{ "@context": "https://schema.org", "@graph": out }] : [];

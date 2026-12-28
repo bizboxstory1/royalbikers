@@ -4,13 +4,14 @@ import { useMemo } from "react";
 import { postJsonLd } from "@/lib/blog/jsonld";
 import { parseCustomSchema, type Author, type PostInput } from "@/lib/blog/schema";
 import { business } from "@/lib/business";
+import type { Contact } from "@/lib/contact/schema";
 import { Card, Field, Select, Toggle, inputCls } from "../tours/editor/fields";
 
 /** Pick what Google is told about the post, and see the exact code. */
-export default function BlogSchema({ post, by, onChange, err, site }: { post: PostInput; by: Author; onChange: (p: Partial<PostInput["schema"]>) => void; err: (k: string) => string | undefined; site: string }) {
+export default function BlogSchema({ post, by, onChange, err, site, contact }: { contact: Contact; post: PostInput; by: Author; onChange: (p: Partial<PostInput["schema"]>) => void; err: (k: string) => string | undefined; site: string }) {
   const s = post.schema;
   const badCustom = parseCustomSchema(s.custom) === null;
-  const code = useMemo(() => postJsonLd(post, by, site).map((b) => JSON.stringify(b, null, 2)).join("\n\n"), [post, by, site]);
+  const code = useMemo(() => postJsonLd(post, by, site, contact).map((b) => JSON.stringify(b, null, 2)).join("\n\n"), [post, by, site, contact]);
   return (
     <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
       <div className="grid grid-cols-1 gap-5">

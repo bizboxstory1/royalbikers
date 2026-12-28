@@ -5,6 +5,7 @@ import { postSchema, type PostInput } from "@/lib/blog/schema";
 import { getTourCards } from "@/lib/tours/data";
 import BlogEditor from "./BlogEditor";
 import { SITE_URL } from "@/lib/site";
+import { readContact } from "@/lib/contact/data";
 
 const blank = (): PostInput => ({ ...postSchema.parse({ title: "New post", slug: "new-post", date: new Date().toISOString().slice(0, 10) }), title: "", slug: "" });
 
@@ -24,6 +25,7 @@ export default async function PostEditor({ id }: { id: string | null }) {
       tours={tours.map((t) => ({ slug: t.slug, name: t.name }))}
       categories={[...new Set(posts.map((p) => p.category).filter(Boolean))].sort()}
       site={SITE_URL}
+      contact={await readContact()}
     />
   );
 }

@@ -13,6 +13,7 @@ import { ImageField } from "../tours/editor/ImageFields";
 import { deletePost, savePost } from "./actions";
 import BodyEditor from "./BodyEditor";
 import BlogSchema from "./BlogSchema";
+import type { Contact } from "@/lib/contact/schema";
 import BlogSeo, { seoChecks } from "./BlogSeo";
 import TagInput from "./TagInput";
 
@@ -25,9 +26,9 @@ const TABS = [
 type TabKey = (typeof TABS)[number]["key"];
 const tabOf = (field: string): TabKey => (field.startsWith("faqs") ? "faqs" : field.startsWith("seo") ? "seo" : field.startsWith("schema") ? "schema" : "write");
 
-type Props = { id: string | null; initial: PostInput; authors: AuthorOption[]; tours: { slug: string; name: string }[]; categories: string[]; site: string };
+type Props = { id: string | null; initial: PostInput; authors: AuthorOption[]; tours: { slug: string; name: string }[]; categories: string[]; site: string; contact: Contact };
 
-export default function BlogEditor({ id, initial, authors, tours, categories, site }: Props) {
+export default function BlogEditor({ id, initial, authors, tours, categories, site, contact }: Props) {
   const router = useRouter();
   const [post, setPost] = useState(initial);
   const [saved, setSaved] = useState(initial);
@@ -274,7 +275,7 @@ export default function BlogEditor({ id, initial, authors, tours, categories, si
         </Card>
       )}
       {tab === "seo" && <BlogSeo post={post} site={site} err={err} onChange={(p) => set({ seo: { ...post.seo, ...p } })} />}
-      {tab === "schema" && <BlogSchema post={post} by={by} site={site} err={err} onChange={(p) => set({ schema: { ...post.schema, ...p } })} />}
+      {tab === "schema" && <BlogSchema contact={contact} post={post} by={by} site={site} err={err} onChange={(p) => set({ schema: { ...post.schema, ...p } })} />}
 
       {toast && (
         <p role="status" className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#1E3B34] px-5 py-3 text-sm font-bold text-white shadow-xl">
