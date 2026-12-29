@@ -442,7 +442,6 @@ Group size | Gruppengröße | Taille du groupe | Tamaño del grupo
 The ride | Die Tour | Le circuit | La ruta
 Whole route | Ganze Strecke | Tout l'itinéraire | Ruta completa
 Use two fingers to move the map | Karte mit zwei Fingern bewegen | Utilisez deux doigts pour déplacer la carte | Usa dos dedos para mover el mapa
-Use Ctrl + scroll to zoom the map | Strg + Scrollen zum Zoomen der Karte | Ctrl + défilement pour zoomer sur la carte | Ctrl + desplazamiento para acercar el mapa
 Use ⌘ + scroll to zoom the map | ⌘ + Scrollen zum Zoomen der Karte | ⌘ + défilement pour zoomer sur la carte | ⌘ + desplazamiento para acercar el mapa
 Use Ctrl + scroll to zoom the map | Strg + Scrollen zum Zoomen der Karte | Ctrl + défilement pour zoomer | Ctrl + desplazamiento para ampliar
 leaving in {n} | mit Start im {n} | au départ en {n} | con salida en {n}
