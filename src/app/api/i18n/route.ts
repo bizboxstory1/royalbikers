@@ -29,7 +29,8 @@ export async function GET(req: NextRequest) {
 
   await connectDB();
   const out: Dict = Object.fromEntries((await Translation.find({ lang, key: { $in: keys } }).lean()).map((t) => [t.key, t.text]));
-  const missing = keys.filter((k) => !Object.hasOwn(out, k)).slice(0, PER_VISIT);
+  const all = keys.filter((k) => !Object.hasOwn(out, k));
+  const missing = all.slice(0, PER_VISIT);
   const secret = missing.length ? await translationKey() : "";
   let done = true;
   if (secret) {
@@ -37,8 +38,9 @@ export async function GET(req: NextRequest) {
     const results = await Promise.allSettled(
       batches.map(async (texts) => {
         const got = await machineTranslate(secret, texts, lang);
-        // a number that went missing would put a wrong figure on the page, so skip those
-        const good = texts.map((key, i) => ({ key, text: got[i] })).filter((t) => t.text && (t.key.match(/#/g)?.length ?? 0) === (t.text.match(/#/g)?.length ?? 0));
+        // a number that went missing would put a wrong figure on the page: keep those in English, and don't pay for them again
+        const count = (t: string) => t.match(/#/g)?.length ?? 0;
+        const good = texts.map((key, i) => ({ key, text: got[i] && count(key) === count(got[i]) ? got[i] : key }));
         await Translation.bulkWrite(good.map((t) => ({ updateOne: { filter: { lang, key: t.key }, update: { $set: { text: t.text } }, upsert: true } })), { ordered: false });
         for (const t of good) out[t.key] = t.text;
       }),
@@ -49,6 +51,6 @@ export async function GET(req: NextRequest) {
         console.error("Translation failed:", (r.reason as Error).message);
       }
   }
-  const settled = secret && done;
+  const settled = !all.length || (secret && done && all.length === missing.length);
   return Response.json(out, { headers: { "Cache-Control": settled ? "public, max-age=60, s-maxage=600, stale-while-revalidate=86400" : "no-store" } });
 }
