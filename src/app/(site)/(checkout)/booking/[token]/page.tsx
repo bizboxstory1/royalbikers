@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { io } from "next/cache";
 import { notFound } from "next/navigation";
 import { bookingByToken, publicBooking } from "@/lib/bookings/data";

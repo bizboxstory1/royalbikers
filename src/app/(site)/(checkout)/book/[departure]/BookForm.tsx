@@ -2,7 +2,7 @@
 
 import Image from "@/components/Image";
 import { useRef, useState, useTransition } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useRouter } from "next/navigation";
 import { Loader2, Lock, Minus, Plus } from "lucide-react";
 import HowToPay, { type Part } from "@/components/booking/HowToPay";

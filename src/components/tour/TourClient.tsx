@@ -2,7 +2,7 @@
 
 import Image from "@/components/Image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, EffectCoverflow, Keyboard, Navigation } from "swiper/modules";

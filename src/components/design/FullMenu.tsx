@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "@/components/Image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useState, type ReactNode } from "react";
 import { CalendarCheck, MapPinned, Mountain, UserRound, BookOpen, Phone, X } from "lucide-react";
 

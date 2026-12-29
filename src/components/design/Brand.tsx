@@ -1,5 +1,5 @@
 import Image from "@/components/Image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { BadgeCheck, Mail, MapPin, Star } from "lucide-react";
 import { getContact } from "@/lib/contact/data";
 import { telLink, ukAddress, waLink, type Contact } from "@/lib/contact/schema";

@@ -1,6 +1,6 @@
 import Image from "@/components/Image";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import TourSlider from "@/components/design/TourSlider";
 import TourCategories from "@/components/design/TourCategories";
 import TrackingPromo from "@/components/design/TrackingPromo";

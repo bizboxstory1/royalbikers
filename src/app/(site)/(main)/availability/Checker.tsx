@@ -2,7 +2,7 @@
 
 import Image from "@/components/Image";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useSearchParams } from "next/navigation";
 import { CalendarCheck, CalendarX, ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
 import { BookButton, CurrencySwitch, range, useCurrency, type Cur } from "@/components/tour/TourClient";

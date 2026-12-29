@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import Image from "@/components/Image";
 import { signOut } from "@/lib/account/actions";
 import { bookingsOf, type AccountBooking } from "@/lib/account/data";

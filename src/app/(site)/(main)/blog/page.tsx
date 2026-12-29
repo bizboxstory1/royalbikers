@@ -1,9 +1,10 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { Metadata } from "next";
 import { ChevronRight } from "lucide-react";
 import PostList from "@/components/blog/PostList";
 import { getPostCards } from "@/lib/blog/data";
 import { SITE_URL as SITE } from "@/lib/site";
+import { languageLinks } from "@/lib/i18n/paths";
 
 const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const wrap = "mx-auto w-full max-w-[90rem] px-4 sm:px-8";
@@ -13,7 +14,7 @@ const description = "Ride guides, costs, best months and stories from the road f
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical: `${SITE}/blog` },
+  alternates: { canonical: `${SITE}/blog`, languages: languageLinks(SITE, "/blog") },
   openGraph: { type: "website", url: `${SITE}/blog`, title, description, siteName: "Royal Bikers" },
 };
 

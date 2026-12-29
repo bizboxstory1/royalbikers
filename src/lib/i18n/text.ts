@@ -90,7 +90,7 @@ export function translate(text: string, lang: Foreign, dicts: Dict[]): string | 
 }
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0" };
-const decode = (s: string) => s.replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (m, e: string) => (e[0] === "#" ? String.fromCodePoint(e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : (ENTITIES[e] ?? m)));
+export const decode = (s: string) => s.replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (m, e: string) => (e[0] === "#" ? String.fromCodePoint(e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : (ENTITIES[e] ?? m)));
 
 /** Every piece of text on a page, the way the browser splits it up. */
 export function pageTexts(html: string): string[] {
@@ -101,6 +101,10 @@ export function pageTexts(html: string): string[] {
     if (hasWords(s) && !/^(https?:|\S+@\S+$|[A-Z]{3}$)/.test(s)) found.add(keyOf(s));
   };
   for (const t of body.split(/<!--[\s\S]*?-->|<[^>]*>/)) add(t);
+  // the page's title and description for Google
+  const title = html.match(/<title[^>]*>([^<]*)/i)?.[1];
+  if (title) add(title);
+  for (const m of html.matchAll(/<meta (?:name|property)="(?:description|og:title|og:description)" content="([^"]*)"/g)) add(m[1]);
   for (const m of body.matchAll(/\s(?:placeholder|aria-label|alt|title)="([^"]*)"/g)) add(m[1]);
   return [...found];
 }

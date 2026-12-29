@@ -1,40 +1,29 @@
 "use client";
 
-import { Suspense, useEffect, useSyncExternalStore } from "react";
-import { usePathname } from "next/navigation";
+import { Suspense, useEffect, useRef } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import type { Rates } from "@/lib/money";
-import { isLang, type Dict, type Foreign, type Lang } from "@/lib/i18n/languages";
+import { isLang, type Dict, type Foreign } from "@/lib/i18n/languages";
+import { hasLanguages, splitLang, withLang } from "@/lib/i18n/paths";
 import { translate } from "@/lib/i18n/text";
 import { RatesProvider } from "./currency";
-
-/* The visitor's language, remembered on this device. A link with ?lang=de opens in German. */
-const KEY = "rb-lang";
-const subscribe = (fn: () => void) => {
-  window.addEventListener("rb:lang", fn);
-  window.addEventListener("storage", fn);
-  return () => {
-    window.removeEventListener("rb:lang", fn);
-    window.removeEventListener("storage", fn);
-  };
-};
-const read = (): Lang => {
-  const v = localStorage.getItem(KEY);
-  return isLang(v) ? v : "en";
-};
-export const setLang = (l: Lang) => {
-  localStorage.setItem(KEY, l);
-  window.dispatchEvent(new Event("rb:lang"));
-};
-export const useLang = () => useSyncExternalStore(subscribe, read, () => "en" as Lang);
+import { langChanged, saveLang, savedLang, useLang } from "./lang";
 
 const ATTRS = ["placeholder", "aria-label", "alt", "title"];
 const SKIP = "script,style,noscript,textarea,[translate=no],[contenteditable]";
 type Seen = { en: string; out: string };
+/** A page from /de, /fr or /es arrives translated. Its English is kept here: see src/lib/i18n/html.ts. */
+declare global {
+  interface Window {
+    __rbEn?: Map<Text, string>;
+  }
+}
+type Kept = Element & { __a?: Record<string, string> };
 
 /* React compares the server's English with the page as it takes over each part, some parts later than
    others. Text it hasn't reached yet must wait, or it would throw that part away and draw it again. */
 const taken = (el: Element) => Object.keys(el).some((k) => k.startsWith("__reactFiber$"));
-const PATIENCE = 4000; // after this, what is left was never React's: the map's buttons, blog text
+const PATIENCE = 6000; // after this, what is left was never React's: the map's buttons, blog text
 
 /**
  * Swaps the words on the page in place. React keeps working with the same text nodes; whenever it
@@ -46,6 +35,8 @@ function run(lang: Foreign, path: string) {
   let dicts: Dict[] = [];
   let stopped = false;
   const began = Date.now();
+  const kept = window.__rbEn;
+  const arrived = Boolean(kept?.size);
   const waiting = new Set<Text | Element>();
   const ready = (n: Text | Element, el: Element) => {
     if (taken(el) || Date.now() - began > PATIENCE) return true;
@@ -55,11 +46,30 @@ function run(lang: Foreign, path: string) {
 
   const next = (cur: string, seen: Seen | undefined) => {
     const en = seen && seen.out === cur ? seen.en : cur;
-    return { en, out: translate(en, lang, dicts) ?? en };
+    return { en, out: translate(en, lang, dicts) ?? (seen && seen.out === cur ? cur : en) };
+  };
+  /** React is done with this text: show the browser's own value again and remember the English. */
+  const adopt = (n: Text) => {
+    const en = kept?.get(n);
+    if (en === undefined) return;
+    kept!.delete(n);
+    delete (n as { nodeValue?: unknown }).nodeValue;
+    delete (n.parentElement as { textContent?: unknown } | null)?.textContent;
+    texts.set(n, { en, out: n.nodeValue ?? "" });
+  };
+  const adoptAttrs = (el: Kept) => {
+    if (!el.__a) return;
+    const seen = attrs.get(el) ?? new Map<string, Seen>();
+    const en = el.__a;
+    delete el.__a;
+    delete (el as { getAttribute?: unknown }).getAttribute;
+    for (const a of ATTRS) if (a in en) seen.set(a, { en: en[a], out: Element.prototype.getAttribute.call(el, a) ?? "" });
+    attrs.set(el, seen);
   };
   const text = (n: Text) => {
+    if (!n.nodeValue?.trim() || !n.parentElement || n.parentElement.closest(SKIP) || !ready(n, n.parentElement)) return;
+    adopt(n);
     const cur = n.nodeValue ?? "";
-    if (!cur.trim() || !n.parentElement || n.parentElement.closest(SKIP) || !ready(n, n.parentElement)) return;
     const s = next(cur, texts.get(n));
     if (s.out === s.en && !texts.has(n)) return;
     texts.set(n, s);
@@ -69,8 +79,10 @@ function run(lang: Foreign, path: string) {
     if (s.out !== cur) n.nodeValue = s.out;
   };
   const attr = (el: Element, name: string) => {
+    if (!el.hasAttribute(name) || el.closest("[translate=no]") || !ready(el, el)) return;
+    adoptAttrs(el);
     const cur = el.getAttribute(name);
-    if (!cur || el.closest("[translate=no]") || !ready(el, el)) return;
+    if (!cur) return;
     const seen = attrs.get(el) ?? new Map<string, Seen>();
     const s = next(cur, seen.get(name));
     if (s.out === s.en && !seen.has(name)) return;
@@ -114,14 +126,18 @@ function run(lang: Foreign, path: string) {
     if (stopped) return;
     dicts = d;
     walk(document.body);
+    document.head.querySelectorAll("title").forEach(walk);
   };
   (async () => {
     const [ui, page] = [import("@/lib/i18n/ui").then((m) => m.uiWords(lang)), fetch(`/api/i18n?lang=${lang}&path=${encodeURIComponent(path)}`).then((r) => (r.ok ? (r.json() as Promise<Dict>) : {})).catch(() => ({}) as Dict)];
     const own = await ui;
     if (stopped) return;
     document.documentElement.lang = lang;
-    use([own]);
+    // a page that arrived translated waits for all its words, so nothing falls back to English
+    if (!arrived) use([own]);
+    else await page;
     watch.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    watch.observe(document.head, { subtree: true, childList: true, characterData: true });
     use([own, await page]);
   })();
 
@@ -130,6 +146,7 @@ function run(lang: Foreign, path: string) {
     clearInterval(poll);
     watch.disconnect();
     document.documentElement.lang = "en";
+    for (const n of [...(kept?.keys() ?? [])]) adopt(n);
     for (const [n, s] of texts) if (n.nodeValue === s.out) n.nodeValue = s.en;
     for (const [el, m] of attrs) for (const [a, s] of m) if (el.getAttribute(a) === s.out) el.setAttribute(a, s.en);
   };
@@ -138,12 +155,27 @@ function run(lang: Foreign, path: string) {
 /** Puts the page in the chosen language. The admin and the design picker stay in English. */
 function Translator() {
   const lang = useLang();
-  const path = usePathname();
+  const address = usePathname();
+  const { path } = splitLang(address);
+  const router = useRouter();
+  const first = useRef(true);
 
   useEffect(() => {
-    const asked = new URLSearchParams(window.location.search).get("lang");
-    if (isLang(asked)) setLang(asked);
-  }, []);
+    // remember the language of the address; older links ending in ?lang=de still work
+    const here = splitLang(window.location.pathname);
+    const query = new URLSearchParams(window.location.search);
+    const asked = query.get("lang");
+    if (here.lang) saveLang(here.lang);
+    else if (isLang(asked)) saveLang(asked);
+    else langChanged();
+    // someone who chose German before gets the German page, but only when they arrive on the site
+    if (!first.current) return;
+    first.current = false;
+    const want = savedLang();
+    if (here.lang || !want || want === "en" || !hasLanguages(here.path)) return;
+    query.delete("lang");
+    router.replace(withLang(want, here.path) + (query.size ? `?${query}` : "") + window.location.hash, { scroll: false });
+  }, [address, router]);
 
   useEffect(() => {
     if (lang === "en" || path === "/" || path.startsWith("/admin")) return;

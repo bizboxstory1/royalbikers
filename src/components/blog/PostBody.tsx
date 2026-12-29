@@ -1,6 +1,6 @@
 import { cloudinaryLoader, isCloudinary } from "@/lib/cloudinary-loader";
 import Image from "@/components/Image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { OpenEnquiry } from "@/components/design/Floating";
 import { getPostCards } from "@/lib/blog/data";
@@ -95,7 +95,7 @@ export default async function PostBody({ post }: { post: Post }) {
             )}
           </aside>
           <div className="min-w-0">
-            <article className="rb-prose rb-article text-[1.0625rem] sm:text-lg" dangerouslySetInnerHTML={{ __html: body }} />
+            <article className="rb-prose rb-article text-[1.0625rem] sm:text-lg" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: body }} />
 
             {post.faqs.length > 0 && (
               <section id="faqs" className="mt-16 scroll-mt-8">

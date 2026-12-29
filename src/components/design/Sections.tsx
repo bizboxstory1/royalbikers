@@ -1,7 +1,7 @@
 /* Section variants so each home page option has its own take on every block.
    Server components only; the interactive ones live in SectionsClient.tsx. */
 import Image from "@/components/Image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ChevronDown, Mountain } from "lucide-react";
 import { topoLines } from "@/app/design/home/RouteMap";
 import { homeTours } from "@/app/design/home/content";

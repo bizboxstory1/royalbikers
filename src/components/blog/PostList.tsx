@@ -2,7 +2,7 @@
 
 import Image from "@/components/Image";
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { longDate, type PostCard } from "@/lib/blog/schema";
 
 /** All posts, newest first, with category buttons. */

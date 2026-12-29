@@ -1,5 +1,5 @@
 import Image from "@/components/Image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Check, ChevronRight, Minus } from "lucide-react";
 import { RePartnerBadge } from "@/components/design/Brand";
 import RouteExperience from "@/components/tour/RouteExperience";
@@ -158,7 +158,7 @@ export default async function TourBody({ t }: { t: TourRecord }) {
       <section className={`${wrap} grid gap-10 py-16 sm:py-24 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-20`}>
         <div>
           <h2 className={`${display} text-5xl leading-[0.9] sm:text-6xl`}>The ride</h2>
-          {t.overview && <div className="rb-prose mt-6 max-w-[65ch] text-lg text-[#1C2226]/85" dangerouslySetInnerHTML={{ __html: t.overview }} />}
+          {t.overview && <div className="rb-prose mt-6 max-w-[65ch] text-lg text-[#1C2226]/85" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: t.overview }} />}
           <dl className="mt-8 grid max-w-xl grid-cols-2 gap-x-6 gap-y-4 border-t border-[#1C2226]/15 pt-6 text-[15px]">
             {t.rideLevel && (
               <div>

@@ -112,7 +112,7 @@ export default function RouteExperience({ days, line, stops, name, slug }: { day
                       ) : null}
                     </ul>
                   )}
-                  {d.description && <div className="rb-prose mt-3 text-[15px] text-[#1C2226]/85 sm:mt-4 sm:text-[15.5px]" dangerouslySetInnerHTML={{ __html: d.description }} />}
+                  {d.description && <div className="rb-prose mt-3 text-[15px] text-[#1C2226]/85 sm:mt-4 sm:text-[15.5px]" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: d.description }} />}
                   {d.photos.length > 0 && (
                     <div className="mt-4 flex gap-2 overflow-x-auto [scrollbar-width:none]">
                       {d.photos.map((p, k) => (

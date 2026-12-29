@@ -28,6 +28,20 @@ const nextConfig: NextConfig = {
   async redirects() {
     return oldPosts.map((slug) => ({ source: `/${slug}`, destination: `/blog/${slug}`, permanent: true }));
   },
+  // /de, /fr and /es: a page is sent out translated, while Next's own requests (moving between pages,
+  // sending a form) go to the real page behind it
+  async rewrites() {
+    const source = "/:lang(de|fr|es)/:path*";
+    return {
+      beforeFiles: [
+        { source, has: [{ type: "header", key: "rsc" }], destination: "/:path*" },
+        { source, has: [{ type: "header", key: "next-action" }], destination: "/:path*" },
+        { source, destination: "/api/translated/:lang/:path*" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   turbopack: {
     rules: {
       "*.css": {

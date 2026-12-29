@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Suspense } from "react";
 import { ChevronRight } from "lucide-react";
 import { getAvailability } from "@/lib/tours/data";
 import Checker, { CheckerView } from "./Checker";
 import { onlineBooking } from "@/lib/payments/settings";
 import { SITE_URL as SITE } from "@/lib/site";
+import { languageLinks } from "@/lib/i18n/paths";
 
 const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const wrap = "mx-auto w-full max-w-[90rem] px-4 sm:px-8";
@@ -15,7 +16,7 @@ const description = "Pick a motorcycle tour and a date to see the seats left. If
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical: `${SITE}/availability` },
+  alternates: { canonical: `${SITE}/availability`, languages: languageLinks(SITE, "/availability") },
   openGraph: { type: "website", url: `${SITE}/availability`, title, description, siteName: "Royal Bikers" },
 };
 

@@ -1,11 +1,12 @@
 import Image from "@/components/Image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ChevronRight } from "lucide-react";
 import { getTourCards } from "@/lib/tours/data";
 import TourFinder, { TourList } from "./TourFinder";
 import { SITE_URL as SITE } from "@/lib/site";
+import { languageLinks } from "@/lib/i18n/paths";
 
 const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const wrap = "mx-auto w-full max-w-[90rem] px-4 sm:px-8";
@@ -15,7 +16,7 @@ const description = "Guided Royal Enfield tours with dates, prices and seats lef
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical: `${SITE}/tours` },
+  alternates: { canonical: `${SITE}/tours`, languages: languageLinks(SITE, "/tours") },
   openGraph: { type: "website", url: `${SITE}/tours`, title, description, siteName: "Royal Bikers" },
 };
 

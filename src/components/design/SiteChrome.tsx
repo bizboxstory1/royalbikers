@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { UserRound } from "lucide-react";
 import Image from "@/components/Image";
 import { withSamples } from "@/lib/tours/cards";

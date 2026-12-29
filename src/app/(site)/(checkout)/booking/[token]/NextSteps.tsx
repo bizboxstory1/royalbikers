@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { CalendarPlus, Check, Link2, ListChecks } from "lucide-react";
 
 const chip = "flex items-center gap-2 rounded-full border border-[#1C2226]/25 px-5 py-2.5 font-bold transition hover:border-[#1C2226] hover:bg-white";

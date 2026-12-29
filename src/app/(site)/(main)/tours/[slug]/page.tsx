@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import TourBody from "@/components/tour/TourBody";
 import { getPublishedTour, listPublishedSlugs } from "@/lib/tours/data";
 import { SITE_URL as SITE } from "@/lib/site";
+import { languageLinks } from "@/lib/i18n/paths";
 
 const wrap = "mx-auto w-full max-w-[90rem] px-4 sm:px-8";
 
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/tours/[slug]">): 
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: t.seo.canonical ? undefined : languageLinks(SITE, `/tours/${t.slug}`) },
     robots: t.seo.noindex ? { index: false, follow: true } : undefined,
     openGraph: { type: "website", url, title, description, siteName: "Royal Bikers", images: img ? [{ url: cld(img, "f_jpg,q_auto,c_fill,w_1200,h_630"), width: 1200, height: 630, alt: t.title }] : undefined },
     twitter: { card: "summary_large_image", title, description },

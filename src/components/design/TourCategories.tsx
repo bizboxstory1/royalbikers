@@ -1,7 +1,7 @@
 "use client";
 /* "Discover adventures that fit you": tours grouped by category, one look per home page option. */
 import Image from "@/components/Image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Mountain } from "lucide-react";
 import { categories, homeTours } from "@/app/design/home/content";

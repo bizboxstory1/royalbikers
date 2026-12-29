@@ -5,6 +5,7 @@ import PostBody from "@/components/blog/PostBody";
 import { getPostCards, getPublishedPost } from "@/lib/blog/data";
 import { metaDescription, metaTitle } from "@/lib/blog/schema";
 import { SITE_URL as SITE } from "@/lib/site";
+import { languageLinks } from "@/lib/i18n/paths";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     keywords: [...new Set([p.seo.focusKeyword, ...p.seo.keywords].filter(Boolean))],
     authors: [{ name: p.by.name }],
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: p.seo.canonical ? undefined : languageLinks(SITE, `/blog/${p.slug}`) },
     robots: p.seo.noindex ? { index: false, follow: true } : undefined,
     openGraph: {
       type: "article",

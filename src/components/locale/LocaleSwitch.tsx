@@ -1,13 +1,15 @@
 "use client";
 
 import Image from "@/components/Image";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
-import { LANGS } from "@/lib/i18n/languages";
+import { LANGS, type Lang } from "@/lib/i18n/languages";
+import { withLang } from "@/lib/i18n/paths";
 import { CURRENCY_NAME, SYMBOL } from "@/lib/money";
 import { CURRENCIES } from "@/lib/tours/schema";
 import { useCurrency, type Cur } from "./currency";
-import { setLang, useLang } from "./Locale";
+import { saveLang, useLang } from "./lang";
 
 const CUR_FLAG: Record<Cur, string> = { GBP: "gb", INR: "in", USD: "us", EUR: "eu" };
 
@@ -18,6 +20,13 @@ export default function LocaleSwitch({ trigger = "glass" }: { trigger?: "glass" 
   const [open, setOpen] = useState(false);
   const [cur, setCur] = useCurrency(CURRENCIES);
   const lang = useLang();
+  const router = useRouter();
+  const choose = (l: Lang) => {
+    saveLang(l);
+    const { pathname, search, hash } = window.location;
+    const to = withLang(l, pathname);
+    if (to !== pathname) router.push(to + search + hash, { scroll: false });
+  };
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const now = LANGS.find((l) => l.key === lang)!;
@@ -61,7 +70,7 @@ export default function LocaleSwitch({ trigger = "glass" }: { trigger?: "glass" 
           <p className="px-3 pb-1 pt-1 text-sm text-[#1C2226]/70">Language</p>
           <div role="radiogroup" aria-label="Language" translate="no" className="grid grid-cols-2 gap-1">
             {LANGS.map((l) => (
-              <button key={l.key} type="button" role="radio" aria-checked={l.key === lang} lang={l.key} onClick={() => setLang(l.key)} className={row(l.key === lang)}>
+              <button key={l.key} type="button" role="radio" aria-checked={l.key === lang} lang={l.key} onClick={() => choose(l.key)} className={row(l.key === lang)}>
                 <Flag code={l.flag} /> {l.name}
               </button>
             ))}
