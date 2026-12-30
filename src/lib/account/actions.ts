@@ -7,6 +7,7 @@ import { z } from "zod";
 import { connectDB } from "@/lib/db";
 import { emailReady, sendEmail } from "@/lib/email";
 import { shell } from "@/lib/enquiries/emails";
+import { familyCode } from "@/lib/tracking/data";
 import { Booking } from "@/models/Booking";
 import { SignIn } from "@/models/SignIn";
 import { remember } from "./customers";
@@ -89,8 +90,23 @@ export async function checkCode(input: string, typed: string): Promise<Answer> {
   }
 }
 
+type Found = { ok: true; href: string } | { ok: false; error: string };
+type Match = { token: string; status: string; departure: unknown };
+
 /** For guests: booking number and email together open the booking. */
-export async function findBooking(number: string, input: string): Promise<{ ok: true; href: string } | { ok: false; error: string }> {
+export async function findBooking(number: string, input: string): Promise<Found> {
+  return find(number, input, async (b) => ({ ok: true, href: `/booking/${b.token}` }));
+}
+
+/** The same two things open the live map of the tour. */
+export async function findTracking(number: string, input: string): Promise<Found> {
+  return find(number, input, async (b) => {
+    const code = b.status === "confirmed" ? await familyCode(String(b.departure)) : null;
+    return code ? { ok: true, href: `/track/${code}` } : { ok: false, error: "This booking isn't paid or has been cancelled, so it has no live map." };
+  });
+}
+
+async function find(number: string, input: string, open: (b: Match) => Promise<Found>): Promise<Found> {
   const parsed = emailSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: BAD_EMAIL };
   const email = parsed.data;
@@ -101,9 +117,9 @@ export async function findBooking(number: string, input: string): Promise<{ ok: 
     const [mine, theirs] = await Promise.all([SignIn.countDocuments({ kind: "find", sender, at: since(CODE_LIFE) }), SignIn.countDocuments({ kind: "find", email, at: since(CODE_LIFE) })]);
     if (mine >= 10 || theirs >= 10) return { ok: false, error: TOO_MANY };
     await SignIn.create({ kind: "find", email, sender });
-    const b = await Booking.findOne({ ref, email }).select("token").lean();
+    const b = await Booking.findOne({ ref, email }).select("token status departure").lean();
     if (!b) return { ok: false, error: "We can't find a booking with that number and email." };
-    return { ok: true, href: `/booking/${b.token}` };
+    return await open(b);
   } catch (err) {
     console.error("Booking lookup failed:", err);
     return { ok: false, error: DOWN };

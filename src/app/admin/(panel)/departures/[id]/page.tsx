@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import QRCode from "qrcode";
+import { SITE_URL } from "@/lib/site";
+import { adminTracking } from "@/lib/tracking/data";
+import { phoneSettings } from "@/lib/tracking/types";
 import { ArrowLeft, Mail, MessageCircle, Phone } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { cash } from "@/lib/bookings/schema";
@@ -9,6 +13,7 @@ import { adminDeparture, tourOptions } from "@/lib/departures/data";
 import { Badge, dates } from "../../bookings/bits";
 import DepartureForm from "../DepartureForm";
 import { PrintButton } from "../bits";
+import Tracking from "../Tracking";
 
 export const metadata: Metadata = { title: "Departure" };
 
@@ -17,6 +22,10 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
   const d = await adminDeparture((await params).id);
   if (!d) notFound();
   const nights = (await tourOptions()).find((t) => t.id === d.tourId)?.nights ?? 0;
+  const track = await adminTracking(d.id);
+  // the app reads its settings from this address; in a browser it opens the setup page
+  const setup = `${SITE_URL}/api/track?${phoneSettings(track.key)}`;
+  const qr = track.on ? await QRCode.toString(setup, { type: "svg", margin: 1 }) : "";
   const going = d.bookings.filter((b) => b.status === "confirmed");
   const others = d.bookings.filter((b) => b.status !== "confirmed");
   const facts = [["Seats", d.total], ["Website", d.online], ["Outside", d.offline], ["Left", d.left]] as const;
@@ -81,6 +90,11 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
         </div>
       )}
 
+      {d.status !== "cancelled" && (
+        <div className="mt-8 print:hidden">
+          <Tracking id={d.id} on={track.on} last={track.last} familyUrl={`${SITE_URL}/track/${track.code}`} qr={qr} setupLink={setup} localOnly={/\/\/(localhost|127\.)/.test(SITE_URL)} />
+        </div>
+      )}
       <div className="mt-8 print:hidden">
         <DepartureForm id={d.id} tourId={d.tourId} online={d.online} nights={nights} initial={{ startDate: d.start, endDate: d.end, totalSeats: d.total, bookedSeats: d.offline, status: d.status, note: d.note }} />
       </div>

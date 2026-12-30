@@ -516,6 +516,39 @@ Open chat options | Chat öffnen | Ouvrir le chat | Abrir el chat
 # x Pillion | # x Sozius | # x Passager | # x Pasajero
 # x Support vehicle | # x Begleitfahrzeug | # x Véhicule d'assistance | # x Vehículo de apoyo
 # x Single room | # x Einzelzimmer | # x Chambre individuelle | # x Habitación individual
+Find the bike | Motorrad zeigen | Trouver la moto | Ver la moto
+Near {} | In der Nähe von {} | Près de {} | Cerca de {}
+On the road | Unterwegs | En route | En camino
+Waiting for the first location | Wir warten auf den ersten Standort | En attente de la première position | Esperando la primera ubicación
+The ride starts on {n} | Die Tour startet am {n} | Le circuit commence le {n} | La ruta empieza el {n}
+Live tracking is off right now | Live-Tracking ist gerade aus | Le suivi en direct est désactivé pour le moment | El seguimiento está apagado ahora
+This ride has finished | Diese Tour ist beendet | Ce circuit est terminé | Esta ruta ha terminado
+The map will show the group as soon as the guide's phone sends its location. | Die Karte zeigt die Gruppe, sobald das Handy des Guides seinen Standort sendet. | La carte montrera le groupe dès que le téléphone du guide enverra sa position. | El mapa mostrará al grupo en cuanto el móvil del guía envíe su ubicación.
+Come back to this same page then. Until that day you can look at the route. | Öffne dann wieder diese Seite. Bis dahin kannst du dir die Strecke ansehen. | Revenez alors sur cette page. D'ici là, vous pouvez regarder l'itinéraire. | Vuelve entonces a esta página. Hasta ese día puedes ver la ruta.
+The team can switch it on during the tour. Message us if you need to reach the group. | Das Team kann es während der Tour einschalten. Schreib uns, wenn du die Gruppe erreichen musst. | L'équipe peut l'activer pendant le circuit. Écrivez-nous si vous devez joindre le groupe. | El equipo puede activarlo durante la ruta. Escríbenos si necesitas contactar con el grupo.
+Everybody is back. Thank you for riding along. | Alle sind zurück. Danke fürs Mitfahren. | Tout le monde est rentré. Merci d'avoir suivi la route. | Ya han vuelto todos. Gracias por acompañarnos.
+Updated just now | Gerade aktualisiert | Mis à jour à l'instant | Actualizado ahora mismo
+Updated # minutes ago | Vor # Minuten aktualisiert | Mis à jour il y a # minutes | Actualizado hace # minutos
+Updated 1 hour ago | Vor 1 Stunde aktualisiert | Mis à jour il y a 1 heure | Actualizado hace 1 hora
+Updated # hours ago | Vor # Stunden aktualisiert | Mis à jour il y a # heures | Actualizado hace # horas
+Updated 1 day ago | Vor 1 Tag aktualisiert | Mis à jour il y a 1 jour | Actualizado hace 1 día
+Updated # days ago | Vor # Tagen aktualisiert | Mis à jour il y a # jours | Actualizado hace # días
+The group may have stopped, or there is no phone signal on this part of the road. This is the last place we know. | Vielleicht macht die Gruppe Pause, oder es gibt hier kein Netz. Das ist der letzte bekannte Ort. | Le groupe s'est peut-être arrêté, ou il n'y a pas de réseau sur cette partie de la route. C'est le dernier endroit connu. | Puede que el grupo haya parado o que no haya cobertura en este tramo. Este es el último lugar conocido.
+We cannot reach the server. The page keeps trying by itself. | Der Server ist nicht erreichbar. Die Seite versucht es von selbst weiter. | Serveur injoignable. La page réessaie toute seule. | No podemos conectar con el servidor. La página lo sigue intentando sola.
+Distance today | Strecke heute | Distance du jour | Distancia de hoy
+Tonight | Übernachtung | Ce soir | Esta noche
+Latest day | Letzter Tag | Dernier jour | Último día
+Ridden before | Davor gefahren | Déjà parcouru | Recorrido antes
+Planned route | Geplante Strecke | Itinéraire prévu | Ruta prevista
+Share on WhatsApp | Per WhatsApp teilen | Partager sur WhatsApp | Compartir por WhatsApp
+Call the Royal Bikers team | Royal-Bikers-Team anrufen | Appeler l'équipe Royal Bikers | Llamar al equipo de Royal Bikers
+See the full plan of this tour | Den ganzen Tourplan ansehen | Voir le programme complet du circuit | Ver el plan completo de la ruta
+This is a sample. The bike on this map is not real. | Das ist ein Beispiel. Das Motorrad auf dieser Karte ist nicht echt. | Ceci est un exemple. La moto sur cette carte n'est pas réelle. | Esto es un ejemplo. La moto de este mapa no es real.
+The map did not load. Check your connection and open this page again. | Die Karte wurde nicht geladen. Prüfe deine Verbindung und öffne die Seite noch einmal. | La carte ne s'est pas chargée. Vérifiez votre connexion et rouvrez la page. | El mapa no se ha cargado. Revisa tu conexión y vuelve a abrir la página.
+Open the live map of your tour, then send its link to the people at home. They need no app and no login. | Öffne die Live-Karte deiner Tour und schick den Link nach Hause. Ohne App, ohne Login. | Ouvrez la carte en direct de votre circuit, puis envoyez le lien à vos proches. Sans appli ni compte. | Abre el mapa en directo de tu ruta y envía el enlace a los tuyos. Sin app ni registro.
+Open the live map | Live-Karte öffnen | Ouvrir la carte en direct | Abrir el mapa en directo
+Live map for your family | Live-Karte für deine Familie | Carte en direct pour vos proches | Mapa en directo para tu familia
+This booking isn't paid or has been cancelled, so it has no live map. | Diese Buchung ist nicht bezahlt oder storniert, darum gibt es keine Live-Karte. | Cette réservation n'est pas payée ou a été annulée, elle n'a donc pas de carte en direct. | Esta reserva no está pagada o se ha cancelado, así que no tiene mapa en directo.
 `;
 
 const COLUMN: Record<Foreign, number> = { de: 1, fr: 2, es: 3 };

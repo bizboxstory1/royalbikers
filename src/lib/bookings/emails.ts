@@ -2,6 +2,7 @@ import "server-only";
 import { emailReady, escapeHtml as e, sendEmail, teamEmails } from "@/lib/email";
 import { lines, shell, table } from "@/lib/enquiries/emails";
 import { SITE_URL } from "@/lib/site";
+import { familyCode } from "@/lib/tracking/data";
 import { gatewayName } from "@/lib/payments/types";
 import type { News } from "./core";
 import { cash } from "./schema";
@@ -23,14 +24,16 @@ export async function sendBookingEmails({ booking: b, amount, first }: News) {
   ];
   const mark = b.test ? "[Test] " : "";
   const link = `${SITE_URL}/booking/${b.token}`;
+  const code = await familyCode(String(b.departure)).catch(() => null);
+  const map = code ? `${SITE_URL}/track/${code}` : "";
   const hello = first ? "Your place is booked. Here is what we have:" : "Thank you, we have your payment.";
   const jobs = [
     sendEmail({
       to: [b.email],
       replyTo: teamEmails(),
       subject: `${mark}${first ? "You're booked" : "Payment received"}: ${b.tourName} (${b.ref})`,
-      html: shell(`<p style="margin:0">Hi ${e(b.name.split(/\s+/)[0])},</p><p>${hello}</p>${table(rows)}${button(link, left ? "See your booking or pay the rest" : "See your booking")}<p style="margin:20px 0 0">Keep this email: the button opens your own booking page. Questions? Just reply.</p><p style="margin:20px 0 0">Ride safe,<br>The Royal Bikers team</p>`),
-      text: `Hi ${b.name.split(/\s+/)[0]},\n\n${hello}\n\n${lines(rows)}\n\nYour booking: ${link}\n\nRide safe,\nThe Royal Bikers team`,
+      html: shell(`<p style="margin:0">Hi ${e(b.name.split(/\s+/)[0])},</p><p>${hello}</p>${table(rows)}${button(link, left ? "See your booking or pay the rest" : "See your booking")}${map ? `<p style="margin:20px 0 0"><b>For your family:</b> during the tour they can follow the group on a live map. Forward them this link: <a href="${e(map)}">${e(map)}</a></p>` : ""}<p style="margin:20px 0 0">Keep this email: the button opens your own booking page. Questions? Just reply.</p><p style="margin:20px 0 0">Ride safe,<br>The Royal Bikers team</p>`),
+      text: `Hi ${b.name.split(/\s+/)[0]},\n\n${hello}\n\n${lines(rows)}\n\nYour booking: ${link}\n\n${map ? `Live map for your family during the tour: ${map}\n\n` : ""}Ride safe,\nThe Royal Bikers team`,
     }),
   ];
   if (teamEmails().length) {

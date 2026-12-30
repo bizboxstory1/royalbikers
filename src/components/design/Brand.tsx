@@ -128,7 +128,7 @@ function PartnersGrid({ font }: { font: string }) {
 const company = ["Who we are", "Photos", "Videos", "Social initiatives", "Customise my tour", "Partner with us", "Blog"];
 const help = ["My bookings", "Dates and availability", "FAQs", "Track my tour", "Terms and conditions", "Cancellation policy", "Refund policy", "Privacy policy"];
 /** The pages that exist so far. The rest get theirs when they are built. */
-const LINKS: Record<string, string> = { Blog: "/blog", "Who we are": "/design/home#team", "Dates and availability": "/availability", "My bookings": "/account", "Track my tour": "/design/home#track" };
+const LINKS: Record<string, string> = { Blog: "/blog", "Who we are": "/design/home#team", "Dates and availability": "/availability", "My bookings": "/account", "Track my tour": "/track" };
 
 type FooterStyle = "band" | "slant" | "topo" | "wordmark";
 

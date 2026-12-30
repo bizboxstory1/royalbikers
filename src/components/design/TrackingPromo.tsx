@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "@/components/Link";
 import Image from "@/components/Image";
 import { useRef, type CSSProperties } from "react";
 import { Mountain, Phone, Share2 } from "lucide-react";
@@ -134,12 +135,12 @@ export default function TrackingPromo({
           </ol>
 
           <div className="mt-10 flex flex-wrap gap-3 font-bold">
-            <a href="#" className="rounded-full px-6 py-3.5 text-[#1C2226]" style={{ background: "#EF7F1A" }}>
+            <Link href="/track" className="rounded-full px-6 py-3.5 text-[#1C2226]" style={{ background: "#EF7F1A" }}>
               Track my tour
-            </a>
-            <a href="#" className="rounded-full border px-6 py-3.5" style={{ borderColor: t.ring }}>
+            </Link>
+            <Link href="/track/demo" className="rounded-full border px-6 py-3.5" style={{ borderColor: t.ring }}>
               See a sample map
-            </a>
+            </Link>
           </div>
         </div>
 

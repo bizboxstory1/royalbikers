@@ -10,8 +10,8 @@ const DepartureSchema = new Schema(
     onlineSeats: { type: Number, default: 0 }, // paid on the website; only bookings change this
     status: { type: String, enum: ["open", "guaranteed", "sold_out", "cancelled"], default: "open" },
     note: { type: String, default: "" },
-    // live tracking, used later
-    tracking: { enabled: { type: Boolean, default: false }, deviceId: String, code: String },
+    // live tracking: `deviceId` is the secret in the guide's phone, `code` the one in the family's link
+    tracking: { enabled: { type: Boolean, default: false }, since: Date, deviceId: String, code: String },
   },
   { timestamps: true },
 );

@@ -3,10 +3,12 @@
 import { updateTag } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
+import { newSecret } from "@/lib/tracking/data";
 import { departureSchema } from "@/lib/tours/schema";
 import { Booking } from "@/models/Booking";
 import { Departure } from "@/models/Departure";
 import { Tour } from "@/models/Tour";
+import { TrackPoint } from "@/models/TrackPoint";
 
 export type DepartureResult = { ok: boolean; error?: string; id?: string };
 const valid = (id: unknown): id is string => typeof id === "string" && /^[a-f0-9]{24}$/.test(id);
@@ -50,6 +52,27 @@ export async function deleteDeparture(id: string): Promise<DepartureResult> {
   await connectDB();
   if (await Booking.exists({ departure: id, status: "confirmed" })) return { ok: false, error: "This date has paid bookings. Set it to Cancelled instead, or cancel those bookings first." };
   const d = await Departure.findByIdAndDelete(id);
+  await TrackPoint.deleteMany({ departure: id });
   if (d) refreshTour((await Tour.findById(d.tour).select("slug").lean())?.slug);
+  return { ok: true };
+}
+
+/** Switches live tracking on or off. Only points sent while it is on are kept. */
+export async function setTracking(id: string, on: boolean): Promise<DepartureResult> {
+  await requireAdmin();
+  if (!valid(id)) return { ok: false, error: "Date not found." };
+  await connectDB();
+  const d = await Departure.findById(id).select("tracking").lean();
+  if (!d) return { ok: false, error: "This date has been deleted." };
+  await Departure.updateOne({ _id: id }, { $set: { "tracking.enabled": on === true, ...(on === true && { "tracking.since": new Date(), "tracking.deviceId": d.tracking?.deviceId || newSecret(18) }) } });
+  return { ok: true };
+}
+
+/** A new family link: the old one stops working for everybody who has it. */
+export async function newFamilyLink(id: string): Promise<DepartureResult> {
+  await requireAdmin();
+  if (!valid(id)) return { ok: false, error: "Date not found." };
+  await connectDB();
+  await Departure.updateOne({ _id: id }, { $set: { "tracking.code": newSecret(12) } });
   return { ok: true };
 }
