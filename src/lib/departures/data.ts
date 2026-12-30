@@ -59,3 +59,10 @@ export async function adminDeparture(id: string) {
     bookings: bookings.map((b) => ({ ...publicBooking(b), id: String(b._id), seats: b.seats, message: b.message, overbooked: b.overbooked })),
   };
 }
+
+/** Dates that can be tracked: running, coming up, or finished in the last three days. */
+export async function trackingDates() {
+  const tours = await tourOptions();
+  const docs = await Departure.find({ endDate: { $gte: new Date(+today() - 3 * 864e5) }, status: { $ne: "cancelled" } }).select("tour startDate endDate tracking.enabled").sort({ startDate: 1, _id: 1 }).lean();
+  return docs.map((d) => ({ id: String(d._id), tour: tours.find((t) => t.id === String(d.tour))?.name ?? "Deleted tour", start: iso(d.startDate), end: iso(d.endDate), on: Boolean(d.tracking?.enabled) }));
+}

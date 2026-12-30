@@ -4,6 +4,7 @@ import {
   FileText,
   Inbox,
   LayoutDashboard,
+  MapPinned,
   MessageSquareQuote,
   Settings,
   Ticket,
@@ -37,6 +38,7 @@ export const sections: AdminSection[] = [
     about: "Dates and seats for each tour.",
     plan: ["Start dates for every tour", "Total seats and seats booked", "Mark a date sold out", "Live tracking on or off"],
   },
+  { href: "/admin/tracking", label: "Live tracking", icon: MapPinned, about: "Links for the guide and for customers." },
   {
     href: "/admin/bookings",
     label: "Bookings",
