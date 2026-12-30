@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ChevronDown } from "lucide-react";
+import Link from "@/components/Link";
 import { OpenEnquiry } from "@/components/design/Floating";
 import { longDate, plain } from "@/lib/blog/schema";
 import { hasLanguages, languageLinks } from "@/lib/i18n/paths";
@@ -131,6 +132,11 @@ function Faqs({ page }: { page: Page }) {
           </section>
         ))}
         <OpenEnquiry className="rounded-full bg-[#1C2226] px-7 py-3.5 font-bold text-white hover:bg-black">Ask us a question</OpenEnquiry>
+        <nav aria-label="More help" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 font-bold underline underline-offset-4">
+          <Link href="/tours">See all tours</Link>
+          <Link href="/availability">Check a date</Link>
+          <Link href="/blog/royal-enfield-motorcycle-tours-india-from-uk">What a tour costs from the UK</Link>
+        </nav>
       </Layout>
     </>
   );

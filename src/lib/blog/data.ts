@@ -35,6 +35,7 @@ const card = (p: Post): PostCard => ({
   date: p.date,
   by: p.by.name,
   minutes: readMinutes(p.body),
+  tours: p.tours,
 });
 
 export async function getPostCards(): Promise<PostCard[]> {

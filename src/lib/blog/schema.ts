@@ -81,7 +81,7 @@ export type AuthorOption = { id: string } & Author;
 
 /** A post ready to show, with its author looked up. */
 export type Post = PostInput & { id: string; by: Author; updatedAt: string };
-export type PostCard = { id: string; slug: string; title: string; excerpt: string; image: string; alt: string; category: string; date: string; by: string; minutes: number };
+export type PostCard = { id: string; slug: string; title: string; excerpt: string; image: string; alt: string; category: string; date: string; by: string; minutes: number; tours: string[] };
 
 export const HOUSE_AUTHOR: Author = { name: "Royal Bikers", role: "", about: "Guided Royal Enfield motorcycle tours in India, Nepal and Bhutan since 2013.", photo: "", person: false };
 

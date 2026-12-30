@@ -333,6 +333,11 @@ What it costs, when to go, and what the roads are really like. Written for rider
 Newer posts | Neuere Beiträge | Articles plus récents | Entradas más recientes
 Older posts | Ältere Beiträge | Articles plus anciens | Entradas anteriores
 Blog pages | Blog-Seiten | Pages du blog | Páginas del blog
+Read before you ride | Vor der Tour lesen | À lire avant de partir | Lee esto antes de salir
+See all FAQs | Alle häufigen Fragen | Voir toutes les questions | Ver todas las preguntas
+More help | Weitere Hilfe | Plus d'aide | Más ayuda
+Check a date | Termin prüfen | Vérifier une date | Comprobar una fecha
+What a tour costs from the UK | Was eine Tour ab Großbritannien kostet | Le prix d'un circuit depuis le Royaume-Uni | Cuánto cuesta una ruta desde el Reino Unido
 All posts | Alle Beiträge | Tous les articles | Todas las entradas
 min read | Min. Lesezeit | min de lecture | min de lectura
 Keep reading | Weiterlesen | À lire ensuite | Sigue leyendo

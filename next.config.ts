@@ -24,6 +24,8 @@ const oldPages = {
   "who-we-are": "about",
   events: "about",
   "get-in-touch": "contact",
+  "customise-my-tours": "contact",
+  "customise-my-tour": "contact",
 };
 
 const nextConfig: NextConfig = {
@@ -35,6 +37,13 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 828, 1200, 1920, 2560],
     minimumCacheTTL: 2678400, // 31 days
     // Cloudinary photos use their own loader (src/components/Image.tsx), so no remotePatterns
+  },
+  // Until the real domain is connected this is a test copy of royalbikers.com. Google must not list
+  // both, so the copy asks to be left out. It stops by itself once the address is no longer vercel.app.
+  async headers() {
+    const set = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+    const site = set && !/localhost|127\./.test(set) ? set : (process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "");
+    return process.env.VERCEL && /\.vercel\.app\/?$/.test(site) ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }] : [];
   },
   async redirects() {
     return oldPosts.map((slug) => ({ source: `/${slug}`, destination: `/blog/${slug}`, permanent: true })).concat(

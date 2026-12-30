@@ -14,9 +14,14 @@ export function businessLd(site: string, contact: Contact) {
     logo: `${site}/brand/logo.png`,
     image: `${site}/brand/logo.png`,
     foundingDate: business.founded,
+    founder: business.founders.map((name) => ({ "@type": "Person", name })),
+    areaServed: ["India", "Nepal", "Bhutan"].map((name) => ({ "@type": "Country", name })),
     email: contact.email,
     telephone: contact.ukPhone || contact.indiaPhone || contact.whatsapp,
-    address: { "@type": "PostalAddress", streetAddress: contact.ukStreet, addressLocality: contact.ukCity, postalCode: contact.ukPostcode, addressCountry: "GB" },
+    address: [
+      { "@type": "PostalAddress", streetAddress: contact.ukStreet, addressLocality: contact.ukCity, postalCode: contact.ukPostcode, addressCountry: "GB" },
+      ...(contact.indiaAddress ? [{ "@type": "PostalAddress", streetAddress: contact.indiaAddress, addressCountry: "IN" }] : []),
+    ],
     contactPoint: [[contact.ukPhone, "GB"], [contact.indiaPhone, "IN"]].filter(([n]) => n).map(([telephone, areaServed]) => ({ "@type": "ContactPoint", telephone, contactType: "customer service", areaServed })),
     sameAs: [contact.instagram, contact.facebook, contact.youtube, contact.tripadvisor].filter(Boolean),
   };

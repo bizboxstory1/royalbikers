@@ -1,3 +1,7 @@
+import { businessLd } from "@/lib/blog/jsonld";
+import { getContact } from "@/lib/contact/data";
+import { languageLinks } from "@/lib/i18n/paths";
+import { SITE_URL as SITE } from "@/lib/site";
 import HeroVideo from "@/components/design/HeroVideo";
 import Image from "@/components/Image";
 import type { Metadata } from "next";
@@ -16,7 +20,14 @@ import { getTeam, getTestimonials } from "@/lib/people/data";
 import { getTourCards } from "@/lib/tours/data";
 import { withSamples } from "@/lib/tours/cards";
 
-export const metadata: Metadata = { title: "Home page | Royal Bikers" };
+const title = "Royal Enfield Motorcycle Tours in India, Nepal and Bhutan | Royal Bikers";
+const description = "Guided Royal Enfield tours through Ladakh, Spiti, Rajasthan, Kerala, Nepal and Bhutan since 2013. See dates, prices and seats left, with a team in the UK and India.";
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  alternates: { canonical: `${SITE}/design/home`, languages: languageLinks(SITE, "/design/home") },
+  openGraph: { type: "website", url: `${SITE}/design/home`, title, description, siteName: "Royal Bikers" },
+};
 
 
 const c = {
@@ -31,12 +42,14 @@ const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const wrap = "mx-auto max-w-[90rem] px-4 sm:px-8";
 
 export default async function HomePreview() {
-  const [cards, team, quotes, allPosts] = await Promise.all([getTourCards(), getTeam(), getTestimonials(), getPostCards()]);
+  const [cards, team, quotes, allPosts, contact] = await Promise.all([getTourCards(), getTeam(), getTestimonials(), getPostCards(), getContact()]);
+  const jsonLd = { "@context": "https://schema.org", "@graph": [businessLd(SITE, contact), { "@type": "WebSite", "@id": `${SITE}/#website`, url: SITE, name: "Royal Bikers", publisher: { "@id": `${SITE}/#business` } }] };
   const posts = allPosts.slice(0, 3);
   const tours = withSamples(cards.tours);
   const pending = tours.filter((t) => !t.href);
   return (
     <div className="min-h-screen" style={{ background: c.stone, color: c.graphite }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <style>{`
         @keyframes rb-in { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
         @keyframes rb-pulse { 0%,100% { transform: scale(1); opacity: .6 } 50% { transform: scale(1.6); opacity: 0 } }

@@ -5,6 +5,7 @@ import { RePartnerBadge } from "@/components/design/Brand";
 import RouteExperience from "@/components/tour/RouteExperience";
 import { BookingBar, CurrencySwitch, Dates, Depth, EnquireButton, Gallery, PriceFrom, PriceTable, type Cur } from "@/components/tour/TourClient";
 import { listCategoriesCached, listPublishedTours, type TourRecord } from "@/lib/tours/data";
+import { getPostCards } from "@/lib/blog/data";
 import { getTestimonials } from "@/lib/people/data";
 import RiderPhoto from "@/components/design/RiderPhoto";
 import { CURRENCIES, DESTINATIONS } from "@/lib/tours/schema";
@@ -21,12 +22,15 @@ const strip = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " 
 
 /** The whole tour page for one tour. Used by the public page and by the admin preview. */
 export default async function TourBody({ t }: { t: TourRecord }) {
-  const [all, cats, said, online] = await Promise.all([
+  const [all, cats, said, online, posts] = await Promise.all([
     listPublishedTours().catch(() => []),
     listCategoriesCached().catch(() => []),
     getTestimonials().catch(() => []),
     onlineBooking().catch(() => false),
+    getPostCards().catch(() => []),
   ]);
+  // guides that name this tour first, then the ones about planning any ride
+  const guides = [...posts.filter((p) => p.tours.includes(t.slug)), ...posts.filter((p) => !p.tours.includes(t.slug) && p.category === "Planning")].slice(0, 3);
   const quotes = said.filter((q) => q.tour === t.id);
 
   const available = CURRENCIES.filter((c) => t.prices.rider[c] != null) as Cur[];
@@ -66,7 +70,7 @@ export default async function TourBody({ t }: { t: TourRecord }) {
       url: `${SITE}/tours/${t.slug}`,
       image: photos.slice(0, 5).map((p) => cld(p.url, "f_jpg,q_auto,w_1200")),
       touristType: "Motorcycle touring",
-      provider: { "@type": "TravelAgency", name: "Royal Bikers", url: SITE },
+      provider: { "@type": "TravelAgency", "@id": `${SITE}/#business`, name: "Royal Bikers", url: SITE },
       itinerary: { "@type": "ItemList", numberOfItems: t.itinerary.length, itemListElement: t.itinerary.map((d, i) => ({ "@type": "ListItem", position: i + 1, name: `Day ${i + 1}: ${d.title}`, description: strip(d.description).slice(0, 300) })) },
       offers: available.length
         ? deps.slice(0, 10).map((d) => ({
@@ -314,6 +318,28 @@ export default async function TourBody({ t }: { t: TourRecord }) {
               </details>
             ))}
           </div>
+        </section>
+      )}
+
+      {/* ================= GUIDES ================= */}
+      {guides.length > 0 && (
+        <section className={`${wrap} pb-16 sm:pb-24`}>
+          <h2 className={`${display} mb-6 text-5xl leading-[0.9] sm:text-6xl`}>Read before you ride</h2>
+          <ul className="divide-y divide-[#1C2226]/15 border-y border-[#1C2226]/15">
+            {guides.map((p) => (
+              <li key={p.id}>
+                <Link href={`/blog/${p.slug}`} className="group flex items-center gap-4 py-4 sm:gap-6">
+                  <span className="block h-16 w-24 shrink-0 overflow-hidden rounded-xl bg-[#1C2226]/10 sm:h-20 sm:w-32">{p.image && <Image src={p.image} width={320} height={200} sizes="128px" alt="" className="size-full object-cover" />}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-bold leading-snug group-hover:text-[#7B1E2A] sm:text-xl">{p.title}</span>
+                    <span className="mt-1 block text-sm text-[#1C2226]/70">{p.minutes} min read</span>
+                  </span>
+                  <ChevronRight className="size-5 shrink-0 text-[#1C2226]/50" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/faqs" className="mt-5 inline-block font-bold underline underline-offset-4">See all FAQs</Link>
         </section>
       )}
 
