@@ -1,5 +1,5 @@
 import "server-only";
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomInt } from "node:crypto";
 import { connectDB } from "@/lib/db";
 import { daySegments, km, thin, type Pt, type Stop } from "@/lib/map/route";
 import { adminGetTour, listPublishedTours, type TourRecord } from "@/lib/tours/data";
@@ -11,7 +11,8 @@ const DAY = 864e5;
 const INDIA = 5.5 * 36e5; // days change at midnight in India
 const indiaDay = (t: number) => Math.floor((t + INDIA) / DAY);
 const iso = (d: Date) => new Date(d).toISOString().slice(0, 10);
-export const newSecret = (bytes: number) => randomBytes(bytes).toString("base64url");
+/** Letters and numbers only: a link ending in "_" or "-" can break in a chat app. */
+export const newSecret = (bytes: number) => randomBytes(bytes).toString("base64url").replace(/[-_]/g, () => String.fromCharCode(97 + randomInt(26)));
 
 /** The secret part of the family's link. Made the first time somebody needs it. */
 export async function familyCode(departure: string): Promise<string | null> {
