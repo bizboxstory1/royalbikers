@@ -1,6 +1,7 @@
 import {
   BookOpen,
   CalendarDays,
+  FileText,
   Inbox,
   LayoutDashboard,
   MessageSquareQuote,
@@ -72,6 +73,7 @@ export const sections: AdminSection[] = [
     about: "People shown in the team section.",
     plan: ["Name, role, photo and short bio", "Order on the page"],
   },
+  { href: "/admin/pages", label: "Pages", icon: FileText, about: "FAQs, terms, refund and privacy pages." },
   {
     href: "/admin/settings",
     label: "Settings",

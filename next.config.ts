@@ -15,6 +15,14 @@ const oldPosts = [
   "best-motorcycle-tours-in-india-for-uk-riders-over-45",
 ];
 
+// old legal pages, now part of another page
+const oldPages = {
+  "terms-conditions-ride": "terms-conditions",
+  "terms-of-service": "terms-conditions",
+  "agreement-between-user-royal-bikers": "terms-conditions",
+  refund_returns: "refund-policy",
+};
+
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
@@ -26,7 +34,9 @@ const nextConfig: NextConfig = {
     // Cloudinary photos use their own loader (src/components/Image.tsx), so no remotePatterns
   },
   async redirects() {
-    return oldPosts.map((slug) => ({ source: `/${slug}`, destination: `/blog/${slug}`, permanent: true }));
+    return oldPosts.map((slug) => ({ source: `/${slug}`, destination: `/blog/${slug}`, permanent: true })).concat(
+      Object.entries(oldPages).map(([from, to]) => ({ source: `/${from}`, destination: `/${to}`, permanent: true })),
+    );
   },
   // /de, /fr and /es: a page is sent out translated, while Next's own requests (moving between pages,
   // sending a form) go to the real page behind it

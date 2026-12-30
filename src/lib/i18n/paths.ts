@@ -3,7 +3,7 @@ import { isLang, LANGS, type Lang } from "./languages";
 /* English lives at the plain address, the others under /de, /fr and /es. */
 
 /** Public pages that exist in every language. Booking and account pages have one address. */
-const PAGES = /^\/(tours|blog|availability|design\/(home|a|b|c))(\/|$)/;
+const PAGES = /^\/(tours|blog|availability|faqs|design\/(home|a|b|c))(\/|$)/;
 export const hasLanguages = (path: string) => PAGES.test(path);
 
 /** "/de/tours" → de and "/tours". No language in the address gives null. */

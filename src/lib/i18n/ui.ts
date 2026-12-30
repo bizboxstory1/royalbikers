@@ -178,7 +178,10 @@ Custom tour | Individuelle Tour | Sur mesure | Ruta a medida
 Partner with us | Partner werden | Devenir partenaire | Colabora con nosotros
 Dates and availability | Termine und Verfügbarkeit | Dates et disponibilités | Fechas y disponibilidad
 Terms and conditions | AGB | Conditions générales | Términos y condiciones
-Cancellation policy | Stornobedingungen | Conditions d'annulation | Política de cancelación
+Payment policy | Zahlungsbedingungen | Conditions de paiement | Condiciones de pago
+Ask us a question | Stell uns eine Frage | Posez-nous une question | Haznos una pregunta
+Topics | Themen | Thèmes | Temas
+By paying, you accept these: | Mit der Zahlung akzeptierst du: | En payant, vous acceptez : | Al pagar, aceptas:
 Refund policy | Erstattungen | Remboursements | Política de reembolso
 Privacy policy | Datenschutz | Confidentialité | Política de privacidad
 Get in touch | Kontakt | Nous contacter | Contacto

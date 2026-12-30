@@ -169,6 +169,12 @@ export default function BookForm({ ride, gateways, riders, me }: { ride: Bookabl
             {busy ? <Loader2 className="size-5 animate-spin" /> : <Lock className="size-5" />} {busy ? "Opening payment" : `Pay ${cash(due, cur)}`}
           </button>
           <p className="mt-3 text-center text-[15px] text-white/75">Your card details go straight to the payment company. We never see them.</p>
+          <p className="mt-3 text-center text-[15px] text-white/75">
+            <span>By paying, you accept these:</span>{" "}
+            <a href="/terms-conditions" target="_blank" className="font-semibold text-white underline underline-offset-4">Terms and conditions</a>
+            <span>, </span>
+            <a href="/refund-policy" target="_blank" className="font-semibold text-white underline underline-offset-4">Refund policy</a>
+          </p>
         </div>
       </aside>
     </form>

@@ -5,6 +5,7 @@ import { getContact } from "@/lib/contact/data";
 import { telLink, ukAddress, waLink, type Contact } from "@/lib/contact/schema";
 import { FloatingActions, OpenEnquiry, WhatsAppIcon } from "./Floating";
 import { partners } from "@/app/design/home/content";
+import { PAGES } from "@/lib/pages/schema";
 import { sampleCards } from "@/lib/tours/cards";
 import TourLink from "./TourLink";
 
@@ -126,9 +127,9 @@ function PartnersGrid({ font }: { font: string }) {
 
 /* ---------------- Footer ---------------- */
 const company = ["Who we are", "Photos", "Videos", "Social initiatives", "Customise my tour", "Partner with us", "Blog"];
-const help = ["My bookings", "Dates and availability", "FAQs", "Track my tour", "Terms and conditions", "Cancellation policy", "Refund policy", "Privacy policy"];
+const help = ["My bookings", "Dates and availability", "FAQs", "Track my tour", "Terms and conditions", "Refund policy", "Payment policy", "Privacy policy"];
 /** The pages that exist so far. The rest get theirs when they are built. */
-const LINKS: Record<string, string> = { Blog: "/blog", "Who we are": "/design/home#team", "Dates and availability": "/availability", "My bookings": "/account", "Track my tour": "/track" };
+const LINKS: Record<string, string> = { Blog: "/blog", "Who we are": "/design/home#team", "Dates and availability": "/availability", "My bookings": "/account", "Track my tour": "/track", ...Object.fromEntries(PAGES.map((p) => [p.name, `/${p.slug}`])) };
 
 type FooterStyle = "band" | "slant" | "topo" | "wordmark";
 
