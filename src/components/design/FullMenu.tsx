@@ -32,9 +32,9 @@ const items = (phone: string, motoIcon?: string): { label: string; note: string;
   { label: "Availability", href: "/availability", note: "Pick a tour and a date", icon: <CalendarCheck className="size-6 sm:size-9" strokeWidth={1.5} /> },
   { label: "Track my tour", href: "/track", note: "Follow the group live", icon: <MapPinned className="size-6 sm:size-9" strokeWidth={1.5} /> },
   { label: "My bookings", href: "/account", note: "Your tours and payments", icon: <UserRound className="size-6 sm:size-9" strokeWidth={1.5} /> },
-  { label: "About us", href: "/design/home#team", note: "Riding since 2013", icon: <Mountain className="size-6 sm:size-9" strokeWidth={1.5} /> },
+  { label: "About us", href: "/about", note: "Riding since 2013", icon: <Mountain className="size-6 sm:size-9" strokeWidth={1.5} /> },
   { label: "Blog", href: "/blog", note: "Stories from the road", icon: <BookOpen className="size-6 sm:size-9" strokeWidth={1.5} /> },
-  { label: "Contact", href: `tel:${phone.replace(/[^\d+]/g, "")}`, note: phone, icon: <Phone className="size-6 sm:size-9" strokeWidth={1.5} /> },
+  { label: "Contact", href: "/contact", note: phone, icon: <Phone className="size-6 sm:size-9" strokeWidth={1.5} /> },
 ];
 
 export default function FullMenu({

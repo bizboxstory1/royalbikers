@@ -178,6 +178,21 @@ Custom tour | Individuelle Tour | Sur mesure | Ruta a medida
 Partner with us | Partner werden | Devenir partenaire | Colabora con nosotros
 Dates and availability | Termine und Verfügbarkeit | Dates et disponibilités | Fechas y disponibilidad
 Terms and conditions | AGB | Conditions générales | Términos y condiciones
+Contact us | Kontakt | Nous contacter | Contacto
+Talk to the team | Sprich mit dem Team | Parlez à l’équipe | Habla con el equipo
+Ask about a tour, a date, your bike or a ride of your own. Write to us here, or call the office closest to you. | Frag uns nach einer Tour, einem Termin, deinem Motorrad oder einer eigenen Reise. Schreib uns hier oder ruf das nächste Büro an. | Une question sur un circuit, une date, votre moto ou un voyage sur mesure ? Écrivez-nous ici ou appelez le bureau le plus proche. | Pregunta por una ruta, una fecha, tu moto o un viaje a medida. Escríbenos aquí o llama a la oficina más cercana.
+Send us a message | Schreib uns eine Nachricht | Envoyez-nous un message | Envíanos un mensaje
+Send another message | Weitere Nachricht senden | Envoyer un autre message | Enviar otro mensaje
+Email us | E-Mail schreiben | Écrivez-nous par e-mail | Escríbenos un correo
+Local time | Ortszeit | Heure locale | Hora local
+Open in Google Maps | In Google Maps öffnen | Ouvrir dans Google Maps | Abrir en Google Maps
+Your question may already have an answer. | Vielleicht ist deine Frage schon beantwortet. | Votre question a peut-être déjà sa réponse. | Puede que tu pregunta ya tenga respuesta.
+Read the FAQs | FAQs lesen | Lire la FAQ | Leer las preguntas frecuentes
+riders so far | Fahrer bisher | motards à ce jour | motoristas hasta hoy
+places visited | besuchte Orte | lieux visités | lugares visitados
+What we have done beyond the tours | Was wir neben den Touren getan haben | Nos actions au-delà des circuits | Lo que hemos hecho más allá de las rutas
+The villages and schools on our routes are part of the ride. These are the projects we have worked on. | Die Dörfer und Schulen an unseren Strecken gehören zur Reise. An diesen Projekten haben wir mitgewirkt. | Les villages et les écoles sur nos routes font partie du voyage. Voici les projets auxquels nous avons participé. | Los pueblos y escuelas de nuestras rutas son parte del viaje. Estos son los proyectos en los que hemos trabajado.
+Routes across India, Nepal and Bhutan, each with its own dates. | Strecken durch Indien, Nepal und Bhutan, jede mit eigenen Terminen. | Des itinéraires en Inde, au Népal et au Bhoutan, chacun avec ses dates. | Rutas por India, Nepal y Bután, cada una con sus fechas.
 Payment policy | Zahlungsbedingungen | Conditions de paiement | Condiciones de pago
 Ask us a question | Stell uns eine Frage | Posez-nous une question | Haznos una pregunta
 Topics | Themen | Thèmes | Temas

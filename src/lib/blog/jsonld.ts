@@ -2,6 +2,26 @@ import { business } from "@/lib/business";
 import type { Contact } from "@/lib/contact/schema";
 import { metaDescription, parseCustomSchema, wordCount, type Author, type PostInput } from "./schema";
 
+/** The company as Google should see it. */
+export function businessLd(site: string, contact: Contact) {
+  return {
+    "@type": "TravelAgency",
+    "@id": `${site}/#business`,
+    name: business.name,
+    legalName: business.legalName,
+    description: business.description,
+    url: site,
+    logo: `${site}/brand/logo.png`,
+    image: `${site}/brand/logo.png`,
+    foundingDate: business.founded,
+    email: contact.email,
+    telephone: contact.ukPhone || contact.indiaPhone || contact.whatsapp,
+    address: { "@type": "PostalAddress", streetAddress: contact.ukStreet, addressLocality: contact.ukCity, postalCode: contact.ukPostcode, addressCountry: "GB" },
+    contactPoint: [[contact.ukPhone, "GB"], [contact.indiaPhone, "IN"]].filter(([n]) => n).map(([telephone, areaServed]) => ({ "@type": "ContactPoint", telephone, contactType: "customer service", areaServed })),
+    sameAs: [contact.instagram, contact.facebook, contact.youtube, contact.tripadvisor].filter(Boolean),
+  };
+}
+
 /** Everything Google reads about a post. Used on the page and for the preview in the editor. */
 export function postJsonLd(p: PostInput, by: Author, site: string, contact: Contact, updatedAt?: string): object[] {
   const url = p.seo.canonical || `${site}/blog/${p.slug}`;
@@ -41,22 +61,7 @@ export function postJsonLd(p: PostInput, by: Author, site: string, contact: Cont
   if (p.schema.faq && faqs.length)
     out.push({ "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
   if (p.schema.business)
-    out.push({
-      "@type": "TravelAgency",
-      ...org,
-      name: business.name,
-      legalName: business.legalName,
-      description: business.description,
-      url: site,
-      logo: `${site}/brand/logo.png`,
-      image: `${site}/brand/logo.png`,
-      foundingDate: business.founded,
-      email: contact.email,
-      telephone: contact.ukPhone || contact.indiaPhone || contact.whatsapp,
-      address: { "@type": "PostalAddress", streetAddress: contact.ukStreet, addressLocality: contact.ukCity, postalCode: contact.ukPostcode, addressCountry: "GB" },
-      contactPoint: [[contact.ukPhone, "GB"], [contact.indiaPhone, "IN"]].filter(([n]) => n).map(([telephone, areaServed]) => ({ "@type": "ContactPoint", telephone, contactType: "customer service", areaServed })),
-      sameAs: [contact.instagram, contact.facebook, contact.youtube, contact.tripadvisor].filter(Boolean),
-    });
+    out.push(businessLd(site, contact));
 
   const blocks: object[] = out.length ? [{ "@context": "https://schema.org", "@graph": out }] : [];
   for (const c of parseCustomSchema(p.schema.custom) ?? []) blocks.push({ "@context": "https://schema.org", ...c });

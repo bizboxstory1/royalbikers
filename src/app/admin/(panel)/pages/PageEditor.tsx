@@ -4,12 +4,12 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowLeft, ArrowUp, Check, ExternalLink, Loader2, Plus, Trash2 } from "lucide-react";
-import type { PageInput } from "@/lib/pages/schema";
+import type { PageInput, PageKind } from "@/lib/pages/schema";
 import BodyEditor from "../blog/BodyEditor";
 import { Area, Card, Text, inputCls } from "../tours/editor/fields";
 import { savePage } from "./actions";
 
-export default function PageEditor({ slug, faqs, initial }: { slug: string; faqs: boolean; initial: PageInput }) {
+export default function PageEditor({ slug, kind, initial }: { slug: string; kind: PageKind; initial: PageInput }) {
   const router = useRouter();
   const [d, setD] = useState(initial);
   const [saved, setSaved] = useState(initial);
@@ -129,15 +129,20 @@ export default function PageEditor({ slug, faqs, initial }: { slug: string; faqs
             <Area label="Short introduction" value={d.intro} onChange={(intro) => set({ intro })} rows={2} max={500} error={fields.intro} />
           </div>
         </Card>
-        {faqs ? (
+        {kind === "faqs" ? (
           <Card title="Questions" hint="Questions with the same topic are shown together.">
-            <Questions value={d.faqs} onChange={(v) => set({ faqs: v })} fields={fields} />
+            <Questions words={QUESTION} value={d.faqs} onChange={(v) => set({ faqs: v })} fields={fields} />
           </Card>
         ) : (
           <div>
             <BodyEditor key={round} value={d.body} onChange={(body) => set({ body })} />
             {fields.body && <p className="mt-2 text-sm font-medium text-[#B42318]">{fields.body}</p>}
           </div>
+        )}
+        {kind === "about" && (
+          <Card title="Milestones" hint="Shown on the page in this order. The team comes from the Team tab.">
+            <Questions words={MILESTONE} value={d.faqs} onChange={(v) => set({ faqs: v })} fields={fields} />
+          </Card>
         )}
         <Card title="Google" hint="Optional. Without these, the title and introduction are used.">
           <div className="grid grid-cols-1 gap-5">
@@ -151,7 +156,11 @@ export default function PageEditor({ slug, faqs, initial }: { slug: string; faqs
   );
 }
 
-function Questions({ value, onChange, fields }: { value: PageInput["faqs"]; onChange: (v: PageInput["faqs"]) => void; fields: Record<string, string> }) {
+type Words = { group: string; q: string; a: string; one: string };
+const QUESTION: Words = { group: "Topic", q: "Question", a: "Answer", one: "question" };
+const MILESTONE: Words = { group: "Date, such as June 2017", q: "What happened", a: "A few words about it", one: "milestone" };
+
+function Questions({ words, value, onChange, fields }: { words: Words; value: PageInput["faqs"]; onChange: (v: PageInput["faqs"]) => void; fields: Record<string, string> }) {
   const edit = (i: number, p: Partial<PageInput["faqs"][number]>) => onChange(value.map((x, k) => (k === i ? { ...x, ...p } : x)));
   const move = (i: number, by: number) => {
     const next = [...value];
@@ -169,20 +178,20 @@ function Questions({ value, onChange, fields }: { value: PageInput["faqs"]; onCh
       {value.map((f, i) => (
         <div key={i} className="grid grid-cols-1 gap-2 rounded-2xl border border-[#1C2226]/10 p-3 sm:p-4">
           <div className="flex items-center gap-1">
-            <input list="faq-topics" value={f.group} onChange={(e) => edit(i, { group: e.target.value })} placeholder="Topic" aria-label={`Topic of question ${i + 1}`} className={`${inputCls} max-w-64 py-2 text-sm`} />
+            <input list="faq-topics" value={f.group} onChange={(e) => edit(i, { group: e.target.value })} placeholder={words.group} aria-label={`${words.group} (${i + 1})`} className={`${inputCls} max-w-64 py-2 text-sm`} />
             <span className="ml-auto flex">
               <button type="button" disabled={i === 0} onClick={() => move(i, -1)} aria-label="Move up" className={icon}><ArrowUp className="size-4" /></button>
               <button type="button" disabled={i === value.length - 1} onClick={() => move(i, 1)} aria-label="Move down" className={icon}><ArrowDown className="size-4" /></button>
-              <button type="button" onClick={() => onChange(value.filter((_, k) => k !== i))} aria-label="Delete question" className="rounded-lg p-2.5 text-[#B42318] hover:bg-[#B42318]/10"><Trash2 className="size-4" /></button>
+              <button type="button" onClick={() => onChange(value.filter((_, k) => k !== i))} aria-label={`Delete ${words.one}`} className="rounded-lg p-2.5 text-[#B42318] hover:bg-[#B42318]/10"><Trash2 className="size-4" /></button>
             </span>
           </div>
-          <textarea rows={1} value={f.q} onChange={(e) => edit(i, { q: e.target.value.replace(/\n/g, " ") })} placeholder="Question" aria-label={`Question ${i + 1}`} className={`${inputCls} field-sizing-content resize-none font-semibold`} />
-          <textarea rows={2} value={f.a} onChange={(e) => edit(i, { a: e.target.value })} placeholder="Answer" aria-label={`Answer ${i + 1}`} className={`${inputCls} field-sizing-content`} />
+          <textarea rows={1} value={f.q} onChange={(e) => edit(i, { q: e.target.value.replace(/\n/g, " ") })} placeholder={words.q} aria-label={`${words.q} (${i + 1})`} className={`${inputCls} field-sizing-content resize-none font-semibold`} />
+          <textarea rows={2} value={f.a} onChange={(e) => edit(i, { a: e.target.value })} placeholder={words.a} aria-label={`${words.a} (${i + 1})`} className={`${inputCls} field-sizing-content`} />
           {(fields[`faqs.${i}.q`] || fields[`faqs.${i}.a`]) && <p className="text-sm font-medium text-[#B42318]">{fields[`faqs.${i}.q`] ?? fields[`faqs.${i}.a`]}</p>}
         </div>
       ))}
-      <button type="button" onClick={() => onChange([...value, { group: value.at(-1)?.group ?? "", q: "", a: "" }])} className="flex items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#1C2226]/20 py-4 text-sm font-semibold hover:border-[#1C2226]/45">
-        <Plus className="size-4" /> Add a question
+      <button type="button" onClick={() => onChange([...value, { group: words === QUESTION ? (value.at(-1)?.group ?? "") : "", q: "", a: "" }])} className="flex items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#1C2226]/20 py-4 text-sm font-semibold hover:border-[#1C2226]/45">
+        <Plus className="size-4" /> Add a {words.one}
       </button>
     </div>
   );

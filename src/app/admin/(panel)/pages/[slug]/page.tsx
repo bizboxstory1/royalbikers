@@ -13,7 +13,7 @@ async function Editor({ params }: { params: Promise<{ slug: string }> }) {
   await requireAdmin();
   if (!info) notFound();
   const initial = pageSchema.parse((await readInfoPage(info.slug)) ?? { title: info.name });
-  return <PageEditor key={info.slug} slug={info.slug} faqs={info.kind === "faqs"} initial={initial} />;
+  return <PageEditor key={info.slug} slug={info.slug} kind={info.kind} initial={initial} />;
 }
 
 export default function Page({ params }: { params: Promise<{ slug: string }> }) {

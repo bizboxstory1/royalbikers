@@ -15,12 +15,15 @@ const oldPosts = [
   "best-motorcycle-tours-in-india-for-uk-riders-over-45",
 ];
 
-// old legal pages, now part of another page
+// old pages that moved or became part of another page
 const oldPages = {
   "terms-conditions-ride": "terms-conditions",
   "terms-of-service": "terms-conditions",
   "agreement-between-user-royal-bikers": "terms-conditions",
   refund_returns: "refund-policy",
+  "who-we-are": "about",
+  events: "about",
+  "get-in-touch": "contact",
 };
 
 const nextConfig: NextConfig = {

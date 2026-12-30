@@ -35,7 +35,7 @@ export default function Page() {
   return (
     <div className="max-w-3xl">
       <h1 className={`${display} text-4xl sm:text-6xl`}>Pages</h1>
-      <p className="mt-2 text-[#1C2226]/65">FAQs and policies. Policies are shown in English in every language.</p>
+      <p className="mt-2 text-[#1C2226]/65">About, FAQs and policies. Policies are shown in English in every language.</p>
       <Suspense fallback={<div className="mt-6 h-96 animate-pulse rounded-2xl bg-[#1C2226]/5" />}>
         <List />
       </Suspense>

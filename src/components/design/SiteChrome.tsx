@@ -6,7 +6,7 @@ import { getTourCards } from "@/lib/tours/data";
 import { SiteFooter } from "./Brand";
 import SiteMenu from "./SiteMenu";
 
-const nav = [["Tours", "/tours"], ["Dates", "/availability"], ["Track my tour", "/track"], ["About", "/design/home#team"], ["Blog", "/blog"]];
+const nav = [["Tours", "/tours"], ["Dates", "/availability"], ["Track my tour", "/track"], ["About", "/about"], ["Blog", "/blog"], ["Contact", "/contact"]];
 
 /** Lies over the top of the page's dark opening section. Each page leaves room for it with `headerRoom`. */
 export function SiteHeader() {
