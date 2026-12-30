@@ -10,7 +10,7 @@ import { GlassHeader, Topo, TourAtlas } from "@/components/design/Sections";
 import { photos, stats } from "../data";
 import { Departures, HeroSearch } from "../home/finder";
 
-export const metadata: Metadata = { title: "Direction B: Survey map | Royal Bikers" };
+export const metadata: Metadata = { title: "Direction B: Survey map | Royal Bikers", robots: { index: false } };
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
 const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-news" });

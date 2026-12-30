@@ -24,11 +24,21 @@ const oldPages = {
   "who-we-are": "about",
   events: "about",
   "get-in-touch": "contact",
-  "customise-my-tours": "contact",
-  "customise-my-tour": "contact",
+  "customise-my-tour": "customise-my-tours",
+  "design/home": "",
 };
 
+/** Nobody may show our pages inside theirs, and browsers must not guess file types or leak full addresses. */
+const safety = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
@@ -43,11 +53,13 @@ const nextConfig: NextConfig = {
   async headers() {
     const set = process.env.NEXT_PUBLIC_SITE_URL ?? "";
     const site = set && !/localhost|127\./.test(set) ? set : (process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "");
-    return process.env.VERCEL && /\.vercel\.app\/?$/.test(site) ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }] : [];
+    const copy = process.env.VERCEL && /\.vercel\.app\/?$/.test(site);
+    return [{ source: "/:path*", headers: copy ? [...safety, { key: "X-Robots-Tag", value: "noindex" }] : safety }];
   },
   async redirects() {
     return oldPosts.map((slug) => ({ source: `/${slug}`, destination: `/blog/${slug}`, permanent: true })).concat(
       Object.entries(oldPages).map(([from, to]) => ({ source: `/${from}`, destination: `/${to}`, permanent: true })),
+      [{ source: "/:lang(de|fr|es)/design/home", destination: "/:lang", permanent: true }],
     );
   },
   // /de, /fr and /es: a page is sent out translated, while Next's own requests (moving between pages,

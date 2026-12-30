@@ -4,6 +4,7 @@ import { refresh, updateTag } from "next/cache";
 import type { Model } from "mongoose";
 import { requireAdmin } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
+import { deleteUnusedPictures } from "@/lib/media";
 import { memberSchema, testimonialSchema } from "@/lib/people/schema";
 import { TeamMember } from "@/models/TeamMember";
 import { Testimonial } from "@/models/Testimonial";
@@ -46,8 +47,9 @@ export async function savePerson(kind: Kind, id: string | null, input: unknown):
     await model.create({ ...data, order: (last?.order ?? -1) + 1 });
   } else {
     if (!validId(id)) throw new Error("Invalid id");
-    const res = await model.updateOne({ _id: id }, { $set: data });
-    if (!res.matchedCount) return { ok: false, error: "This entry was deleted. Reload the page.", fields: {} };
+    const before = await model.findOneAndUpdate({ _id: id }, { $set: data }, { new: false }).lean();
+    if (!before) return { ok: false, error: "This entry was deleted. Reload the page.", fields: {} };
+    deleteUnusedPictures(before, data);
   }
   done(tag);
   return { ok: true };
@@ -71,6 +73,6 @@ export async function reorder(kind: Kind, ids: string[]) {
 export async function deletePerson(kind: Kind, id: string) {
   const { model, tag } = await open(kind);
   if (!validId(id)) throw new Error("Invalid id");
-  await model.deleteOne({ _id: id });
+  deleteUnusedPictures(await model.findOneAndDelete({ _id: id }).lean());
   done(tag);
 }

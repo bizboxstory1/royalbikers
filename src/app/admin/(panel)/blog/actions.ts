@@ -4,6 +4,7 @@ import { updateTag } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { postSchema } from "@/lib/blog/schema";
 import { connectDB } from "@/lib/db";
+import { deleteUnusedPictures } from "@/lib/media";
 import { BlogPost } from "@/models/BlogPost";
 
 export type SavePostResult = { ok: true; id: string } | { ok: false; error: string; fields: Record<string, string> };
@@ -28,13 +29,14 @@ export async function savePost(id: string | null, input: unknown): Promise<SaveP
     if (id === null) {
       savedId = String((await BlogPost.create(data))._id);
     } else {
-      const before = await BlogPost.findById(id).select("slug status oldSlugs").lean();
+      const before = await BlogPost.findById(id).lean();
       if (!before) return { ok: false, error: "This post was deleted.", fields: {} };
       // a published address that changes keeps working
       const old = new Set(before.oldSlugs);
       if (before.status === "published" && before.slug !== data.slug) old.add(before.slug);
       old.delete(data.slug);
       await BlogPost.updateOne({ _id: id }, { $set: { ...data, oldSlugs: [...old] } });
+      deleteUnusedPictures(before, data);
     }
   } catch (e) {
     if ((e as { code?: number }).code === 11000) return taken;
@@ -48,6 +50,6 @@ export async function deletePost(id: string) {
   await requireAdmin();
   if (typeof id !== "string" || !/^[a-f0-9]{24}$/.test(id)) throw new Error("Invalid id");
   await connectDB();
-  await BlogPost.deleteOne({ _id: id });
+  deleteUnusedPictures(await BlogPost.findOneAndDelete({ _id: id }).lean());
   updateTag("blog");
 }

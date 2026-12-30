@@ -1,11 +1,40 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { signUpload, type UploadSub } from "../actions";
 import type { TourImage } from "@/lib/tours/schema";
 export { thumb } from "@/lib/images";
 
-/** Uploads one file straight from the browser to Cloudinary, signed by our server. */
+/* Saving in the middle of an upload would lose the photo, so the Save buttons wait for this. */
+let running = 0;
+const listeners = new Set<() => void>();
+const count = (n: number) => {
+  running += n;
+  listeners.forEach((l) => l());
+};
+export const isUploading = () => running > 0;
+export const useUploading = () =>
+  useSyncExternalStore(
+    (l) => {
+      listeners.add(l);
+      return () => listeners.delete(l);
+    },
+    isUploading,
+    () => false,
+  );
+
 export async function uploadImage(file: File, folder: UploadSub, onProgress?: (pct: number) => void): Promise<TourImage> {
+  count(1);
+  try {
+    return await send(file, folder, onProgress);
+  } finally {
+    // a moment longer, so the form has the photo before Save opens again
+    setTimeout(() => count(-1), 150);
+  }
+}
+
+/** Uploads one file straight from the browser to Cloudinary, signed by our server. */
+async function send(file: File, folder: UploadSub, onProgress?: (pct: number) => void): Promise<TourImage> {
   const sig = await signUpload(folder);
   const body = new FormData();
   body.append("file", file);

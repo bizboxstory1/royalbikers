@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default function PostPage({ params }: Props) {
   return (
     <div className={`min-h-screen bg-[#E4E7E5] text-[#1C2226]`}>
-      <Suspense fallback={<div className="min-h-[70svh] bg-[#1C2226]" />}>
+      <Suspense fallback={<div className="min-h-[70svh] bg-[#1C2226] px-4 pt-36 sm:px-8 sm:pt-44"><div className="mx-auto max-w-[86rem] animate-pulse motion-reduce:animate-none"><div className="h-14 max-w-3xl rounded-2xl bg-white/10" /><div className="mt-3 h-14 max-w-xl rounded-2xl bg-white/10" /><div className="mt-6 h-6 max-w-lg rounded-full bg-white/10" /></div></div>}>
         <PostContent params={params} />
       </Suspense>
     </div>

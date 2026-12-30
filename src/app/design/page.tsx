@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Saira } from "next/font/google";
 
-export const metadata: Metadata = { title: "Home page options | Royal Bikers" };
+export const metadata: Metadata = { title: "Home page options | Royal Bikers", robots: { index: false } };
 
 const saira = Saira({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"] });
 const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 
 const directions = [
   {
-    href: "/design/home",
+    href: "/",
     name: "Trail",
     image: "/photos/leh.jpg",
     feel: "Light, warm and easy to read.",

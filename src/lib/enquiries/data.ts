@@ -34,6 +34,7 @@ export async function listEnquiries({ status, q, page }: { status: string; q: st
     tourName: d.tourName ?? "",
     dates: d.dates ?? "",
     message: d.message ?? "",
+    details: (d.details ?? []).map((x) => ({ label: x.label ?? "", value: x.value ?? "" })),
     page: d.page ?? "",
     status: d.status,
     notes: d.notes ?? "",

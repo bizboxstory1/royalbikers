@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import TourCard, { CategoryChips } from "@/components/design/TourCard";
 import { CurrencySwitch } from "@/components/tour/TourClient";
-import { openEnquiry } from "@/components/design/Floating";
+import Link from "@/components/Link";
 import { CURRENCIES, DESTINATIONS } from "@/lib/tours/schema";
 import type { CardCategory, TourCardData } from "@/lib/tours/cards";
 
@@ -98,9 +98,9 @@ export function TourList({ tours, categories, filters }: Props & { filters: Filt
         <div className="mt-6 rounded-3xl bg-white p-8 sm:p-12">
           <h2 className={`${display} text-4xl leading-none`}>{tours.length ? "No tour matches all of that" : "New tours are on the way"}</h2>
           <p className="mt-3 max-w-xl text-[#1C2226]/70">{tours.length ? "Try another month or destination, or tell us your dates and we will plan a private ride." : "Tell us where and when you want to ride and we will plan it with you."}</p>
-          <button type="button" onClick={() => openEnquiry({ tour: "custom" })} className="mt-6 rounded-full bg-[#1C2226] px-6 py-3 font-bold text-white hover:bg-black">
-            Ask for a private ride
-          </button>
+          <Link href="/customise-my-tours" className="mt-6 inline-block rounded-full bg-[#1C2226] px-6 py-3 font-bold text-white hover:bg-black">
+            Plan a private ride
+          </Link>
         </div>
       )}
     </div>

@@ -1,13 +1,16 @@
+import { cookies } from "next/headers";
 import { connection } from "next/server";
+import { SESSION_COOKIE, verifySessionToken } from "@/lib/session";
 import { connectDB } from "@/lib/db";
 import { getCloudinary } from "@/lib/cloudinary";
 
 /*
  * Quick setup check: open /api/health to see whether MongoDB and Cloudinary
- * are connected. Remove or protect this before launch.
+ * are connected. Only for someone signed in to the admin: errors can name our servers.
  */
 export async function GET() {
   await connection(); // run on every request, never prerender
+  if (!(await verifySessionToken((await cookies()).get(SESSION_COOKIE)?.value))) return new Response("Not found", { status: 404 });
 
   const check = async (fn: () => Promise<unknown>) => {
     try {

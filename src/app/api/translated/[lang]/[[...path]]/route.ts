@@ -14,7 +14,6 @@ export async function GET(req: NextRequest, { params }: RouteContext<"/api/trans
   if (!isLang(lang) || lang === "en") return new Response("Not found", { status: 404 });
   const path = `/${parts.map(encodeURIComponent).join("/")}`;
   const go = (to: string, status = 307) => new Response(null, { status, headers: { Location: to } });
-  if (path === "/") return go(`/${lang}/design/home`);
   if (!hasLanguages(path)) return go(path);
 
   const dev = process.env.NODE_ENV !== "production";

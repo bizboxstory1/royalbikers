@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/site";
 
 export const maxDuration = 60;
 // the pages with languages, listed once in paths.ts
-const readable = (path: string) => /^\/[a-z0-9/-]{1,200}$/.test(path) && !path.includes("//") && hasLanguages(path);
+const readable = (path: string) => /^\/[a-z0-9/-]{0,200}$/.test(path) && !path.includes("//") && hasLanguages(path);
 
 /**
  * The words of one public page in another language. It reads our own page to find them, so nobody

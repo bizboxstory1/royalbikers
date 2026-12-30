@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { Fragment, useState, useTransition } from "react";
 import { ChevronDown, Loader2, Mail, Phone, Trash2, TriangleAlert } from "lucide-react";
 import { WhatsAppIcon } from "@/components/design/Floating";
 import { ENQUIRY_STATUS, type EnquiryRecord, type EnquiryStatus } from "@/lib/enquiries/schema";
@@ -61,11 +61,17 @@ export default function EnquiryCard({ q, received }: { q: EnquiryRecord; receive
       {open && (
         <div className="grid gap-6 border-t border-[#1C2226]/10 p-4 sm:p-5 lg:grid-cols-2">
           <div>
-            <dl className="grid grid-cols-[5rem_minmax(0,1fr)] gap-y-1.5 text-[15px]">
+            <dl className="grid grid-cols-[6rem_minmax(0,1fr)] gap-y-1.5 text-[15px]">
               <dt className="text-[#1C2226]/60">Email</dt>
               <dd className="break-words font-semibold">{q.email}</dd>
               <dt className="text-[#1C2226]/60">Phone</dt>
               <dd className="font-semibold">{q.phone || "Not given"}</dd>
+              {q.details.map((d) => (
+                <Fragment key={d.label}>
+                  <dt className="text-[#1C2226]/60">{d.label}</dt>
+                  <dd className="break-words font-semibold">{d.value}</dd>
+                </Fragment>
+              ))}
               <dt className="text-[#1C2226]/60">Sent from</dt>
               <dd className="break-words">{q.page || "Website"}</dd>
             </dl>

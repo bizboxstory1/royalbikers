@@ -13,7 +13,7 @@ export function SiteHeader() {
   return (
     <header className="absolute inset-x-0 top-0 z-[45] text-white">
       <div className="mx-auto flex w-full max-w-[90rem] items-center justify-between gap-6 px-4 py-5 sm:px-8">
-        <Link href="/design/home">
+        <Link href="/">
           <Image src="/brand/logo.png" alt="Royal Bikers" width={135} height={48} loading="eager" className="h-10 w-auto sm:h-12" />
         </Link>
         <nav className="hidden items-center gap-7 font-semibold lg:flex" aria-label="Main">

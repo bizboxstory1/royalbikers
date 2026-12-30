@@ -10,10 +10,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [{ tours, posts, pages }, lists] = await Promise.all([publicContent(), listAddresses()]);
   const newest = (list: { updated?: string }[]) => list.map((x) => x.updated ?? "").sort().at(-1) || undefined;
   const all: { path: string; updated?: string }[] = [
-    { path: "/design/home", updated: newest([...tours, ...posts]) },
+    { path: "/", updated: newest([...tours, ...posts]) },
     { path: "/tours", updated: newest(tours) },
     ...tours.map((t) => ({ path: `/tours/${t.slug}`, updated: t.updated })),
     { path: "/availability", updated: newest(tours) },
+    { path: "/which-motorcycle-tour-is-right-for-me", updated: newest(tours) },
+    { path: "/customise-my-tours" },
     { path: "/blog", updated: newest(posts) },
     ...lists.filter((l) => l.cat && l.page === 1).map((l) => ({ path: `/blog/category/${l.cat}`, updated: newest(posts) })),
     ...posts.map((p) => ({ path: `/blog/${p.slug}`, updated: p.updated })),

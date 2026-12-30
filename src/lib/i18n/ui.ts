@@ -575,6 +575,83 @@ Open the live map of your tour, then send its link to the people at home. They n
 Open the live map | Live-Karte öffnen | Ouvrir la carte en direct | Abrir el mapa en directo
 Live map for your family | Live-Karte für deine Familie | Carte en direct pour vos proches | Mapa en directo para tu familia
 This booking isn't paid or has been cancelled, so it has no live map. | Diese Buchung ist nicht bezahlt oder storniert, darum gibt es keine Live-Karte. | Cette réservation n'est pas payée ou a été annulée, elle n'a donc pas de carte en direct. | Esta reserva no está pagada o se ha cancelado, así que no tiene mapa en directo.
+Your route, on your dates | Deine Route, deine Termine | Votre itinéraire, à vos dates | Tu ruta, en tus fechas
+Which tour is right for me | Welche Tour passt zu mir | Quel circuit me convient | Qué ruta es para mí
+Which tour is right for me? | Welche Tour passt zu mir? | Quel circuit me convient ? | ¿Qué ruta es para mí?
+Plan a private ride | Private Tour planen | Organiser un circuit privé | Planear una ruta privada
+Coming as a group, or on other dates? | Als Gruppe oder zu anderen Terminen? | En groupe, ou à d'autres dates ? | ¿Venís en grupo o en otras fechas?
+Your group, your dates, your route | Deine Gruppe, deine Termine, deine Route | Votre groupe, vos dates, votre itinéraire | Tu grupo, tus fechas, tu ruta
+Plan a private motorcycle tour in India, Nepal or Bhutan. Start from one of our rides or from a blank map. | Plane eine private Motorradtour in Indien, Nepal oder Bhutan. Beginne mit einer unserer Touren oder mit einer leeren Karte. | Organisez un circuit moto privé en Inde, au Népal ou au Bhoutan. Partez d'un de nos circuits ou d'une carte vierge. | Planea una ruta privada en moto por India, Nepal o Bután. Empieza con una de nuestras rutas o con un mapa en blanco.
+How a private tour comes together | So entsteht eine private Tour | Comment se construit un circuit privé | Cómo se prepara una ruta privada
+Tell us the ride you want | Sag uns, was du fahren willst | Dites-nous le circuit de vos rêves | Cuéntanos la ruta que quieres
+Fill in what you know. Leave the rest blank and we will suggest it. | Trag ein, was du schon weißt. Den Rest lässt du leer, wir machen Vorschläge. | Indiquez ce que vous savez. Laissez le reste vide, nous ferons des propositions. | Rellena lo que sepas. Deja el resto en blanco y te haremos propuestas.
+We send a route and a price | Wir schicken Route und Preis | Nous envoyons un itinéraire et un prix | Te enviamos una ruta y un precio
+You get a day by day plan made for your group, your dates and your pace. | Du bekommst einen Plan Tag für Tag, passend zu Gruppe, Terminen und Tempo. | Vous recevez un programme jour par jour, adapté à votre groupe, vos dates et votre rythme. | Recibes un plan día a día hecho para tu grupo, tus fechas y tu ritmo.
+Change it until it fits | Ändere, bis alles passt | Modifiez jusqu'à ce que tout convienne | Cámbiala hasta que encaje
+Add a rest day, drop a pass or pick another hotel. You book when you are happy with it. | Ruhetag dazu, Pass weglassen oder anderes Hotel: Du buchst, wenn du zufrieden bist. | Ajoutez un jour de repos, retirez un col ou changez d'hôtel. Vous réservez quand tout vous plaît. | Añade un día de descanso, quita un puerto o cambia de hotel. Reservas cuando te guste.
+Not sure where to ride? Compare our tours | Noch unsicher, wohin? Touren vergleichen | Vous hésitez ? Comparez nos circuits | ¿No sabes adónde ir? Compara nuestras rutas
+Start from one of our tours | Beginne mit einer unserer Touren | Partez d'un de nos circuits | Empieza con una de nuestras rutas
+Pick one and change what you like, or skip this and choose the places yourself. | Wähle eine und ändere, was du willst, oder such dir die Orte selbst aus. | Choisissez-en un et modifiez-le, ou passez cette étape et choisissez vous-même les lieux. | Elige una y cambia lo que quieras, o sáltate esto y elige tú los lugares.
+Where do you want to ride? | Wo möchtest du fahren? | Où voulez-vous rouler ? | ¿Dónde quieres rodar?
+When, and for how long? | Wann und wie lange? | Quand, et combien de temps ? | ¿Cuándo y cuánto tiempo?
+Up to 7 days | Bis 7 Tage | Jusqu'à 7 jours | Hasta 7 días
+8 to 10 days | 8 bis 10 Tage | 8 à 10 jours | De 8 a 10 días
+11 to 14 days | 11 bis 14 Tage | 11 à 14 jours | De 11 a 14 días
+15 days or more | 15 Tage oder mehr | 15 jours ou plus | 15 días o más
+Pillions and passengers | Sozius und Mitfahrer | Passagers moto et voiture | Acompañantes
+How will you travel? Choose all that apply | Womit reist ihr? Mehrere möglich | Comment voyagerez-vous ? Plusieurs choix possibles | ¿Cómo viajaréis? Puedes elegir varias
+Motorcycle | Motorrad | Moto | Moto
+SUV | SUV | SUV | SUV
+Tempo | Kleinbus | Minibus | Minibús
+Where would you like to sleep? | Wie möchtest du übernachten? | Où souhaitez-vous dormir ? | ¿Dónde te gustaría dormir?
+Simple and local | Einfach und landestypisch | Simple et local | Sencillo y local
+Comfortable hotels | Komfortable Hotels | Hôtels confortables | Hoteles cómodos
+The best available | Das Beste vor Ort | Le meilleur sur place | Lo mejor disponible
+How do we reach you? | Wie erreichen wir dich? | Comment vous joindre ? | ¿Cómo te contactamos?
+What would make this ride yours? | Was macht diese Tour zu deiner? | Qu'est-ce qui en ferait votre circuit ? | ¿Qué haría tuya esta ruta?
+Riding experience, places you must see, a birthday on the road... | Fahrerfahrung, Wunschorte, ein Geburtstag unterwegs ... | Expérience de conduite, lieux à voir, un anniversaire en route... | Experiencia, lugares que quieres ver, un cumpleaños en ruta...
+Your ride so far | Deine Tour bisher | Votre circuit pour l'instant | Tu ruta hasta ahora
+Open to ideas | Offen für Ideen | Ouvert aux idées | Abierto a ideas
+Not decided | Noch offen | À décider | Sin decidir
+Based on | Basis | Sur la base de | Basada en
+Passengers | Mitfahrer | Passagers | Acompañantes
+Send my plan | Plan absenden | Envoyer mon projet | Enviar mi plan
+This is a question, not a booking. Nothing to pay. | Das ist eine Anfrage, keine Buchung. Du zahlst nichts. | C'est une demande, pas une réservation. Rien à payer. | Es una consulta, no una reserva. No hay nada que pagar.
+Your plan has reached the Royal Bikers team. We will come back to you by email, or on WhatsApp if you added your number. | Dein Plan ist beim Royal-Bikers-Team. Wir melden uns per E-Mail oder per WhatsApp, wenn du deine Nummer angegeben hast. | Votre projet est arrivé chez Royal Bikers. Nous vous répondrons par e-mail, ou sur WhatsApp si vous avez laissé votre numéro. | Tu plan ha llegado al equipo de Royal Bikers. Te responderemos por correo, o por WhatsApp si dejaste tu número.
+See our tours | Unsere Touren ansehen | Voir nos circuits | Ver nuestras rutas
+One less | Einer weniger | Un de moins | Uno menos
+Which motorcycle tour is right for me? | Welche Motorradtour passt zu mir? | Quel circuit moto me convient ? | ¿Qué ruta en moto es para mí?
+Answer what you can. The best matches appear as you choose. | Beantworte, was du kannst. Passende Touren erscheinen sofort. | Répondez à ce que vous pouvez. Les meilleurs choix s'affichent aussitôt. | Responde lo que puedas. Las mejores opciones aparecen al momento.
+When do you want to ride? | Wann möchtest du fahren? | Quand voulez-vous rouler ? | ¿Cuándo quieres rodar?
+How do you ride? | Wie fährst du? | Comment roulez-vous ? | ¿Cómo conduces?
+I ride on tarmac | Ich fahre auf Asphalt | Je roule sur route | Conduzco por asfalto
+I have ridden some gravel | Etwas Schotter kenne ich | J'ai déjà roulé sur piste | He rodado algo por grava
+Rough tracks are fine | Raue Pisten sind kein Problem | Les pistes difficiles me vont | Las pistas duras me van bien
+What do you want around you? | Welche Landschaft möchtest du? | Quel décor voulez-vous ? | ¿Qué paisaje quieres?
+High mountains | Hohe Berge | Haute montagne | Alta montaña
+Warm and low | Warm und flacher | Chaud et peu élevé | Cálido y de poca altitud
+How long can you stay? | Wie lange hast du Zeit? | Combien de temps avez-vous ? | ¿Cuánto tiempo tienes?
+Up to 10 nights | Bis 10 Nächte | Jusqu'à 10 nuits | Hasta 10 noches
+11 nights or more | 11 Nächte oder mehr | 11 nuits ou plus | 11 noches o más
+The closest we have | Das kommt am nächsten | Ce qui s'en rapproche le plus | Lo más parecido
+Your best matches | Das passt am besten | Vos meilleurs choix | Tus mejores opciones
+Start again | Neu beginnen | Recommencer | Empezar de nuevo
+Nothing with that scenery is in season then, so these are the rides that run in your month. | In dieser Landschaft ist dann keine Saison. Diese Touren fahren in deinem Monat. | Rien n'est de saison dans ce décor à cette période. Voici les circuits de votre mois. | En ese paisaje no hay temporada entonces. Estas son las rutas de tu mes.
+No tour at your level is in season that month, so check the best months on these. | In diesem Monat hat keine Tour auf deinem Niveau Saison. Schau bei diesen auf die besten Monate. | Aucun circuit de votre niveau n'est de saison ce mois-là. Regardez les meilleurs mois de ceux-ci. | Ese mes no hay ninguna ruta de tu nivel en temporada. Mira los mejores meses de estas.
+All our tours side by side | Alle Touren im Vergleich | Tous nos circuits côte à côte | Todas nuestras rutas, comparadas
+Expert | Experte | Expert | Experto
+Roads | Straßen | Routes | Carreteras
+Price per rider | Preis pro Fahrer | Prix par motard | Precio por piloto
+Quick answers | Kurz beantwortet | Réponses rapides | Respuestas rápidas
+Which tours are easiest for a first trip? | Welche Touren sind für den Anfang am leichtesten? | Quels circuits sont les plus faciles pour débuter ? | ¿Qué rutas son más fáciles para empezar?
+Which tours cross the highest passes? | Welche Touren führen über die höchsten Pässe? | Quels circuits passent les plus hauts cols ? | ¿Qué rutas cruzan los puertos más altos?
+Where can I ride in December and January? | Wo kann ich im Dezember und Januar fahren? | Où rouler en décembre et janvier ? | ¿Dónde puedo rodar en diciembre y enero?
+Which tours are the shortest? | Welche Touren sind am kürzesten? | Quels circuits sont les plus courts ? | ¿Qué rutas son las más cortas?
+What if none of these fits? | Und wenn keine davon passt? | Et si rien ne convient ? | ¿Y si ninguna encaja?
+We also run private tours on your own dates and route. | Wir fahren auch private Touren zu deinen Terminen und auf deiner Route. | Nous organisons aussi des circuits privés, à vos dates et sur votre itinéraire. | También hacemos rutas privadas en tus fechas y por donde quieras.
+This page didn't load | Diese Seite wurde nicht geladen | Cette page ne s'est pas chargée | Esta página no se ha cargado
+Check your connection and try again. If it keeps happening, message us on WhatsApp. | Prüfe deine Verbindung und versuch es noch einmal. Wenn es weiter passiert, schreib uns auf WhatsApp. | Vérifiez votre connexion et réessayez. Si cela continue, écrivez-nous sur WhatsApp. | Revisa tu conexión e inténtalo de nuevo. Si sigue pasando, escríbenos por WhatsApp.
+Try again | Noch einmal versuchen | Réessayer | Intentar de nuevo
 `;
 
 const COLUMN: Record<Foreign, number> = { de: 1, fr: 2, es: 3 };

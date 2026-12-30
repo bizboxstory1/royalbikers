@@ -12,7 +12,7 @@ import { getTeam, getTestimonials } from "@/lib/people/data";
 import { photos, stats, tours } from "../data";
 import { Departures, HeroSearch } from "../home/finder";
 
-export const metadata: Metadata = { title: "Direction A: Livery | Royal Bikers" };
+export const metadata: Metadata = { title: "Direction A: Livery | Royal Bikers", robots: { index: false } };
 
 const saira = Saira({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"], variable: "--font-saira" });
 

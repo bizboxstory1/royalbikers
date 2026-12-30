@@ -5,7 +5,7 @@ import { Tour } from "@/models/Tour";
 import { Category } from "@/models/Category";
 import { Departure } from "@/models/Departure";
 import { tourSchema, type TourInput } from "./schema";
-import { monthsText, type CardCategory, type TourCardData } from "./cards";
+import { monthsText, type CardCategory, type TourCardData, type ChooserTour } from "./cards";
 import type { AvailabilityTour, Ride } from "./availability";
 import { thumb } from "@/lib/images";
 import { fillPrices } from "@/lib/money";
@@ -99,6 +99,27 @@ export async function getTourCards(): Promise<{ tours: TourCardData[]; categorie
     })),
     categories: cats.map((c) => ({ key: c.slug, name: c.name, about: c.description })),
   };
+}
+
+/** The facts the "which tour is right for me" page compares. */
+export async function getChooserTours(): Promise<ChooserTour[]> {
+  "use cache";
+  cacheTag("tours");
+  cacheLife("days");
+  return (await listPublishedTours()).map((t) => ({
+    slug: t.slug,
+    name: t.title,
+    dest: t.destination,
+    image: t.hero ? thumb(t.hero.url, 900) : t.gallery[0] ? thumb(t.gallery[0].url, 900) : "",
+    nights: t.nights,
+    distanceKm: t.distanceKm,
+    altFt: t.maxAltitudeFt,
+    rideLevel: t.rideLevel,
+    difficulty: t.difficulty,
+    months: t.bestMonths,
+    monthsText: monthsText(t.bestMonths, true),
+    prices: t.prices.rider,
+  }));
 }
 
 /** Every coming start date of the published tours, full ones included, for the availability page. */

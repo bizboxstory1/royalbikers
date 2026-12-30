@@ -127,9 +127,9 @@ function PartnersGrid({ font }: { font: string }) {
 
 /* ---------------- Footer ---------------- */
 const company = ["Who we are", "Photos", "Videos", "Social initiatives", "Blog", "Contact us"];
-const help = ["My bookings", "Dates and availability", "FAQs", "Track my tour", "Terms and conditions", "Refund policy", "Payment policy", "Privacy policy"];
+const help = ["Which tour is right for me", "Customise my tour", "My bookings", "Dates and availability", "FAQs", "Track my tour", "Terms and conditions", "Refund policy", "Payment policy", "Privacy policy"];
 /** The pages that exist so far. The rest get theirs when they are built. */
-const LINKS: Record<string, string> = { Blog: "/blog", "Who we are": "/about", "Social initiatives": "/about#milestones", "Contact us": "/contact", "Dates and availability": "/availability", "My bookings": "/account", "Track my tour": "/track", ...Object.fromEntries(PAGES.map((p) => [p.name, `/${p.slug}`])) };
+const LINKS: Record<string, string> = { "Which tour is right for me": "/which-motorcycle-tour-is-right-for-me", "Customise my tour": "/customise-my-tours", Blog: "/blog", "Who we are": "/about", "Social initiatives": "/about#milestones", "Contact us": "/contact", "Dates and availability": "/availability", "My bookings": "/account", "Track my tour": "/track", ...Object.fromEntries(PAGES.map((p) => [p.name, `/${p.slug}`])) };
 
 type FooterStyle = "band" | "slant" | "topo" | "wordmark";
 

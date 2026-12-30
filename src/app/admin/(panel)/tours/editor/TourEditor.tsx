@@ -5,9 +5,10 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Check, ExternalLink, Loader2, Plus, Trash2, TriangleAlert, X } from "lucide-react";
+import { isUploading, useUploading } from "./upload";
 import { CURRENCIES, DESTINATIONS, DIFFICULTY, MONTHS, departureSchema, slugify, type DepartureInput, type Money, type TourInput } from "@/lib/tours/schema";
 import type { CategoryRecord } from "@/lib/tours/data";
-import { createCategory, deleteTour, saveTour } from "../actions";
+import { createCategory, deleteCategory, deleteTour, renameCategory, saveTour } from "../actions";
 import { Area, Card, Chips, Field, ListEditor, Num, Select, Text, Toggle, inputCls } from "./fields";
 import { GalleryField, ImageField } from "./ImageFields";
 import Itinerary from "./Itinerary";
@@ -36,15 +37,19 @@ const addDays = (iso: string, n: number) => {
   return d.toISOString().slice(0, 10);
 };
 
+/* A save reloads the editor with the stored tour. This carries the open tab and the message across. */
+let kept: { id: string; tab: TabKey; toast: string } | null = null;
+
 export default function TourEditor({ id, initial, categories: initialCats }: { id: string | null; initial: TourInput; categories: CategoryRecord[] }) {
   const router = useRouter();
   const [tour, setTour] = useState(initial);
   const [saved, setSaved] = useState(() => JSON.stringify(initial));
-  const [tab, setTab] = useState<TabKey>("basics");
+  const [tab, setTab] = useState<TabKey>(() => (kept && kept.id === id ? kept.tab : "basics"));
   const [cats, setCats] = useState(initialCats);
   const [errors, setErrors] = useState<{ message: string; fields: Record<string, string> } | null>(null);
-  const [toast, setToast] = useState("");
+  const [toast, setToast] = useState(() => (kept && kept.id === id ? kept.toast : ""));
   const [pending, start] = useTransition();
+  const uploading = useUploading();
   const slugTouched = useRef(!!id);
 
   const dirty = useMemo(() => JSON.stringify(tour) !== saved, [tour, saved]);
@@ -74,6 +79,7 @@ export default function TourEditor({ id, initial, categories: initialCats }: { i
   }, [dirty]);
 
   const save = () =>
+    !isUploading() &&
     start(async () => {
       const res = await saveTour(id, tour);
       if (!res.ok) {
@@ -85,13 +91,23 @@ export default function TourEditor({ id, initial, categories: initialCats }: { i
       }
       setErrors(null);
       setSaved(JSON.stringify(tour));
-      setToast(tour.status === "published" ? "Saved. The website is updated." : "Saved as a draft.");
-      setTimeout(() => setToast(""), 3500);
+      const message = tour.status === "published" ? "Saved. The website is updated." : "Saved as a draft.";
+      setToast(message);
+      kept = { id: res.id, tab, toast: message };
       if (!id) {
         created.current = true;
         router.replace(`/admin/tours/${res.id}`);
       } else router.refresh();
     });
+
+  useEffect(() => {
+    kept = null;
+  }, []);
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(""), 3500);
+    return () => clearTimeout(t);
+  }, [toast]);
 
   // Ctrl/Cmd + S saves
   const saveRef = useRef(save);
@@ -130,9 +146,9 @@ export default function TourEditor({ id, initial, categories: initialCats }: { i
               <ExternalLink className="size-4" /> <span className="max-sm:sr-only">{initial.status === "published" ? "View" : "Preview"}</span>
             </a>
           )}
-          <button type="button" onClick={save} disabled={pending || (!dirty && !!id)} className="flex shrink-0 items-center gap-2 rounded-xl bg-[#1C2226] px-4 py-2.5 text-sm font-bold sm:px-5 text-white transition hover:bg-black disabled:opacity-40">
-            {pending ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" />}
-            {pending ? "Saving" : id ? (dirty ? "Save" : "Saved") : "Create"}
+          <button type="button" onClick={save} disabled={pending || uploading || (!dirty && !!id)} className="flex shrink-0 items-center gap-2 rounded-xl bg-[#1C2226] px-4 py-2.5 text-sm font-bold sm:px-5 text-white transition hover:bg-black disabled:opacity-40">
+            {pending || uploading ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" />}
+            {uploading ? "Uploading" : pending ? "Saving" : id ? (dirty ? "Save" : "Saved") : "Create"}
           </button>
         </div>
         <nav className="-mb-px mt-1.5 flex gap-1 overflow-x-auto max-sm:-mx-4 max-sm:px-3 sm:mt-3 [scrollbar-width:none]" aria-label="Tour sections">
@@ -244,7 +260,7 @@ export default function TourEditor({ id, initial, categories: initialCats }: { i
               <Select label="Destination" value={tour.destination} onChange={(v) => set({ destination: v })} options={DESTINATIONS.map((d) => ({ value: d.key, label: d.name }))} />
             </Card>
             <Card title="Categories" hint="Used by the tour filters.">
-              <Categories value={tour.categories} onChange={(v) => set({ categories: v })} all={cats} onCreated={(c) => setCats((x) => [...x, c])} />
+              <Categories value={tour.categories} onChange={(v) => set({ categories: v })} all={cats} setAll={setCats} />
             </Card>
           </div>
         </div>
@@ -321,27 +337,66 @@ export default function TourEditor({ id, initial, categories: initialCats }: { i
 
 /* ---------------- parts ---------------- */
 
-function Categories({ value, onChange, all, onCreated }: { value: string[]; onChange: (v: string[]) => void; all: CategoryRecord[]; onCreated: (c: CategoryRecord) => void }) {
+function Categories({ value, onChange, all, setAll }: { value: string[]; onChange: (v: string[]) => void; all: CategoryRecord[]; setAll: React.Dispatch<React.SetStateAction<CategoryRecord[]>> }) {
   const [name, setName] = useState("");
+  const [editing, setEditing] = useState(false);
+  const [error, setError] = useState("");
   const [pending, start] = useTransition();
+  const rename = (c: CategoryRecord, next: string) => {
+    if (!next.trim() || next.trim() === c.name) return;
+    start(async () => {
+      const res = await renameCategory(c.id, next);
+      setError(res.ok ? "" : res.error);
+      if (res.ok) setAll((x) => x.map((y) => (y.id === c.id ? { ...y, name: res.name } : y)));
+    });
+  };
+  const remove = (c: CategoryRecord) =>
+    start(async () => {
+      const res = await deleteCategory(c.id);
+      setError(res.ok ? "" : `${c.name}: ${res.error}`);
+      if (!res.ok) return;
+      setAll((x) => x.filter((y) => y.id !== c.id));
+      if (value.includes(c.id)) onChange(value.filter((v) => v !== c.id));
+    });
   const add = () =>
     start(async () => {
       const res = await createCategory(name);
       if (res.ok) {
-        if (!all.some((c) => c.id === res.category.id)) onCreated({ ...res.category, description: "", order: all.length });
+        if (!all.some((c) => c.id === res.category.id)) setAll((x) => [...x, { ...res.category, description: "", order: x.length }]);
         onChange([...new Set([...value, res.category.id])]);
         setName("");
       }
     });
   return (
     <div className="grid grid-cols-1 gap-3">
-      {all.length ? <Chips options={all.map((c) => ({ value: c.id, label: c.name }))} value={value} onChange={onChange} /> : <p className="text-sm text-[#1C2226]/55">No categories yet.</p>}
+      {editing ? (
+        <ul className="grid gap-2">
+          {all.map((c) => (
+            <li key={c.id} className="flex gap-2">
+              <input defaultValue={c.name} aria-label={`Name of ${c.name}`} onBlur={(e) => rename(c, e.target.value)} onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()} className={`${inputCls} py-2`} />
+              <button type="button" disabled={pending} onClick={() => remove(c)} aria-label={`Delete ${c.name}`} className="shrink-0 rounded-xl p-2.5 text-[#B42318] hover:bg-[#B42318]/10 disabled:opacity-40">
+                <Trash2 className="size-4" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : all.length ? <Chips options={all.map((c) => ({ value: c.id, label: c.name }))} value={value} onChange={onChange} /> : <p className="text-sm text-[#1C2226]/55">No categories yet.</p>}
       <div className="flex gap-2">
         <input value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), name.trim() && add())} placeholder="New category" className={`${inputCls} py-2`} />
         <button type="button" onClick={add} disabled={!name.trim() || pending} className="flex shrink-0 items-center gap-1 rounded-xl border border-[#1C2226]/15 px-3 text-sm font-semibold disabled:opacity-40">
           {pending ? <Loader2 className="size-4 animate-spin" /> : <Plus className="size-4" />} Add
         </button>
       </div>
+      {error && (
+        <p role="alert" className="text-sm font-medium text-[#B42318]">
+          {error}
+        </p>
+      )}
+      {all.length > 0 && (
+        <button type="button" onClick={() => (setEditing(!editing), setError(""))} className="justify-self-start text-sm font-semibold underline decoration-[#EF7F1A] decoration-2 underline-offset-4">
+          {editing ? "Done" : "Rename or delete categories"}
+        </button>
+      )}
     </div>
   );
 }
@@ -474,11 +529,13 @@ function Faqs({ value, onChange }: { value: TourInput["faqs"]; onChange: (v: Tou
 function DangerZone({ id, title }: { id: string; title: string }) {
   const router = useRouter();
   const [pending, start] = useTransition();
+  const [problem, setProblem] = useState("");
   return (
     <div className="mt-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#B42318]/20 p-5">
       <div>
         <p className="font-bold">Delete this tour</p>
-        <p className="text-sm text-[#1C2226]/60">Removes the tour and all its dates. This can&apos;t be undone.</p>
+        <p className="text-sm text-[#1C2226]/60">Removes the tour, its dates and its photos. This can&apos;t be undone.</p>
+        {problem && <p role="alert" className="mt-2 font-semibold text-[#B42318]">{problem}</p>}
       </div>
       <button
         type="button"
@@ -486,8 +543,10 @@ function DangerZone({ id, title }: { id: string; title: string }) {
         onClick={() =>
           window.confirm(`Delete “${title}” and all its dates? This can't be undone.`) &&
           start(async () => {
-            await deleteTour(id);
-            router.replace("/admin/tours");
+            setProblem("");
+            const res = await deleteTour(id).catch(() => ({ ok: false as const, error: "The tour was not deleted. Check your connection and try again." }));
+            if (res.ok) router.replace("/admin/tours");
+            else setProblem(res.error);
           })
         }
         className="flex items-center gap-2 rounded-xl border border-[#B42318]/30 px-4 py-2.5 text-sm font-semibold text-[#B42318] hover:bg-[#B42318]/5"

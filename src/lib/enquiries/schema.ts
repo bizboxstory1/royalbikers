@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { planSchema } from "./plan";
 
 /** Shared by the website form, the save action and the admin inbox. */
 export const ENQUIRY_STATUS = [
@@ -36,6 +37,8 @@ export const enquirySchema = z.object({
   page: z.string().max(300),
   /** hidden field: people never see it, so anything here comes from a bot */
   trap: z.string().max(500),
+  /** only from the "Customise my tour" page */
+  plan: planSchema.optional(),
 });
 export type EnquiryInput = z.infer<typeof enquirySchema>;
 export type EnquiryField = keyof EnquiryInput;
@@ -49,6 +52,7 @@ export type EnquiryRecord = {
   tourName: string;
   dates: string;
   message: string;
+  details: { label: string; value: string }[];
   page: string;
   status: EnquiryStatus;
   notes: string;

@@ -43,7 +43,7 @@ export default async function ToursPage() {
         <div className="h-20 sm:h-[5.5rem]" />
         <div className={`${wrap} relative z-10 pb-10 pt-14 sm:pb-16 sm:pt-32`}>
           <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-1 text-sm text-white/85">
-            <Link href="/design/home" className="hover:text-white">Home</Link>
+            <Link href="/" className="hover:text-white">Home</Link>
             <ChevronRight className="size-3.5" />
             <span aria-current="page">Tours</span>
           </nav>
@@ -56,6 +56,10 @@ export default async function ToursPage() {
         <Suspense fallback={<TourList tours={tours} categories={categories} filters={{ type: "", where: "", when: "" }} />}>
           <TourFinder tours={tours} categories={categories} />
         </Suspense>
+        <p className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-[#1C2226]/20 pt-8 text-lg font-semibold">
+          <Link href="/which-motorcycle-tour-is-right-for-me" className="underline decoration-[#EF7F1A] decoration-2 underline-offset-4">Which tour is right for me?</Link>
+          <Link href="/customise-my-tours" className="underline decoration-[#EF7F1A] decoration-2 underline-offset-4">Customise my tour</Link>
+        </p>
       </main>
 
     </div>

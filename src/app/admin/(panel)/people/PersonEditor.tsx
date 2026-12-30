@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Check, Loader2, Quote } from "lucide-react";
+import { isUploading, useUploading } from "../tours/editor/upload";
 import { faceThumb, thumb } from "@/lib/images";
 import { LIMITS, initials, type AdminMember, type AdminTestimonial } from "@/lib/people/schema";
 import type { TourImage } from "@/lib/tours/schema";
@@ -66,7 +67,9 @@ export default function PersonEditor({ kind, item, tours = [] }: { kind: Kind; i
     setLeaving(false);
   };
 
+  const uploading = useUploading();
   const save = async () => {
+    if (isUploading()) return;
     if (busy || !dirty) return;
     setBusy(true);
     setError("");
@@ -130,9 +133,9 @@ export default function PersonEditor({ kind, item, tours = [] }: { kind: Kind; i
             <ArrowLeft className="size-5 sm:size-4" /> <span className="max-sm:hidden">{w.list}</span>
           </Link>
           <h1 className="min-w-0 flex-1 truncate font-bold leading-tight sm:text-2xl">{d.name || w.add}</h1>
-          <button type="submit" disabled={busy || !dirty} className="flex shrink-0 items-center gap-2 rounded-xl bg-[#1C2226] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-black disabled:opacity-40 sm:px-5">
-            {busy ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" />}
-            {busy ? "Saving" : "Save"}
+          <button type="submit" disabled={busy || uploading || !dirty} className="flex shrink-0 items-center gap-2 rounded-xl bg-[#1C2226] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-black disabled:opacity-40 sm:px-5">
+            {busy || uploading ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" />}
+            {uploading ? "Uploading" : busy ? "Saving" : "Save"}
           </button>
         </div>
         {leaving && (

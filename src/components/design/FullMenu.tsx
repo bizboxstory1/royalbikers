@@ -3,7 +3,7 @@
 import Image from "@/components/Image";
 import Link from "@/components/Link";
 import { useEffect, useState, type ReactNode } from "react";
-import { CalendarCheck, MapPinned, Mountain, UserRound, BookOpen, Phone, X } from "lucide-react";
+import { CalendarCheck, MapPinned, Mountain, UserRound, BookOpen, Phone, X, Route } from "lucide-react";
 
 export type MenuTheme = {
   /** overlay background + text colour classes */
@@ -30,6 +30,7 @@ const items = (phone: string, motoIcon?: string): { label: string; note: string;
     ),
   },
   { label: "Availability", href: "/availability", note: "Pick a tour and a date", icon: <CalendarCheck className="size-6 sm:size-9" strokeWidth={1.5} /> },
+  { label: "Customise my tour", href: "/customise-my-tours", note: "Your route, on your dates", icon: <Route className="size-6 sm:size-9" strokeWidth={1.5} /> },
   { label: "Track my tour", href: "/track", note: "Follow the group live", icon: <MapPinned className="size-6 sm:size-9" strokeWidth={1.5} /> },
   { label: "My bookings", href: "/account", note: "Your tours and payments", icon: <UserRound className="size-6 sm:size-9" strokeWidth={1.5} /> },
   { label: "About us", href: "/about", note: "Riding since 2013", icon: <Mountain className="size-6 sm:size-9" strokeWidth={1.5} /> },

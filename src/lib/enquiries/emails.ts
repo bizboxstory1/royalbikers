@@ -11,6 +11,7 @@ export type EnquiryMail = {
   tourName: string;
   dates: string;
   message: string;
+  details: { label: string; value: string }[];
 };
 
 const site = () => SITE_URL;
@@ -36,6 +37,7 @@ export async function sendTeamAlert(q: EnquiryMail) {
     ["Tour", q.tourName],
     ["When", q.dates],
     ["Riders", String(q.riders)],
+    ...q.details.map((d): [string, string] => [d.label, d.value]),
     ["Email", q.email],
     ...(q.phone ? ([["Phone", q.phone]] as [string, string][]) : []),
   ];

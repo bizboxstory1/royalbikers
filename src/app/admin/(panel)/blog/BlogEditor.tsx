@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, useTransition } 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowLeft, ArrowUp, Check, ExternalLink, Loader2, Plus, Trash2, TriangleAlert } from "lucide-react";
+import { isUploading, useUploading } from "../tours/editor/upload";
 import { authorOf, readMinutes, wordCount, type AuthorOption, type PostInput } from "@/lib/blog/schema";
 import { initials } from "@/lib/people/schema";
 import { slugify } from "@/lib/tours/schema";
@@ -38,6 +39,7 @@ export default function BlogEditor({ id, initial, authors, tours, categories, si
   const [leaving, setLeaving] = useState(false);
   const [round, setRound] = useState(0); // a new number gives the text editor a fresh start
   const [pending, start] = useTransition();
+  const uploading = useUploading();
   const slugTouched = useRef(!!id);
   const dirty = useMemo(() => JSON.stringify(post) !== JSON.stringify(saved), [post, saved]);
   const set = (p: Partial<PostInput>) => {
@@ -67,6 +69,7 @@ export default function BlogEditor({ id, initial, authors, tours, categories, si
   );
 
   const save = () => {
+    if (isUploading()) return;
     if (pending || (!dirty && id)) return;
     start(async () => {
       const sent = post;
@@ -144,9 +147,9 @@ export default function BlogEditor({ id, initial, authors, tours, categories, si
               <ExternalLink className="size-4" /> <span className="max-sm:sr-only">{live ? "View" : "Preview"}</span>
             </a>
           )}
-          <button type="button" onClick={save} disabled={pending || (!dirty && !!id)} className="flex shrink-0 items-center gap-2 rounded-xl bg-[#1C2226] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-black disabled:opacity-40 sm:px-5">
-            {pending ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" />}
-            {pending ? "Saving" : id ? (dirty ? "Save" : "Saved") : "Create"}
+          <button type="button" onClick={save} disabled={pending || uploading || (!dirty && !!id)} className="flex shrink-0 items-center gap-2 rounded-xl bg-[#1C2226] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-black disabled:opacity-40 sm:px-5">
+            {pending || uploading ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" />}
+            {uploading ? "Uploading" : pending ? "Saving" : id ? (dirty ? "Save" : "Saved") : "Create"}
           </button>
         </div>
         <nav className="-mb-px mt-1.5 flex gap-1 overflow-x-auto [scrollbar-width:none] max-sm:-mx-4 max-sm:px-3 sm:mt-3" aria-label="Post sections">

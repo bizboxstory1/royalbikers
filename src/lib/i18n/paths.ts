@@ -3,7 +3,7 @@ import { isLang, LANGS, type Lang } from "./languages";
 /* English lives at the plain address, the others under /de, /fr and /es. */
 
 /** Public pages that exist in every language. Booking and account pages have one address. */
-const PAGES = /^\/(tours|blog|availability|faqs|about|contact|design\/(home|a|b|c))(\/|$)/;
+const PAGES = /^\/(?:$|(tours|blog|availability|faqs|about|contact|customise-my-tours|which-motorcycle-tour-is-right-for-me|design\/(a|b|c))(\/|$))/;
 export const hasLanguages = (path: string) => PAGES.test(path);
 
 /** "/de/tours" → de and "/tours". No language in the address gives null. */
@@ -16,7 +16,7 @@ export function splitLang(path: string): { lang: Exclude<Lang, "en"> | null; pat
 export function withLang(lang: Lang, href: string) {
   if (!href.startsWith("/")) return href;
   const { path } = splitLang(href);
-  return lang !== "en" && hasLanguages(path.split(/[?#]/)[0]) ? `/${lang}${path}` : path;
+  return lang !== "en" && hasLanguages(path.split(/[?#]/)[0]) ? `/${lang}${path}`.replace(/\/(?=[?#]|$)/, "") : path;
 }
 
 /** For a page's metadata: tells Google where each language is. */

@@ -13,7 +13,7 @@ import { TourHoverList } from "@/components/design/SectionsClient";
 import { photos, stats } from "../data";
 import { Departures, HeroSearch } from "../home/finder";
 
-export const metadata: Metadata = { title: "Direction C: Night ride | Royal Bikers" };
+export const metadata: Metadata = { title: "Direction C: Night ride | Royal Bikers", robots: { index: false } };
 
 const shoulders = Big_Shoulders({ subsets: ["latin"], variable: "--font-shoulders" });
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });

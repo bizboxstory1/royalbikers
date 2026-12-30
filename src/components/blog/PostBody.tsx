@@ -57,7 +57,7 @@ export default async function PostBody({ post }: { post: Post }) {
         <div className="h-20 sm:h-[5.5rem]" />
         <div className={`${wrap} pt-6 sm:pt-12`}>
           <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1 text-sm text-white/75">
-            <Link href="/design/home" className="hover:text-white">Home</Link>
+            <Link href="/" className="hover:text-white">Home</Link>
             <ChevronRight className="size-3.5" />
             <Link href="/blog" className="hover:text-white">Blog</Link>
           </nav>

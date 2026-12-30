@@ -11,6 +11,7 @@ import { Enquiry } from "@/models/Enquiry";
 import { Tour } from "@/models/Tour";
 import { homeTours } from "@/app/design/home/content";
 import { sendCustomerCopy, sendTeamAlert } from "./emails";
+import { placeName, planDetails } from "./plan";
 import { enquirySchema, type EnquiryField } from "./schema";
 
 export type EnquiryResult = { ok: true } | { ok: false; error: string; fields?: Partial<Record<EnquiryField, string>> };
@@ -29,7 +30,7 @@ export async function sendEnquiry(input: unknown): Promise<EnquiryResult> {
     for (const i of parsed.error.issues) fields[i.path[0] as EnquiryField] ??= i.message;
     return { ok: false, error: "Please check the highlighted fields.", fields };
   }
-  const { trap, departure: departureId, ...q } = parsed.data;
+  const { trap, departure: departureId, plan, ...q } = parsed.data;
 
   try {
     await connectDB();
@@ -41,7 +42,10 @@ export async function sendEnquiry(input: unknown): Promise<EnquiryResult> {
 
     // names and dates come from our own data, never from the browser
     const tour = q.tour && q.tour !== "custom" ? await Tour.findOne({ slug: q.tour, status: "published" }).select("title").lean() : null;
-    const tourName = q.tour === "custom" ? "A custom tour" : (tour?.title ?? homeTours.find((t) => t.slug === q.tour)?.name ?? "Not sure yet");
+    const base = plan?.base ? await Tour.findOne({ slug: plan.base, status: "published" }).select("title").lean() : null;
+    const details = plan ? planDetails(plan, base?.title ?? "") : [];
+    const where = plan?.places.map(placeName).join(", ");
+    const tourName = plan ? `Custom tour${where ? `: ${where}` : ""}` : q.tour === "custom" ? "A custom tour" : (tour?.title ?? homeTours.find((t) => t.slug === q.tour)?.name ?? "Not sure yet");
     const dep = departureId && tour ? await Departure.findOne({ _id: departureId, tour: tour._id }).select("startDate endDate").lean() : null;
     const dates = dep ? `${day(dep.startDate)} to ${day(dep.endDate)}` : q.month ? monthName(q.month) : "Flexible";
 
@@ -57,6 +61,7 @@ export async function sendEnquiry(input: unknown): Promise<EnquiryResult> {
       tourName,
       dates,
       message: q.message,
+      details,
       page: q.page,
       sender,
       status: spam ? "spam" : "new",
@@ -65,7 +70,7 @@ export async function sendEnquiry(input: unknown): Promise<EnquiryResult> {
 
     // emails go out after the customer has their answer; the enquiry is already safe in the database
     if (ready) {
-      const mail = { id: String(saved._id), name: q.name, email: q.email, phone: q.phone, riders: q.riders, tourName, dates, message: q.message };
+      const mail = { id: String(saved._id), name: q.name, email: q.email, phone: q.phone, riders: q.riders, tourName, dates, message: q.message, details };
       after(async () => {
         if (teamEmails().length) {
           let alert: "sent" | "failed" = "sent";

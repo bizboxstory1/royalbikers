@@ -7,7 +7,7 @@ import FullMenu from "@/components/design/FullMenu";
 import { phone, photos, stats, testimonial, tours } from "../data";
 import BikePicker from "./BikePicker";
 
-export const metadata: Metadata = { title: "Direction D: Combined | Royal Bikers" };
+export const metadata: Metadata = { title: "Direction D: Combined | Royal Bikers", robots: { index: false } };
 
 const saira = Saira({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"] });
 

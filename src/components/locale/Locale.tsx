@@ -178,7 +178,7 @@ function Translator() {
   }, [address, router]);
 
   useEffect(() => {
-    if (lang === "en" || path === "/" || path.startsWith("/admin")) return;
+    if (lang === "en" || path === "/design" || path.startsWith("/admin")) return;
     let stop = () => {};
     // let React finish taking over the page first
     const t = setTimeout(() => (stop = run(lang, path)), 60);

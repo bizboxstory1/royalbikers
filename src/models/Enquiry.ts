@@ -12,6 +12,8 @@ const EnquirySchema = new Schema(
     tourName: { type: String, default: "" },
     dates: { type: String, default: "" },
     message: { type: String, default: "" },
+    // answers from the "Customise my tour" page
+    details: { type: [{ _id: false, label: String, value: String }], default: [] },
     page: { type: String, default: "" },
     status: { type: String, enum: ["new", "contacted", "booked", "closed", "spam"], default: "new", index: true },
     notes: { type: String, default: "" },

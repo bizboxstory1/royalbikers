@@ -1,5 +1,5 @@
 import { categories as sampleCategories, homeTours, type HomeTour } from "@/app/design/home/content";
-import { CURRENCIES, MONTHS, type Currency, type Money } from "./schema";
+import { CURRENCIES, MONTHS, type DIFFICULTY, type Currency, type Money } from "./schema";
 
 /** What a tour card needs to show. Safe to send to the browser. */
 export type TourCardData = {
@@ -23,6 +23,7 @@ export type TourCardData = {
   /** open dates only, soonest first */
   departures: { start: string; seatsLeft: number }[];
 };
+export type ChooserTour = Pick<TourCardData, "slug" | "name" | "dest" | "image" | "nights" | "distanceKm" | "altFt" | "rideLevel" | "prices"> & { difficulty: (typeof DIFFICULTY)[number]; months: number[]; monthsText: string };
 export type CardCategory = { key: string; name: string; about: string };
 
 export const pricedIn = (m: Money): Currency[] => CURRENCIES.filter((c) => m[c] != null);

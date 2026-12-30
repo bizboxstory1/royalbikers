@@ -117,7 +117,7 @@ export default async function TourBody({ t }: { t: TourRecord }) {
 
         <Depth speed={-0.12} fade className={`${wrap} relative z-10 mt-auto pb-6 sm:pb-12`}>
           <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1 text-[13px] text-white/80 sm:mb-4 sm:text-sm">
-            <Link href="/design/home" className="hover:text-white">Home</Link>
+            <Link href="/" className="hover:text-white">Home</Link>
             <ChevronRight className="size-3.5" />
             <Link href="/tours" className="hover:text-white">Tours</Link>
             {dest && (
@@ -231,6 +231,10 @@ export default async function TourBody({ t }: { t: TourRecord }) {
             <Link href={`/availability?tour=${t.slug}`} className="mt-5 inline-block font-bold underline decoration-[#EF7F1A] decoration-2 underline-offset-4">
               Check the date that suits you
             </Link>
+            <p className="mt-3 text-[#1C2226]/80">
+              <span>Coming as a group, or on other dates?</span>{" "}
+              <Link href="/customise-my-tours" className="font-bold text-[#1C2226] underline decoration-[#EF7F1A] decoration-2 underline-offset-4">Customise my tour</Link>
+            </p>
           </div>
           {available.length > 0 && (
             <div className="lg:sticky lg:top-24 lg:self-start">

@@ -25,8 +25,8 @@ const description = "Guided Royal Enfield tours through Ladakh, Spiti, Rajasthan
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical: `${SITE}/design/home`, languages: languageLinks(SITE, "/design/home") },
-  openGraph: { type: "website", url: `${SITE}/design/home`, title, description, siteName: "Royal Bikers" },
+  alternates: { canonical: `${SITE}/`, languages: languageLinks(SITE, "/") },
+  openGraph: { type: "website", url: `${SITE}/`, title, description, siteName: "Royal Bikers" },
 };
 
 

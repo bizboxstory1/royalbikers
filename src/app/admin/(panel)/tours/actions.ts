@@ -5,19 +5,24 @@ import { requireAdmin } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import { getCloudinary, uploadFolder } from "@/lib/cloudinary";
 import { requireEnv } from "@/lib/env";
+import { deleteUnusedPictures } from "@/lib/media";
 import { Tour } from "@/models/Tour";
 import { Departure } from "@/models/Departure";
 import { Category } from "@/models/Category";
 import { Booking } from "@/models/Booking";
+import { Testimonial } from "@/models/Testimonial";
 import { tourSchema, slugify, type RouteStop } from "@/lib/tours/schema";
 import { thin } from "@/lib/map/route";
 import { roadRoute } from "@/lib/map/roads";
 import { addElevation } from "@/lib/map/elevation";
 
+const validId = (id: unknown): id is string => typeof id === "string" && /^[a-f0-9]{24}$/.test(id);
+
 export type SaveResult = { ok: true; id: string; slug: string } | { ok: false; error: string; fields?: Record<string, string> };
 
 export async function saveTour(id: string | null, input: unknown): Promise<SaveResult> {
   await requireAdmin();
+  if (id !== null && !validId(id)) throw new Error("Invalid id");
   const parsed = tourSchema.safeParse(input);
   if (!parsed.success) {
     const fields: Record<string, string> = {};
@@ -34,7 +39,7 @@ export async function saveTour(id: string | null, input: unknown): Promise<SaveR
   const gone = id ? await Departure.find({ tour: id, _id: { $nin: keep } }).distinct("_id") : [];
   if (gone.length && (await Booking.exists({ departure: { $in: gone }, status: "confirmed" }))) return { ok: false, error: "A date you removed has paid bookings. Set it to Cancelled instead, or cancel those bookings first." };
 
-  const previous = id ? await Tour.findById(id).select("slug").lean() : null;
+  const previous = id ? await Tour.findById(id).select("-route").lean() : null;
   const saved = id
     ? await Tour.findByIdAndUpdate(id, tour, { new: true, runValidators: true })
     : await Tour.create(tour);
@@ -48,25 +53,33 @@ export async function saveTour(id: string | null, input: unknown): Promise<SaveR
     else await Departure.create(data);
   }
 
+  deleteUnusedPictures(previous, tour);
   updateTag("tours");
   updateTag(`tour-${saved.slug}`);
   if (previous && previous.slug !== saved.slug) updateTag(`tour-${previous.slug}`);
   return { ok: true, id: String(saved._id), slug: saved.slug };
 }
 
-export async function deleteTour(id: string) {
+export async function deleteTour(id: string): Promise<{ ok: true } | { ok: false; error: string }> {
   await requireAdmin();
+  if (!validId(id)) throw new Error("Invalid id");
   await connectDB();
-  const t = await Tour.findByIdAndDelete(id);
+  if (await Booking.exists({ tour: id, status: "confirmed" })) return { ok: false, error: "This tour has paid bookings, so it can't be deleted. Switch Published off to hide it instead." };
+  const t = await Tour.findByIdAndDelete(id).lean();
   if (t) {
     await Departure.deleteMany({ tour: t._id });
+    await Testimonial.updateMany({ tour: t._id }, { $set: { tour: null } });
+    deleteUnusedPictures(t);
+    updateTag("testimonials");
     updateTag("tours");
     updateTag(`tour-${t.slug}`);
   }
+  return { ok: true };
 }
 
 export async function duplicateTour(id: string): Promise<SaveResult> {
   await requireAdmin();
+  if (!validId(id)) throw new Error("Invalid id");
   await connectDB();
   const t = await Tour.findById(id).lean();
   if (!t) return { ok: false, error: "Tour not found." };
@@ -92,6 +105,32 @@ export async function createCategory(name: string) {
   const c = await Category.create({ name: clean, slug, order: await Category.countDocuments() });
   updateTag("categories");
   return { ok: true as const, category: { id: String(c._id), name: c.name, slug } };
+}
+
+/** The page address (slug) stays the same, so shared filter links keep working. */
+export async function renameCategory(id: string, name: string): Promise<{ ok: true; name: string } | { ok: false; error: string }> {
+  await requireAdmin();
+  const clean = String(name).trim().slice(0, 60);
+  if (!clean) return { ok: false, error: "Add a name." };
+  if (!/^[a-f0-9]{24}$/.test(String(id))) return { ok: false, error: "Category not found." };
+  await connectDB();
+  if (!(await Category.findByIdAndUpdate(id, { name: clean }))) return { ok: false, error: "This category has been deleted." };
+  updateTag("categories");
+  updateTag("tours");
+  return { ok: true, name: clean };
+}
+
+/** Only a category that no tour uses can go. */
+export async function deleteCategory(id: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  await requireAdmin();
+  if (!/^[a-f0-9]{24}$/.test(String(id))) return { ok: false, error: "Category not found." };
+  await connectDB();
+  const used = await Tour.find({ categories: id }).select("title").lean();
+  if (used.length) return { ok: false, error: `Used by ${used.map((t) => t.title).join(", ")}. Take it off there first.` };
+  await Category.findByIdAndDelete(id);
+  updateTag("categories");
+  updateTag("tours");
+  return { ok: true };
 }
 
 export type UploadSub = "tours" | "itinerary" | "seo" | "team" | "riders" | "blog";
