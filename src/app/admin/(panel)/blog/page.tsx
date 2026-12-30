@@ -2,15 +2,16 @@ import Image from "@/components/Image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { BookOpen, Plus } from "lucide-react";
+import { BookOpen, Plus, Search } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { adminListPosts } from "@/lib/blog/data";
 import { longDate } from "@/lib/blog/schema";
+import Pager from "../../Pager";
 import { display } from "../../ui";
 
 export const metadata: Metadata = { title: "Blog" };
 
-export default function Page() {
+export default function Page({ searchParams }: { searchParams: Search }) {
   return (
     <div className="mx-auto max-w-6xl">
       <div className="flex items-end justify-between gap-4">
@@ -23,16 +24,26 @@ export default function Page() {
         </Link>
       </div>
       <Suspense fallback={<div className="mt-6 h-96 animate-pulse rounded-2xl bg-[#1C2226]/5" />}>
-        <List />
+        <List searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-async function List() {
+type Search = Promise<Record<string, string | string[] | undefined>>;
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
+
+async function List({ searchParams }: { searchParams: Search }) {
   await requireAdmin();
-  const posts = await adminListPosts();
-  if (!posts.length)
+  const sp = await searchParams;
+  const q = one(sp.q);
+  const status = ["published", "draft"].includes(one(sp.status)) ? one(sp.status) : "";
+  const { items: posts, published, drafts, page, pages } = await adminListPosts({ status, q, page: Number.parseInt(one(sp.page), 10) || 1 });
+  const href = (s: string, n = 1) => {
+    const u = new URLSearchParams({ ...(s && { status: s }), ...(q && { q }), ...(n > 1 && { page: String(n) }) });
+    return `/admin/blog${u.size ? `?${u}` : ""}`;
+  };
+  if (!published && !drafts && !q)
     return (
       <div className="mt-6 rounded-2xl border-2 border-dashed border-[#1C2226]/15 p-10 text-center">
         <p className="font-bold">No posts yet</p>
@@ -40,7 +51,23 @@ async function List() {
       </div>
     );
   return (
-    <ul className="mt-6 grid grid-cols-1 gap-2.5">
+    <>
+    <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <nav aria-label="Filter by status" className="flex gap-1.5">
+        {[["", "All", published + drafts], ["published", "Published", published], ["draft", "Drafts", drafts]].map(([key, label, n]) => (
+          <Link key={key} href={href(String(key))} aria-current={status === key ? "page" : undefined} className={`shrink-0 rounded-full px-3.5 py-2 text-sm font-bold transition ${status === key ? "bg-[#1C2226] text-white" : "bg-white hover:bg-[#1C2226]/10"}`}>
+            {label} <span className="tabular-nums opacity-70">{n}</span>
+          </Link>
+        ))}
+      </nav>
+      <form action="/admin/blog" className="relative max-sm:w-full">
+        {status && <input type="hidden" name="status" value={status} />}
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#1C2226]/45" />
+        <input key={q} type="search" name="q" defaultValue={q} maxLength={80} aria-label="Search posts" placeholder="Title, category or tag" className="w-full rounded-full border border-[#1C2226]/15 bg-white py-2.5 pl-10 pr-4 text-[15px] outline-none focus:border-transparent focus:ring-2 focus:ring-[#EF7F1A] sm:w-72" />
+      </form>
+    </div>
+    {!posts.length && <p className="mt-5 rounded-2xl border-2 border-dashed border-[#1C2226]/15 bg-white p-10 text-center font-bold">{q ? `Nothing matches "${q}"` : "No posts here"}</p>}
+    <ul className="mt-5 grid grid-cols-1 gap-2.5">
       {posts.map((p) => (
         <li key={p.id}>
           <Link href={`/admin/blog/${p.id}`} className="flex items-center gap-3 rounded-2xl border border-[#1C2226]/10 bg-white p-2.5 transition hover:border-[#1C2226]/35 sm:gap-5 sm:p-3">
@@ -57,5 +84,7 @@ async function List() {
         </li>
       ))}
     </ul>
+    <Pager page={page} pages={pages} href={(n) => href(status, n)} />
+    </>
   );
 }

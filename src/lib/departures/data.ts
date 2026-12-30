@@ -26,16 +26,24 @@ export async function tourOptions() {
 }
 export type TourOption = Awaited<ReturnType<typeof tourOptions>>[number];
 
-export async function adminDepartures({ tour, past }: { tour: string; past: boolean }) {
+const PAGE_SIZE = 25;
+
+export async function adminDepartures({ tour, past, page }: { tour: string; past: boolean; page: number }) {
   const tours = await tourOptions();
   const now = today();
   const mine = tours.some((t) => t.id === tour) ? { tour } : {};
-  const [docs, upcoming, finished] = await Promise.all([
-    Departure.find({ ...mine, endDate: past ? { $lt: now } : { $gte: now } }).sort({ startDate: past ? -1 : 1 }).limit(300).lean(),
+  const [upcoming, finished] = await Promise.all([
     Departure.countDocuments({ ...mine, endDate: { $gte: now } }),
     Departure.countDocuments({ ...mine, endDate: { $lt: now } }),
   ]);
-  return { tours, upcoming, finished, items: docs.map((d) => ({ ...view(d), tour: tours.find((t) => t.id === String(d.tour))?.name ?? "Deleted tour" })) };
+  const pages = Math.max(1, Math.ceil((past ? finished : upcoming) / PAGE_SIZE));
+  const current = Math.min(Math.max(1, page), pages);
+  const docs = await Departure.find({ ...mine, endDate: past ? { $lt: now } : { $gte: now } })
+    .sort({ startDate: past ? -1 : 1, _id: 1 })
+    .skip((current - 1) * PAGE_SIZE)
+    .limit(PAGE_SIZE)
+    .lean();
+  return { tours, upcoming, finished, page: current, pages, items: docs.map((d) => ({ ...view(d), tour: tours.find((t) => t.id === String(d.tour))?.name ?? "Deleted tour" })) };
 }
 
 export async function adminDeparture(id: string) {

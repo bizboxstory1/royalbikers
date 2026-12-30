@@ -1,3 +1,4 @@
+import HeroVideo from "@/components/design/HeroVideo";
 import Image from "@/components/Image";
 import type { Metadata } from "next";
 import Link from "@/components/Link";
@@ -47,17 +48,7 @@ export default async function HomePreview() {
 
       {/* ================= HERO: video + tour search ================= */}
       <section className="relative flex min-h-[100svh] flex-col overflow-hidden text-white" style={{ background: c.graphite }}>
-        <video
-          className="absolute inset-0 size-full object-cover"
-          src="https://res.cloudinary.com/dnd8u5sll/video/upload/so_18,du_20,q_auto,w_1280,vc_h264,ac_none/v1797510471/hero_vog54b.mp4"
-          poster={photos.hero1}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden
-        />
+        <HeroVideo poster={photos.hero1} className="absolute inset-0" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/15 to-black/75" />
 
 

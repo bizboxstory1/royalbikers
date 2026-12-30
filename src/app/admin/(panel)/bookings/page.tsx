@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/auth";
 import { adminBookings } from "@/lib/bookings/data";
 import { BOOKING_STATUS, cash } from "@/lib/bookings/schema";
 import { activeGateways } from "@/lib/payments/settings";
+import Pager from "../../Pager";
 import { display } from "../../ui";
 import { Badge, dates } from "./bits";
 
@@ -78,13 +79,7 @@ async function List({ searchParams }: { searchParams: Search }) {
           <p className="mt-1 text-[#1C2226]/65">{q ? "Try a shorter search." : "Bookings made on the website show up on this page."}</p>
         </div>
       )}
-      {pages > 1 && (
-        <nav aria-label="Pages" className="mt-6 flex items-center justify-between gap-4 text-sm font-bold">
-          {page > 1 ? <Link href={href(status, page - 1)} className="rounded-xl bg-white px-4 py-2.5">Newer</Link> : <span />}
-          <span className="font-normal text-[#1C2226]/65">Page {page} of {pages}</span>
-          {page < pages ? <Link href={href(status, page + 1)} className="rounded-xl bg-white px-4 py-2.5">Older</Link> : <span />}
-        </nav>
-      )}
+      <Pager page={page} pages={pages} href={(n) => href(status, n)} />
     </>
   );
 }

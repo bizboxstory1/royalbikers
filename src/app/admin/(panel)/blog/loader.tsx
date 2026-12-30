@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
-import { adminAuthors, adminGetPost, adminListPosts } from "@/lib/blog/data";
+import { adminAuthors, adminGetPost, adminCategories } from "@/lib/blog/data";
 import { postSchema, type PostInput } from "@/lib/blog/schema";
 import { getTourCards } from "@/lib/tours/data";
 import BlogEditor from "./BlogEditor";
@@ -12,7 +12,7 @@ const blank = (): PostInput => ({ ...postSchema.parse({ title: "New post", slug:
 /** Loads everything the editor needs, for a new post (id null) or a saved one. */
 export default async function PostEditor({ id }: { id: string | null }) {
   await requireAdmin();
-  const [found, authors, { tours }, posts] = await Promise.all([id ? adminGetPost(id) : null, adminAuthors(), getTourCards(), adminListPosts()]);
+  const [found, authors, { tours }, categories] = await Promise.all([id ? adminGetPost(id) : null, adminAuthors(), getTourCards(), adminCategories()]);
   if (id && !found) notFound();
   // keep only what the form edits
   const initial = found ? postSchema.parse(found) : blank();
@@ -23,7 +23,7 @@ export default async function PostEditor({ id }: { id: string | null }) {
       initial={initial}
       authors={authors}
       tours={tours.map((t) => ({ slug: t.slug, name: t.name }))}
-      categories={[...new Set(posts.map((p) => p.category).filter(Boolean))].sort()}
+      categories={categories}
       site={SITE_URL}
       contact={await readContact()}
     />

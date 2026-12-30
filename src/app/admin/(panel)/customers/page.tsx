@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { Search } from "lucide-react";
 import { adminCustomers } from "@/lib/account/customers";
 import { requireAdmin } from "@/lib/auth";
+import Pager from "../../Pager";
 import { display } from "../../ui";
 
 export const metadata: Metadata = { title: "Customers" };
@@ -54,13 +55,7 @@ async function List({ searchParams }: { searchParams: Search }) {
           <p className="mt-1 text-[#1C2226]/65">{q ? "Try a shorter search." : "Anyone who books or signs in on the website shows up here."}</p>
         </div>
       )}
-      {pages > 1 && (
-        <nav aria-label="Pages" className="mt-6 flex items-center justify-between gap-4 text-sm font-bold">
-          {page > 1 ? <Link href={href(page - 1)} className="rounded-xl bg-white px-4 py-2.5">Newer</Link> : <span />}
-          <span className="font-normal text-[#1C2226]/65">Page {page} of {pages}</span>
-          {page < pages ? <Link href={href(page + 1)} className="rounded-xl bg-white px-4 py-2.5">Older</Link> : <span />}
-        </nav>
-      )}
+      <Pager page={page} pages={pages} href={href} />
     </>
   );
 }

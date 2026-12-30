@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "@/components/Image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { BedDouble, Clock, Mountain, Route as RouteIcon, Tent, Utensils } from "lucide-react";
 import ElevationChart from "./ElevationChart";
@@ -9,6 +9,18 @@ import { daySegments, type Pt, type Stop } from "@/lib/map/route";
 import type { TourDay } from "@/lib/tours/schema";
 
 const TourMap = dynamic(() => import("./TourMap"), { ssr: false, loading: () => <div className="size-full animate-pulse rounded-[1.25rem] bg-[#1C2226]/10" /> });
+
+/** The map is heavy: fetch it when the visitor scrolls towards it. */
+function Near({ children }: { children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "1000px 0px" });
+    if (box.current) io.observe(box.current);
+    return () => io.disconnect();
+  }, []);
+  return <div ref={box} className="size-full">{near ? children : <div className="size-full rounded-[1.25rem] bg-[#1C2226]/10" />}</div>;
+}
 
 const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const mealText = (m: TourDay["meals"]) => {
@@ -49,7 +61,7 @@ export default function RouteExperience({ days, line, stops, name, slug }: { day
         <div className="sticky top-14 z-20 -mx-4 mb-6 bg-[#E4E7E5] px-4 pb-2 pt-2 sm:-mx-8 sm:px-8 lg:order-2 lg:top-16 lg:mx-0 lg:mb-0 lg:h-[calc(100svh-5rem)] lg:self-start lg:bg-transparent lg:px-0 lg:py-4">
           <div className="flex h-[46svh] flex-col gap-2 lg:h-full lg:gap-3">
             <div className="min-h-0 flex-1">
-              <TourMap line={line} stops={stops} activeDay={active} hoverIndex={hover} name={name} slug={slug} />
+              <Near><TourMap line={line} stops={stops} activeDay={active} hoverIndex={hover} name={name} slug={slug} /></Near>
             </div>
             <div className="hidden rounded-[1.25rem] bg-white px-4 pb-1 pt-3 sm:block">
               <div className="mb-1 flex items-baseline justify-between text-sm">

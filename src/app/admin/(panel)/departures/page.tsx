@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { Plus } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { adminDepartures } from "@/lib/departures/data";
+import Pager from "../../Pager";
 import { display } from "../../ui";
 import { dates } from "../bookings/bits";
 import { TourPicker } from "./bits";
@@ -19,7 +20,8 @@ async function List({ searchParams }: { searchParams: Search }) {
   const sp = await searchParams;
   const past = one(sp.when) === "past";
   const tour = one(sp.tour);
-  const { items, tours, upcoming, finished } = await adminDepartures({ tour, past });
+  const { items, tours, upcoming, finished, page, pages } = await adminDepartures({ tour, past, page: Number.parseInt(one(sp.page), 10) || 1 });
+  const href = (n: number) => `/admin/departures?${new URLSearchParams({ ...(tour && { tour }), ...(past && { when: "past" }), ...(n > 1 && { page: String(n) }) })}`;
   const months = [...new Set(items.map((d) => month(d.start)))];
   const tab = (label: string, n: number, on: boolean, when?: string) => (
     <Link href={`/admin/departures?${new URLSearchParams({ ...(tour && { tour }), ...(when && { when }) })}`} aria-current={on ? "page" : undefined} className={`rounded-full px-3.5 py-2 text-sm font-bold ${on ? "bg-[#1C2226] text-white" : "bg-white hover:bg-[#1C2226]/10"}`}>
@@ -65,6 +67,7 @@ async function List({ searchParams }: { searchParams: Search }) {
           </ul>
         </section>
       ))}
+      <Pager page={page} pages={pages} href={href} />
       {!items.length && (
         <div className="rounded-2xl border-2 border-dashed border-[#1C2226]/15 bg-white p-10 text-center">
           <p className="text-lg font-bold">{past ? "No finished tours yet" : "No dates coming up"}</p>

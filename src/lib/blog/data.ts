@@ -62,13 +62,28 @@ export async function getPublishedPost(slug: string): Promise<{ post: Post } | {
 
 export const adminAuthors = authors;
 
-export async function adminListPosts() {
+/** Categories in use, for the picker in the editor. */
+export async function adminCategories() {
+  await connectDB();
+  return (await BlogPost.distinct("category")).filter(Boolean).sort();
+}
+
+export async function adminListPosts({ status, q, page }: { status: string; q: string; page: number }) {
   const team = await authors();
-  const docs = await BlogPost.find().sort(NEWEST).lean();
-  return docs.map((d) => {
+  const search = q.trim().slice(0, 80).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const match = search ? { $or: ["title", "category", "tags"].map((f) => ({ [f]: { $regex: search, $options: "i" } })) } : {};
+  const [published, drafts] = await Promise.all((["published", "draft"] as const).map((s) => BlogPost.countDocuments({ ...match, status: s })));
+  const size = 20;
+  const total = status === "published" ? published : status === "draft" ? drafts : published + drafts;
+  const pages = Math.max(1, Math.ceil(total / size));
+  const current = Math.min(Math.max(1, page), pages);
+  const filter = status === "published" || status === "draft" ? { ...match, status: status as "published" | "draft" } : match;
+  const docs = await BlogPost.find(filter).sort({ ...NEWEST, _id: 1 }).skip((current - 1) * size).limit(size).lean();
+  const items = docs.map((d) => {
     const p = toPost(d, team);
     return { ...card(p), status: p.status, faqs: p.faqs.length };
   });
+  return { items, published, drafts, page: current, pages };
 }
 
 export async function adminGetPost(id: string): Promise<Post | null> {

@@ -1,3 +1,4 @@
+import HeroVideo from "@/components/design/HeroVideo";
 import Image from "@/components/Image";
 import { getTeam, getTestimonials } from "@/lib/people/data";
 import type { Metadata } from "next";
@@ -37,7 +38,7 @@ export default async function DirectionC() {
 
       {/* Hero */}
       <section className="relative flex min-h-[100svh] flex-col overflow-hidden">
-        <video className="c-photo absolute inset-0 size-full object-cover opacity-50" src="https://res.cloudinary.com/dnd8u5sll/video/upload/so_18,du_20,q_auto,w_1280,vc_h264,ac_none/v1797510471/hero_vog54b.mp4" poster={photos.hero3} autoPlay muted loop playsInline preload="metadata" aria-hidden />
+        <HeroVideo poster={photos.hero3} className="c-photo absolute inset-0 opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-black/60" />
 
         <header className="relative z-40 flex items-center justify-between px-4 py-5 sm:px-8">

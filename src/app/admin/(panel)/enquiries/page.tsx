@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/auth";
 import { emailReady, teamEmails } from "@/lib/email";
 import { listEnquiries } from "@/lib/enquiries/data";
 import { ENQUIRY_STATUS, isEnquiryStatus } from "@/lib/enquiries/schema";
+import Pager from "../../Pager";
 import { display } from "../../ui";
 import EnquiryCard from "./EnquiryCard";
 
@@ -21,7 +22,7 @@ async function Inbox({ searchParams }: { searchParams: PageProps<"/admin/enquiri
   const sp = await searchParams;
   const status = isEnquiryStatus(one(sp.status)) ? one(sp.status) : "all";
   const q = one(sp.q);
-  const { items, total, pages, page, counts } = await listEnquiries({ status, q, page: Number.parseInt(one(sp.page), 10) || 1 });
+  const { items, pages, page, counts } = await listEnquiries({ status, q, page: Number.parseInt(one(sp.page), 10) || 1 });
   const all = Object.entries(counts).reduce((n, [k, v]) => (k === "spam" ? n : n + (v ?? 0)), 0);
 
   const href = (to: { status?: string; page?: number }) => {
@@ -72,15 +73,7 @@ async function Inbox({ searchParams }: { searchParams: PageProps<"/admin/enquiri
         </div>
       )}
 
-      {pages > 1 && (
-        <nav aria-label="Pages" className="mt-6 flex items-center justify-between gap-4 text-sm font-bold">
-          {page > 1 ? <Link href={href({ page: page - 1 })} className="rounded-xl bg-white px-4 py-2.5 hover:bg-[#1C2226]/10">Newer</Link> : <span />}
-          <span className="font-normal text-[#1C2226]/60">
-            Page {page} of {pages}, {total} enquiries
-          </span>
-          {page < pages ? <Link href={href({ page: page + 1 })} className="rounded-xl bg-white px-4 py-2.5 hover:bg-[#1C2226]/10">Older</Link> : <span />}
-        </nav>
-      )}
+      <Pager page={page} pages={pages} href={(n) => href({ page: n })} />
     </>
   );
 }

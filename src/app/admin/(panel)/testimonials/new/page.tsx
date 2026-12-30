@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { requireAdmin } from "@/lib/auth";
-import { adminListTours } from "@/lib/tours/data";
+import { tourOptions } from "@/lib/departures/data";
 import PersonEditor from "../../people/PersonEditor";
 
 export const metadata: Metadata = { title: "New testimonial" };
 
 async function Editor() {
   await requireAdmin();
-  const tours = await adminListTours();
-  return <PersonEditor kind="testimonials" item={null} tours={tours.map((t) => ({ id: t.id, title: t.title }))} />;
+  const tours = await tourOptions();
+  return <PersonEditor kind="testimonials" item={null} tours={tours.map((t) => ({ id: t.id, title: t.name }))} />;
 }
 
 export default function Page() {

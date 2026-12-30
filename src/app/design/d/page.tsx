@@ -1,3 +1,4 @@
+import HeroVideo from "@/components/design/HeroVideo";
 import Image from "@/components/Image";
 import type { Metadata } from "next";
 import { Saira } from "next/font/google";
@@ -81,17 +82,7 @@ export default function DirectionD() {
 
       {/* ---------- Hero: video (old site) + livery band (A) ---------- */}
       <section className="relative h-[100svh] min-h-[620px] overflow-hidden text-white" style={{ background: c.graphite }}>
-        <video
-          className="absolute inset-0 size-full object-cover"
-          src="https://res.cloudinary.com/dnd8u5sll/video/upload/so_18,du_20,q_auto,w_1280,vc_h264,ac_none/v1797510471/hero_vog54b.mp4"
-          poster={photos.hero1}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden
-        />
+        <HeroVideo poster={photos.hero1} className="absolute inset-0" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/10 to-black/70" />
 
         <header className="relative z-40 mx-auto flex max-w-[90rem] items-center justify-between px-4 py-5 sm:px-8">

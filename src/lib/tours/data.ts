@@ -154,14 +154,17 @@ export async function listCategories(): Promise<CategoryRecord[]> {
   return docs.map((c) => ({ id: String(c._id), name: c.name, slug: c.slug, description: c.description ?? "", order: c.order ?? 0 }));
 }
 
-export async function adminListTours() {
+export async function adminListTours(page: number) {
   await connectDB();
+  const size = 20;
+  const pages = Math.max(1, Math.ceil((await Tour.countDocuments()) / size));
+  const current = Math.min(Math.max(1, page), pages);
   const [docs, counts] = await Promise.all([
-    Tour.find().sort({ order: 1, createdAt: 1 }).select("title slug status featured destination nights hero updatedAt").lean(),
+    Tour.find().sort({ order: 1, createdAt: 1, _id: 1 }).skip((current - 1) * size).limit(size).select("title slug status featured destination nights hero updatedAt").lean(),
     Departure.aggregate<{ _id: unknown; n: number }>([{ $match: { startDate: { $gte: new Date() } } }, { $group: { _id: "$tour", n: { $sum: 1 } } }]),
   ]);
   const upcoming = new Map(counts.map((c) => [String(c._id), c.n]));
-  return docs.map((d) => ({
+  const items = docs.map((d) => ({
     id: String(d._id),
     title: d.title,
     slug: d.slug,
@@ -173,6 +176,7 @@ export async function adminListTours() {
     updatedAt: d.updatedAt ? new Date(d.updatedAt).toISOString() : "",
     upcoming: upcoming.get(String(d._id)) ?? 0,
   }));
+  return { items, page: current, pages };
 }
 
 export async function adminGetTour(id: string): Promise<TourRecord | null> {

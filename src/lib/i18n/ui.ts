@@ -330,6 +330,9 @@ Next photo | Nächstes Foto | Photo suivante | Foto siguiente
 Full screen | Vollbild | Plein écran | Pantalla completa
 Before you ride | Bevor du losfährst | Avant de partir | Antes de salir
 What it costs, when to go, and what the roads are really like. Written for riders planning India, Nepal and Bhutan. | Was es kostet, wann du fahren solltest und wie die Straßen wirklich sind. Für alle, die Indien, Nepal und Bhutan planen. | Combien ça coûte, quand partir et à quoi ressemblent vraiment les routes. Pour préparer l'Inde, le Népal et le Bhoutan. | Cuánto cuesta, cuándo ir y cómo son de verdad las carreteras. Para quienes planean India, Nepal y Bután.
+Newer posts | Neuere Beiträge | Articles plus récents | Entradas más recientes
+Older posts | Ältere Beiträge | Articles plus anciens | Entradas anteriores
+Blog pages | Blog-Seiten | Pages du blog | Páginas del blog
 All posts | Alle Beiträge | Tous les articles | Todas las entradas
 min read | Min. Lesezeit | min de lecture | min de lectura
 Keep reading | Weiterlesen | À lire ensuite | Sigue leyendo

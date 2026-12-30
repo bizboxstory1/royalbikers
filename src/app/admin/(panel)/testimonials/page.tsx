@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { requireAdmin } from "@/lib/auth";
 import { adminListTestimonials } from "@/lib/people/data";
-import { adminListTours } from "@/lib/tours/data";
+import { tourOptions } from "@/lib/departures/data";
 import { display } from "../../ui";
 import PeopleManager from "../people/PeopleManager";
 
@@ -10,8 +10,8 @@ export const metadata: Metadata = { title: "Testimonials" };
 
 async function List() {
   await requireAdmin();
-  const [items, tours] = await Promise.all([adminListTestimonials(), adminListTours()]);
-  return <PeopleManager kind="testimonials" items={items} tours={tours.map((t) => ({ id: t.id, title: t.title }))} />;
+  const [items, tours] = await Promise.all([adminListTestimonials(), tourOptions()]);
+  return <PeopleManager kind="testimonials" items={items} tours={tours.map((t) => ({ id: t.id, title: t.name }))} />;
 }
 
 export default function Page() {

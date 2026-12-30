@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { adminGetTestimonial } from "@/lib/people/data";
-import { adminListTours } from "@/lib/tours/data";
+import { tourOptions } from "@/lib/departures/data";
 import PersonEditor from "../../people/PersonEditor";
 
 export const metadata: Metadata = { title: "Edit testimonial" };
@@ -11,10 +11,10 @@ export const metadata: Metadata = { title: "Edit testimonial" };
 async function Editor({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   await requireAdmin();
-  const [item, tours] = await Promise.all([adminGetTestimonial(id), adminListTours()]);
+  const [item, tours] = await Promise.all([adminGetTestimonial(id), tourOptions()]);
   if (!item) notFound();
   // the key gives the form a fresh start whenever the saved entry has changed
-  return <PersonEditor key={JSON.stringify(item)} kind="testimonials" item={item} tours={tours.map((t) => ({ id: t.id, title: t.title }))} />;
+  return <PersonEditor key={JSON.stringify(item)} kind="testimonials" item={item} tours={tours.map((t) => ({ id: t.id, title: t.name }))} />;
 }
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {

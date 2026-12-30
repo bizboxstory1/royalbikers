@@ -6,6 +6,7 @@ import { CalendarDays, ExternalLink, Pencil, Plus, Star } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { adminListTours } from "@/lib/tours/data";
 import { DESTINATIONS } from "@/lib/tours/schema";
+import Pager from "../../Pager";
 import { display } from "../../ui";
 import { thumb } from "@/lib/images";
 import DuplicateButton from "./DuplicateButton";
@@ -21,9 +22,11 @@ const ago = (iso: string) => {
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 };
 
-async function ToursList() {
+type Search = PageProps<"/admin/tours">["searchParams"];
+
+async function ToursList({ searchParams }: { searchParams: Search }) {
   await requireAdmin();
-  const tours = await adminListTours();
+  const { items: tours, page, pages } = await adminListTours(Number.parseInt(String((await searchParams).page), 10) || 1);
   if (!tours.length)
     return (
       <div className="rounded-2xl border-2 border-dashed border-[#1C2226]/15 bg-white p-10 text-center">
@@ -35,6 +38,7 @@ async function ToursList() {
       </div>
     );
   return (
+    <>
     <ul className="grid gap-3">
       {tours.map((t) => (
         <li key={t.id} className="group grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-x-3 gap-y-2.5 rounded-2xl border border-[#1C2226]/10 bg-white p-3 sm:gap-4 transition hover:border-[#1C2226]/25 sm:grid-cols-[7.5rem_minmax(0,1fr)_auto]">
@@ -70,10 +74,12 @@ async function ToursList() {
         </li>
       ))}
     </ul>
+    <Pager page={page} pages={pages} href={(n) => `/admin/tours${n > 1 ? `?page=${n}` : ""}`} />
+    </>
   );
 }
 
-export default function Page() {
+export default function Page({ searchParams }: { searchParams: Search }) {
   return (
     <div className="mx-auto max-w-6xl">
       <div className="mb-5 flex sm:mb-8 flex-wrap items-end justify-between gap-4">
@@ -86,7 +92,7 @@ export default function Page() {
         </Link>
       </div>
       <Suspense fallback={<div className="grid gap-3">{[0, 1, 2].map((i) => <div key={i} className="h-28 animate-pulse rounded-2xl bg-[#1C2226]/5" />)}</div>}>
-        <ToursList />
+        <ToursList searchParams={searchParams} />
       </Suspense>
     </div>
   );
