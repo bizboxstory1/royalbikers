@@ -5,7 +5,7 @@ import { daySegments, km, thin, type Pt, type Stop } from "@/lib/map/route";
 import { adminGetTour, listPublishedTours, type TourRecord } from "@/lib/tours/data";
 import { Departure } from "@/models/Departure";
 import { TrackPoint } from "@/models/TrackPoint";
-import type { LiveTour, LiveView } from "./types";
+import type { LiveTour, LiveView, SampleDay } from "./types";
 
 const DAY = 864e5;
 const INDIA = 5.5 * 36e5; // days change at midnight in India
@@ -89,6 +89,20 @@ async function demo(): Promise<{ tour: LiveTour; live: LiveView } | null> {
     tour: tourPart(t, start, end, true),
     live: { state: "live", now, day, last: { lat: p[1], lng: p[0], at: now - 20e3, altM: p[2] ?? null, near: near(t.route.stops as Stop[], p[1], p[0]) }, earlier: line.slice(0, from + 1), today: line.slice(from, at + 1) },
   };
+}
+
+/** For the phone on the home page: one day of a real tour, with the road ridden that day. */
+export async function sampleDay(): Promise<SampleDay | null> {
+  const t = (await listPublishedTours()).find((x) => (x.route?.line?.length ?? 0) > 100);
+  if (!t) return null;
+  const line = t.route.line as Pt[];
+  const stops = t.route.stops as Stop[];
+  const segs = [...daySegments(line, stops)].filter(([day, [a, b]]) => b - a > 20 && t.itinerary[day - 1]);
+  const [day, [from, to]] = segs.find(([n]) => n === 4) ?? segs[Math.min(1, segs.length - 1)] ?? [];
+  if (!day || from === undefined || to === undefined) return null;
+  const plan = t.itinerary[day - 1];
+  const flat = (pts: Pt[], max: number) => thin(pts, max).map((p): Pt => [Number(p[0].toFixed(5)), Number(p[1].toFixed(5))]);
+  return { name: t.title, day, total: t.itinerary.length, title: plan.title, km: plan.distanceKm ?? null, overnight: plan.overnight, route: flat(line, 700), earlier: flat(line.slice(0, from + 1), 300), today: flat(line.slice(from, to + 1), 300), stops };
 }
 
 export async function liveTour(code: string): Promise<{ tour: LiveTour; live: LiveView } | null> {

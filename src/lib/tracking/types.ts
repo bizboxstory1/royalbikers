@@ -22,5 +22,7 @@ export type LiveTour = {
   stops: Stop[];
 };
 
+export type SampleDay = { name: string; day: number; total: number; title: string; km: number | null; overnight: string; route: Pt[]; earlier: Pt[]; today: Pt[]; stops: Stop[] };
+
 /** For the Traccar Client app: every minute or 200 metres while riding, and a sign of life every 10 minutes when stopped. */
 export const phoneSettings = (key: string) => new URLSearchParams({ id: key, interval: "60", distance: "200", heartbeat: "600", accuracy: "high", buffer: "true" });

@@ -140,8 +140,9 @@ Day | Tag | Jour | Día
 Share | Teilen | Partager | Compartir
 Call team | Team anrufen | Appeler l'équipe | Llamar al equipo
 Link shared on WhatsApp | Link per WhatsApp geteilt | Lien partagé sur WhatsApp | Enlace compartido por WhatsApp
-Opened by # family members | Von # Angehörigen geöffnet | Ouvert par # proches | Abierto por # familiares
-Crossed Khardung La | Khardung La überquert | Khardung La franchi | Khardung La superado
+Opens without an app or login | Öffnet sich ohne App und ohne Login | S’ouvre sans appli ni compte | Se abre sin app ni cuenta
+A new location every minute | Jede Minute ein neuer Standort | Une nouvelle position chaque minute | Una nueva ubicación cada minuto
+From the guide's phone | Vom Handy des Guides | Depuis le téléphone du guide | Desde el móvil del guía
 # m, # min ago | # m, vor # Min. | # m, il y a # min | # m, hace # min
 No signal? Family sees the last known spot. | Kein Netz? Die Familie sieht den letzten bekannten Ort. | Pas de réseau ? Vos proches voient la dernière position. | ¿Sin señal? La familia ve la última posición.
 Why riders come back to Royal Bikers | Warum Fahrer zu Royal Bikers zurückkommen | Pourquoi les motards reviennent chez Royal Bikers | Por qué los moteros vuelven a Royal Bikers

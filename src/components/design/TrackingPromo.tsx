@@ -2,9 +2,15 @@
 
 import Link from "@/components/Link";
 import Image from "@/components/Image";
-import { useRef, type CSSProperties } from "react";
-import { Mountain, Phone, Share2 } from "lucide-react";
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { MapPin } from "lucide-react";
+import type { SampleDay } from "@/lib/tracking/types";
 import { WhatsAppIcon } from "./Floating";
+
+const PhoneMap = dynamic(() => import("./PhoneMap"), { ssr: false });
+/** Shown until the real day has loaded */
+const FIRST = { name: "Ultimate Himalayan Adventure", day: 4, total: 11, title: "Nubra Valley to Pangong Tso", km: 200, overnight: "Pangong lake campsite" };
 
 type Tone = "light" | "dark" | "spruce";
 
@@ -20,7 +26,7 @@ const steps = [
   { title: "They follow the ride", text: "The map shows where the group is, today's route and the day's plan." },
 ];
 
-/** Paper-map style mini map shown inside the phone */
+/** A drawn map, for visitors who save data or whose map did not load */
 function MiniMap() {
   return (
     <svg viewBox="0 0 300 420" className="size-full" aria-hidden>
@@ -71,6 +77,35 @@ export default function TrackingPromo({
 }) {
   const t = tones[tone];
   const stage = useRef<HTMLDivElement>(null);
+  const [sample, setSample] = useState<SampleDay | null>(null);
+  const [drawn, setDrawn] = useState(false);
+  const [near, setNear] = useState("");
+  const fail = useCallback(() => setDrawn(true), []);
+  const plan = sample ?? FIRST;
+
+  // the map is heavy, so it loads only when the visitor gets close to it
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    let stop = false;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return fail();
+        fetch("/api/track/sample")
+          .then((r) => (r.ok ? (r.json() as Promise<SampleDay>) : Promise.reject(new Error(String(r.status)))))
+          .then((d) => !stop && setSample(d))
+          .catch(() => !stop && fail());
+      },
+      { rootMargin: "500px 0px" },
+    );
+    io.observe(el);
+    return () => {
+      stop = true;
+      io.disconnect();
+    };
+  }, [fail]);
 
   const onMove = (e: React.PointerEvent) => {
     const el = stage.current;
@@ -152,61 +187,64 @@ export default function TrackingPromo({
           >
             {/* phone */}
             <div className="absolute left-1/2 top-1/2 h-[720px] w-[356px] -translate-x-1/2 -translate-y-1/2 rounded-[3.4rem] bg-[#111] p-[11px] ring-1 ring-white/10 max-sm:scale-[.72] shadow-[30px_40px_80px_rgba(0,0,0,.45)] [transform:translateZ(0)]">
-              <div className="relative size-full overflow-hidden rounded-[2.4rem] bg-[#ECE6D8]">
-                <div className="absolute inset-0">
-                  <MiniMap />
+              <div className="relative size-full overflow-hidden rounded-[2.4rem] bg-[#D6DDD5]">
+                <div className="absolute inset-0" aria-hidden>
+                  {drawn ? <MiniMap /> : sample && <PhoneMap day={sample} onNear={setNear} onFail={fail} />}
                 </div>
                 {/* status bar + island */}
-                <div className="absolute inset-x-0 top-0 flex items-center justify-between px-6 pt-3 text-xs font-bold text-[#1C2226]">
+                <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-6 pt-3 text-xs font-bold text-[#1C2226]">
                   <span>9:41</span>
                   <span className="h-6 w-24 rounded-full bg-[#111]" />
                   <span>4G</span>
                 </div>
-                <div className="absolute inset-x-3 top-12 flex items-center justify-between rounded-2xl bg-white/95 px-4 py-2.5 shadow">
+                <div className="absolute inset-x-3 top-12 z-20 flex items-center justify-between rounded-2xl bg-white/95 px-4 py-2.5 shadow">
                   <Image src="/brand/logo.png" width={135} height={48} alt="" className="h-6 w-auto" />
                   <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[#1C2226]/70">
                     <span className="size-2 rounded-full bg-[#22C55E]" /> Live
                   </span>
                 </div>
                 {/* bottom sheet */}
-                <div className="absolute inset-x-2 bottom-2 rounded-[1.8rem] bg-white p-4 text-[#1C2226] shadow-lg">
-                  <p className="text-[11px] font-semibold text-[#1C2226]/60">Ultimate Himalayan Adventure</p>
-                  <p className={`${font} mt-0.5 text-2xl leading-tight`}>Day 4: Nubra to Pangong Tso</p>
+                <div className="absolute inset-x-2 bottom-2 z-20 rounded-[1.8rem] bg-white p-4 text-[#1C2226] shadow-lg">
+                  <p className="text-[11px] font-semibold text-[#1C2226]/70" translate="no">{plan.name}</p>
+                  <p className={`${font} mt-0.5 truncate text-2xl leading-tight`}>{near ? `Near ${near}` : "On the road"}</p>
+                  <p className="mt-1 flex items-center gap-1.5 text-[11px] font-bold">
+                    <span className="size-2 rounded-full bg-[#2E9E5B] motion-safe:animate-pulse" /> <span>Updated just now</span>
+                  </p>
                   <div className="mt-3 flex items-center gap-2 text-[11px] text-[#1C2226]/60">
                     <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#E4E7E5]">
-                      <span className="block h-full w-[36%] rounded-full bg-[#EF7F1A]" />
+                      <span className="block h-full rounded-full bg-[#EF7F1A]" style={{ width: `${(plan.day / plan.total) * 100}%` }} />
                     </span>
-                    Day 4 of 11
+                    <span>{`Day ${plan.day} of ${plan.total}`}</span>
                   </div>
-                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs font-bold">
-                    <span className="flex items-center justify-center gap-1.5 rounded-xl bg-[#25D366] py-2 text-white">
-                      <Share2 className="size-3.5" /> Share
-                    </span>
-                    <span className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1C2226] py-2 text-white">
-                      <Phone className="size-3.5" /> Call team
-                    </span>
-                  </div>
+                  <p className="mt-2.5 truncate text-sm font-bold">{plan.title}</p>
+                  <dl className="mt-1.5 grid gap-1 text-xs [&>div]:flex [&>div]:justify-between [&>div]:gap-4 [&_dd]:truncate [&_dd]:font-bold">
+                    {plan.km ? <div><dt>Distance today</dt><dd>{`${plan.km} km`}</dd></div> : null}
+                    {plan.overnight ? <div><dt>Tonight</dt><dd translate="no">{plan.overnight}</dd></div> : null}
+                  </dl>
+                  <span className="mt-3 flex items-center justify-center gap-1.5 rounded-full bg-[#1E3B34] py-2.5 text-xs font-bold text-white">
+                    <WhatsAppIcon className="size-3.5" /> <span>Share on WhatsApp</span>
+                  </span>
                 </div>
               </div>
             </div>
 
             {/* floating chips at different depths */}
-            <div className={`${chip} rb-float left-0 top-24 bg-white text-[#1C2226] [transform:translateZ(90px)] max-sm:hidden`}>
+            <div className={`${chip} rb-float left-0 top-3 bg-white text-[#1C2226] [transform:translateZ(90px)] max-sm:hidden`}>
               <span className="grid size-9 place-items-center rounded-full bg-[#25D366] text-white">
                 <WhatsAppIcon className="size-5" />
               </span>
               <span>
                 Link shared on WhatsApp
-                <span className="block text-xs font-normal text-[#1C2226]/60">Opened by 3 family members</span>
+                <span className="block text-xs font-normal text-[#1C2226]/60">Opens without an app or login</span>
               </span>
             </div>
-            <div className={`${chip} rb-float right-0 top-[44%] bg-[#1C2226] text-white [animation-delay:-2s] [transform:translateZ(140px)] max-sm:hidden`}>
+            <div className={`${chip} rb-float right-0 top-[50%] bg-[#1C2226] text-white [animation-delay:-2s] [transform:translateZ(140px)] max-sm:hidden`}>
               <span className="grid size-9 place-items-center rounded-full bg-[#EF7F1A] text-[#1C2226]">
-                <Mountain className="size-5" />
+                <MapPin className="size-5" />
               </span>
               <span>
-                Crossed Khardung La
-                <span className="block text-xs font-normal text-white/60">5,359 m, 2 min ago</span>
+                A new location every minute
+                <span className="block text-xs font-normal text-white/60">From the guide&apos;s phone</span>
               </span>
             </div>
             <div className={`${chip} rb-float bottom-6 left-0 bg-white text-[#1C2226] [animation-delay:-3.5s] [transform:translateZ(60px)] max-sm:hidden`}>
@@ -216,6 +254,12 @@ export default function TrackingPromo({
           </div>
         </div>
 
+        {sample && !drawn && (
+          <p translate="no" className={`-mt-10 text-center text-xs max-sm:-mt-6 ${flip ? "lg:col-start-1" : "lg:col-start-2"}`} style={{ color: t.muted }}>
+            Map: <a href="https://openfreemap.org" target="_blank" rel="noreferrer" className="underline">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer" className="underline">OpenMapTiles</a>, data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">OpenStreetMap</a>, terrain from Mapzen
+          </p>
+        )}
+
         {/* phones: the same updates, stacked under the phone instead of floating over it */}
         <ul className="-mt-4 grid gap-2.5 sm:hidden">
           <li className="flex items-center gap-3 rounded-2xl bg-white px-3.5 py-2.5 text-sm font-semibold text-[#1C2226] shadow-[0_10px_24px_rgba(0,0,0,.18)]">
@@ -224,16 +268,16 @@ export default function TrackingPromo({
             </span>
             <span>
               Link shared on WhatsApp
-              <span className="block text-xs font-normal text-[#1C2226]/60">Opened by 3 family members</span>
+              <span className="block text-xs font-normal text-[#1C2226]/60">Opens without an app or login</span>
             </span>
           </li>
           <li className="flex items-center gap-3 rounded-2xl bg-[#1C2226] px-3.5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(0,0,0,.18)] ring-1 ring-white/10">
             <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#EF7F1A] text-[#1C2226]">
-              <Mountain className="size-4" />
+              <MapPin className="size-4" />
             </span>
             <span>
-              Crossed Khardung La
-              <span className="block text-xs font-normal text-white/60">5,359 m, 2 min ago</span>
+              A new location every minute
+              <span className="block text-xs font-normal text-white/60">From the guide&apos;s phone</span>
             </span>
           </li>
           <li className="flex items-center gap-3 rounded-2xl bg-white px-3.5 py-2.5 text-sm font-semibold text-[#1C2226] shadow-[0_10px_24px_rgba(0,0,0,.18)]">
