@@ -21,14 +21,27 @@ export default function HeroVideo({ poster, className }: { poster: string; class
       const t = setTimeout(start, 0);
       return () => clearTimeout(t);
     }
+    // On a slow connection one late file can hold the load event back for a long time
+    const t = setTimeout(start, 3000);
     window.addEventListener("load", start, { once: true });
-    return () => window.removeEventListener("load", start);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("load", start);
+    };
   }, []);
   // React leaves the muted attribute out, and phones only start a silent film by themselves
   useEffect(() => {
-    if (!src || !video.current) return;
-    video.current.muted = true;
-    video.current.play().catch(() => {});
+    const film = video.current;
+    if (!src || !film) return;
+    film.muted = true;
+    const play = () => {
+      if (film.paused && !document.hidden) film.play().catch(() => {});
+    };
+    play();
+    // A browser that refuses at first (low battery, hidden tab) allows it after a touch or on return
+    const events = ["pointerdown", "touchend", "keydown", "visibilitychange"];
+    events.forEach((e) => document.addEventListener(e, play, { passive: true }));
+    return () => events.forEach((e) => document.removeEventListener(e, play));
   }, [src]);
 
   return (
