@@ -2,7 +2,7 @@
 export const business = {
   name: "Royal Bikers",
   legalName: "Bikers Essentials Private Limited",
-  description: "Guided Royal Enfield motorcycle tours in India, Nepal and Bhutan.",
+  description: "Guided Royal Enfield motorcycle tours in India.",
   founded: "2013",
   founders: ["Manish Bhaskar", "Sakshi Bhasin"],
   email: "info@royalbikers.com",

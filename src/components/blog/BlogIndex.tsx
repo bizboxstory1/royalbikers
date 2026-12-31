@@ -43,8 +43,8 @@ export async function blogMetadata(params: ListParams): Promise<Metadata> {
   const d = await load(params).catch(() => null);
   if (!d) return { title: "Page not found | Royal Bikers" };
   const n = d.page > 1 ? `, Page ${d.page}` : "";
-  const title = d.cat ? `${d.cat.name}: Motorcycle Touring Blog${n} | Royal Bikers` : `Motorcycle Touring Blog: India, Nepal and Bhutan${n} | Royal Bikers`;
-  const description = "Ride guides, costs, best months and stories from the road for Royal Enfield tours in India, Nepal and Bhutan.";
+  const title = d.cat ? `${d.cat.name}: Motorcycle Touring Blog${n} | Royal Bikers` : `Motorcycle Touring Blog: India${n} | Royal Bikers`;
+  const description = "Ride guides, costs, best months and stories from the road for Royal Enfield tours in India.";
   const path = address(d.cat?.slug ?? "", d.page);
   return { title: { absolute: title }, description, alternates: { canonical: SITE + path, languages: languageLinks(SITE, path) }, openGraph: { type: "website", url: SITE + path, title, description, siteName: "Royal Bikers" } };
 }
@@ -61,7 +61,7 @@ export default function BlogIndex({ params }: { params: Promise<ListParams> }) {
             <Link href="/blog" className="hover:text-white">Blog</Link>
           </nav>
           <h1 className={`${display} text-[clamp(2.1rem,7vw,6rem)] leading-[0.88]`}>Before you ride</h1>
-          <p className="mt-4 max-w-xl text-lg leading-snug text-white/80">What it costs, when to go, and what the roads are really like. Written for riders planning India, Nepal and Bhutan.</p>
+          <p className="mt-4 max-w-xl text-lg leading-snug text-white/80">What it costs, when to go, and what the roads are really like. Written for riders planning India.</p>
         </div>
       </section>
       <main id="posts" className={`${wrap} py-10 sm:py-16`}>

@@ -11,7 +11,7 @@ import { languageLinks } from "@/lib/i18n/paths";
 const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const wrap = "mx-auto w-full max-w-[90rem] px-4 sm:px-8";
 
-const title = "Motorcycle Tours in India, Nepal and Bhutan | Royal Bikers";
+const title = "Motorcycle Tours in India | Royal Bikers";
 const description = "Guided Royal Enfield tours with dates, prices and seats left. Filter by destination, month and the kind of riding you like.";
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -48,7 +48,7 @@ export default async function ToursPage() {
             <span aria-current="page">Tours</span>
           </nav>
           <h1 className={`${display} max-w-4xl text-[clamp(2.1rem,7vw,6.5rem)] leading-[0.88]`}>Pick your road</h1>
-          <p className="mt-3 max-w-xl text-lg leading-snug text-white/90 sm:mt-5 sm:text-xl">Guided Royal Enfield tours in India, Nepal and Bhutan. Choose by month, by place or by the kind of riding you like.</p>
+          <p className="mt-3 max-w-xl text-lg leading-snug text-white/90 sm:mt-5 sm:text-xl">Guided Royal Enfield tours in India. Choose by month, by place or by the kind of riding you like.</p>
         </div>
       </section>
 

@@ -13,7 +13,7 @@ const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const wrap = "mx-auto w-full max-w-[90rem] px-4 sm:px-8";
 const PATH = "/customise-my-tours";
 
-const title = "Custom Motorcycle Tours in India, Nepal and Bhutan | Royal Bikers";
+const title = "Custom Motorcycle Tours in India | Royal Bikers";
 const description = "Plan a private Royal Enfield tour on your own dates. Choose the places, the length, the hotels and who rides, and Royal Bikers will build the route with you.";
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -40,7 +40,7 @@ export default async function CustomisePage() {
       description,
       url: SITE + PATH,
       provider: { "@type": "TravelAgency", "@id": `${SITE}/#business`, name: "Royal Bikers", url: SITE },
-      areaServed: ["India", "Nepal", "Bhutan"].map((name) => ({ "@type": "Country", name })),
+      areaServed: ["India"].map((name) => ({ "@type": "Country", name })),
     },
     {
       "@context": "https://schema.org",
@@ -65,7 +65,7 @@ export default async function CustomisePage() {
             <span aria-current="page">Customise my tour</span>
           </nav>
           <h1 className={`${display} max-w-4xl text-[clamp(2.1rem,7vw,6.5rem)] leading-[0.88]`}>Your group, your dates, your route</h1>
-          <p className="mt-3 max-w-xl text-lg leading-snug text-white/90 sm:mt-5 sm:text-xl">Plan a private motorcycle tour in India, Nepal or Bhutan. Start from one of our rides or from a blank map.</p>
+          <p className="mt-3 max-w-xl text-lg leading-snug text-white/90 sm:mt-5 sm:text-xl">Plan a private motorcycle tour in India. Start from one of our rides or from a blank map.</p>
         </div>
       </section>
 

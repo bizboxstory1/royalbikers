@@ -19,7 +19,7 @@ British pound | Britisches Pfund | Livre sterling | Libra esterlina
 Indian rupee | Indische Rupie | Roupie indienne | Rupia india
 US dollar | US-Dollar | Dollar américain | Dólar estadounidense
 Euro | Euro | Euro | Euro
-Ladakh, Spiti, Nepal, Bhutan and more | Ladakh, Spiti, Nepal, Bhutan und mehr | Ladakh, Spiti, Népal, Bhoutan et plus | Ladakh, Spiti, Nepal, Bután y más
+Ladakh, Spiti, Rajasthan, Kerala and more | Ladakh, Spiti, Rajasthan, Kerala und mehr | Ladakh, Spiti, Rajasthan, Kerala et plus | Ladakh, Spiti, Rajasthan, Kerala y más
 Availability | Verfügbarkeit | Disponibilités | Disponibilidad
 Pick a tour and a date | Tour und Termin wählen | Choisissez un circuit et une date | Elige ruta y fecha
 Follow the group live | Die Gruppe live verfolgen | Suivez le groupe en direct | Sigue al grupo en directo
@@ -30,9 +30,9 @@ Blog | Blog | Blog | Blog
 Departures | Termine | Départs | Salidas
 Riding since # | Unterwegs seit # | Sur la route depuis # | En ruta desde #
 Stories from the road | Geschichten von unterwegs | Récits de la route | Historias de la carretera
-Guided Royal Enfield tours in India, Nepal and Bhutan | Geführte Royal-Enfield-Touren in Indien, Nepal und Bhutan | Circuits guidés en Royal Enfield en Inde, au Népal et au Bhoutan | Rutas guiadas en Royal Enfield por India, Nepal y Bután
+Guided Royal Enfield tours in India | Geführte Royal-Enfield-Touren in Indien | Circuits guidés en Royal Enfield en Inde | Rutas guiadas en Royal Enfield por India
 Official tour partner | Offizieller Tourpartner | Partenaire officiel | Socio oficial de rutas
-Guided Royal Enfield tours in India, Nepal and Bhutan since 2013 | Geführte Royal-Enfield-Touren in Indien, Nepal und Bhutan seit 2013 | Circuits guidés en Royal Enfield en Inde, au Népal et au Bhoutan depuis 2013 | Rutas guiadas en Royal Enfield por India, Nepal y Bután desde 2013
+Guided Royal Enfield tours in India since 2013 | Geführte Royal-Enfield-Touren in Indien seit 2013 | Circuits guidés en Royal Enfield en Inde depuis 2013 | Rutas guiadas en Royal Enfield por India desde 2013
 Ride the Himalaya with people who live there | Durch den Himalaya mit Menschen, die dort leben | L'Himalaya à moto avec ceux qui y vivent | Recorre el Himalaya con quienes viven allí
 Any destination | Jedes Ziel | Partout | Todos
 All destinations | Alle Ziele | Toutes les destinations | Todos los destinos
@@ -154,7 +154,7 @@ Royal Bikers supports projects in Ladakh, like warm clothes for children in Puga
 Easy from the UK | Einfach ab Großbritannien | Facile depuis le Royaume-Uni | Fácil desde el Reino Unido
 See prices and pay in pounds. Read our guides on flights, visas and what's included before you book. | Preise und Zahlung in Pfund. Lies vor der Buchung unsere Ratgeber zu Flügen, Visa und Leistungen. | Prix et paiement en livres. Lisez nos guides sur les vols, les visas et ce qui est inclus avant de réserver. | Precios y pago en libras. Lee nuestras guías sobre vuelos, visados y lo que incluye antes de reservar.
 #+ riders so far | Schon über # Fahrer | Déjà plus de # motards | Más de # moteros hasta hoy
-Over 1,24,000 km ridden together across India, Nepal and Bhutan. | Über 124.000 gemeinsame Kilometer in Indien, Nepal und Bhutan. | Plus de 124 000 km parcourus ensemble en Inde, au Népal et au Bhoutan. | Más de 124.000 km recorridos juntos por India, Nepal y Bután.
+Over 1,24,000 km ridden together. | Über 124.000 gemeinsame Kilometer. | Plus de 124 000 km parcourus ensemble. | Más de 124.000 km recorridos juntos.
 Meet the team | Das Team | L'équipe | El equipo
 From riders who did it | Von Fahrern, die dabei waren | Ils l'ont fait | De quienes ya lo hicieron
 Riders who did it | Fahrer, die dabei waren | Ils l'ont fait | Quienes ya lo hicieron
@@ -168,7 +168,7 @@ Ready when you are | Bereit, wenn du es bist | Prêts quand vous l'êtes | Listo
 Tell us your dates and how you like to ride. Our team in India and the UK will plan it with you. | Sag uns deine Termine und wie du gern fährst. Unser Team in Indien und Großbritannien plant mit dir. | Dites-nous vos dates et votre façon de rouler. Notre équipe en Inde et au Royaume-Uni prépare tout avec vous. | Dinos tus fechas y cómo te gusta rodar. Nuestro equipo en India y Reino Unido lo planifica contigo.
 Plan my tour | Meine Tour planen | Préparer mon circuit | Planificar mi ruta
 WhatsApp us | Per WhatsApp schreiben | Écrivez sur WhatsApp | Escríbenos por WhatsApp
-Guided Royal Enfield motorcycle tours in India, Nepal and Bhutan since 2013. | Geführte Royal-Enfield-Motorradtouren in Indien, Nepal und Bhutan seit 2013. | Circuits moto guidés en Royal Enfield en Inde, au Népal et au Bhoutan depuis 2013. | Rutas en moto guiadas en Royal Enfield por India, Nepal y Bután desde 2013.
+Guided Royal Enfield motorcycle tours in India since 2013. | Geführte Royal-Enfield-Motorradtouren in Indien seit 2013. | Circuits moto guidés en Royal Enfield en Inde depuis 2013. | Rutas en moto guiadas en Royal Enfield por India desde 2013.
 Company | Unternehmen | Entreprise | Empresa
 Help | Hilfe | Aide | Ayuda
 Who we are | Wer wir sind | Qui sommes-nous | Quiénes somos
@@ -194,7 +194,7 @@ riders so far | Fahrer bisher | motards à ce jour | motoristas hasta hoy
 places visited | besuchte Orte | lieux visités | lugares visitados
 What we have done beyond the tours | Was wir neben den Touren getan haben | Nos actions au-delà des circuits | Lo que hemos hecho más allá de las rutas
 The villages and schools on our routes are part of the ride. These are the projects we have worked on. | Die Dörfer und Schulen an unseren Strecken gehören zur Reise. An diesen Projekten haben wir mitgewirkt. | Les villages et les écoles sur nos routes font partie du voyage. Voici les projets auxquels nous avons participé. | Los pueblos y escuelas de nuestras rutas son parte del viaje. Estos son los proyectos en los que hemos trabajado.
-Routes across India, Nepal and Bhutan, each with its own dates. | Strecken durch Indien, Nepal und Bhutan, jede mit eigenen Terminen. | Des itinéraires en Inde, au Népal et au Bhoutan, chacun avec ses dates. | Rutas por India, Nepal y Bután, cada una con sus fechas.
+Routes across India, each with its own dates. | Strecken durch Indien, jede mit eigenen Terminen. | Des itinéraires en Inde, chacun avec ses dates. | Rutas por India, cada una con sus fechas.
 Payment policy | Zahlungsbedingungen | Conditions de paiement | Condiciones de pago
 Ask us a question | Stell uns eine Frage | Posez-nous une question | Haznos una pregunta
 Topics | Themen | Thèmes | Temas
@@ -233,7 +233,7 @@ Previous tour | Vorherige Tour | Circuit précédent | Ruta anterior
 Next tour | Nächste Tour | Circuit suivant | Ruta siguiente
 Tour categories | Tourkategorien | Catégories de circuits | Categorías de rutas
 Site menu | Hauptmenü | Menu du site | Menú del sitio
-Guided Royal Enfield tours in India, Nepal and Bhutan. Choose by month, by place or by the kind of riding you like. | Geführte Royal-Enfield-Touren in Indien, Nepal und Bhutan. Wähle nach Monat, Ort oder Fahrweise. | Circuits guidés en Royal Enfield en Inde, au Népal et au Bhoutan. Choisissez par mois, par lieu ou par type de route. | Rutas guiadas en Royal Enfield por India, Nepal y Bután. Elige por mes, lugar o tipo de conducción.
+Guided Royal Enfield tours in India. Choose by month, by place or by the kind of riding you like. | Geführte Royal-Enfield-Touren in Indien. Wähle nach Monat, Ort oder Fahrweise. | Circuits guidés en Royal Enfield en Inde. Choisissez par mois, par lieu ou par type de route. | Rutas guiadas en Royal Enfield por India. Elige por mes, lugar o tipo de conducción.
 No tour matches all of that | Keine Tour passt zu allem | Aucun circuit ne correspond | Ninguna ruta coincide con todo
 Clear filters | Filter löschen | Effacer les filtres | Quitar filtros
 When can you ride? | Wann kannst du fahren? | Quand pouvez-vous partir ? | ¿Cuándo puedes viajar?
@@ -331,7 +331,7 @@ Previous photo | Vorheriges Foto | Photo précédente | Foto anterior
 Next photo | Nächstes Foto | Photo suivante | Foto siguiente
 Full screen | Vollbild | Plein écran | Pantalla completa
 Before you ride | Bevor du losfährst | Avant de partir | Antes de salir
-What it costs, when to go, and what the roads are really like. Written for riders planning India, Nepal and Bhutan. | Was es kostet, wann du fahren solltest und wie die Straßen wirklich sind. Für alle, die Indien, Nepal und Bhutan planen. | Combien ça coûte, quand partir et à quoi ressemblent vraiment les routes. Pour préparer l'Inde, le Népal et le Bhoutan. | Cuánto cuesta, cuándo ir y cómo son de verdad las carreteras. Para quienes planean India, Nepal y Bután.
+What it costs, when to go, and what the roads are really like. Written for riders planning India. | Was es kostet, wann du fahren solltest und wie die Straßen wirklich sind. Für alle, die Indien planen. | Combien ça coûte, quand partir et à quoi ressemblent vraiment les routes. Pour préparer un voyage en Inde. | Cuánto cuesta, cuándo ir y cómo son de verdad las carreteras. Para quienes planean India.
 Newer posts | Neuere Beiträge | Articles plus récents | Entradas más recientes
 Older posts | Ältere Beiträge | Articles plus anciens | Entradas anteriores
 Blog pages | Blog-Seiten | Pages du blog | Páginas del blog
@@ -508,12 +508,12 @@ How much to pay now | Jetzt zu zahlender Betrag | Montant à payer maintenant | 
 Pay with | Zahlen mit | Payer avec | Pagar con
 Ride the Himalaya with us | Durch den Himalaya mit uns | L'Himalaya à moto avec nous | Recorre el Himalaya con nosotros
 Every road mapped. Every pass ridden. | Jede Straße erfasst. Jeder Pass gefahren. | Chaque route tracée. Chaque col franchi. | Cada carretera trazada. Cada puerto recorrido.
-Guided Royal Enfield tours to Umling La, the highest motorable pass in the world, and across Ladakh, Spiti, Nepal and Bhutan. | Geführte Royal-Enfield-Touren zum Umling La, dem höchsten befahrbaren Pass der Welt, und durch Ladakh, Spiti, Nepal und Bhutan. | Circuits guidés en Royal Enfield jusqu'à l'Umling La, le plus haut col carrossable du monde, et à travers le Ladakh, le Spiti, le Népal et le Bhoutan. | Rutas guiadas en Royal Enfield al Umling La, el puerto transitable más alto del mundo, y por Ladakh, Spiti, Nepal y Bután.
+Guided Royal Enfield tours to Umling La, the highest motorable pass in the world, and across Ladakh, Spiti, Rajasthan and Kerala. | Geführte Royal-Enfield-Touren zum Umling La, dem höchsten befahrbaren Pass der Welt, und durch Ladakh, Spiti, Rajasthan und Kerala. | Circuits guidés en Royal Enfield jusqu'à l'Umling La, le plus haut col carrossable du monde, et à travers le Ladakh, Spiti, le Rajasthan et le Kerala. | Rutas guiadas en Royal Enfield al Umling La, el puerto transitable más alto del mundo, y por Ladakh, Spiti, Rajasthan y Kerala.
 Departs | Abfahrt | Départ | Salida
 Dates, seats and prices on this preview are sample data. | Termine, Plätze und Preise in dieser Vorschau sind Beispiele. | Les dates, places et prix de cet aperçu sont des exemples. | Las fechas, plazas y precios de esta vista previa son de ejemplo.
 Gravel, river crossings and roads that stop being roads. For riders who like it rough. | Schotter, Flussdurchfahrten und Straßen, die keine mehr sind. Für alle, die es rau mögen. | Gravier, gués et routes qui n'en sont plus. Pour ceux qui aiment quand ça secoue. | Grava, vados y carreteras que dejan de serlo. Para quienes lo prefieren duro.
 Mostly smooth roads, long days in the saddle and plenty to see from the bike. | Meist glatte Straßen, lange Tage im Sattel und viel zu sehen. | Des routes surtout lisses, de longues journées en selle et beaucoup à voir. | Carreteras casi siempre buenas, días largos en moto y mucho que ver.
-Passes above 14,000 ft in Ladakh, Zanskar, Spiti and Mustang. | Pässe über 14.000 ft in Ladakh, Zanskar, Spiti und Mustang. | Des cols à plus de 14 000 ft au Ladakh, au Zanskar, au Spiti et au Mustang. | Puertos de más de 14.000 ft en Ladakh, Zanskar, Spiti y Mustang.
+Passes above 14,000 ft in Ladakh, Zanskar and Spiti. | Pässe über 14.000 ft in Ladakh, Zanskar und Spiti. | Des cols à plus de 14 000 ft au Ladakh, au Zanskar et au Spiti. | Puertos de más de 14.000 ft en Ladakh, Zanskar y Spiti.
 Warm sunshine in India while the UK is cold and grey. | Warme Sonne in Indien, während es in Europa kalt und grau ist. | Le soleil de l'Inde pendant que l'Europe est froide et grise. | Sol cálido en India mientras en Europa hace frío.
 Ride beyond India, into the mountain kingdoms of Nepal and Bhutan. | Über Indien hinaus in die Bergländer Nepal und Bhutan. | Au-delà de l'Inde, vers les pays de montagne du Népal et du Bhoutan. | Más allá de India, hacia las montañas de Nepal y Bután.
 All tours and dates | Alle Touren und Termine | Tous les circuits et dates | Todas las rutas y fechas
@@ -583,7 +583,7 @@ Which tour is right for me? | Welche Tour passt zu mir? | Quel circuit me convie
 Plan a private ride | Private Tour planen | Organiser un circuit privé | Planear una ruta privada
 Coming as a group, or on other dates? | Als Gruppe oder zu anderen Terminen? | En groupe, ou à d'autres dates ? | ¿Venís en grupo o en otras fechas?
 Your group, your dates, your route | Deine Gruppe, deine Termine, deine Route | Votre groupe, vos dates, votre itinéraire | Tu grupo, tus fechas, tu ruta
-Plan a private motorcycle tour in India, Nepal or Bhutan. Start from one of our rides or from a blank map. | Plane eine private Motorradtour in Indien, Nepal oder Bhutan. Beginne mit einer unserer Touren oder mit einer leeren Karte. | Organisez un circuit moto privé en Inde, au Népal ou au Bhoutan. Partez d'un de nos circuits ou d'une carte vierge. | Planea una ruta privada en moto por India, Nepal o Bután. Empieza con una de nuestras rutas o con un mapa en blanco.
+Plan a private motorcycle tour in India. Start from one of our rides or from a blank map. | Plane eine private Motorradtour in Indien. Beginne mit einer unserer Touren oder mit einer leeren Karte. | Organisez un circuit moto privé en Inde. Partez d'un de nos circuits ou d'une carte vierge. | Planea una ruta privada en moto por India. Empieza con una de nuestras rutas o con un mapa en blanco.
 How a private tour comes together | So entsteht eine private Tour | Comment se construit un circuit privé | Cómo se prepara una ruta privada
 Tell us the ride you want | Sag uns, was du fahren willst | Dites-nous le circuit de vos rêves | Cuéntanos la ruta que quieres
 Fill in what you know. Leave the rest blank and we will suggest it. | Trag ein, was du schon weißt. Den Rest lässt du leer, wir machen Vorschläge. | Indiquez ce que vous savez. Laissez le reste vide, nous ferons des propositions. | Rellena lo que sepas. Deja el resto en blanco y te haremos propuestas.

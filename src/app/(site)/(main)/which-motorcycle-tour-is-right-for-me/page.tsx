@@ -13,7 +13,7 @@ const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const wrap = "mx-auto w-full max-w-[90rem] px-4 sm:px-8";
 const PATH = "/which-motorcycle-tour-is-right-for-me";
 
-const title = "Which Motorcycle Tour Is Right for Me? India, Nepal and Bhutan";
+const title = "Which Motorcycle Tour Is Right for Me? India";
 const description = "Answer four questions to find your Royal Enfield tour, or compare every Royal Bikers ride by difficulty, altitude, distance, season and price.";
 export const metadata: Metadata = {
   title: { absolute: title },

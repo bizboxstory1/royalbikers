@@ -14,6 +14,8 @@ export const DESTINATIONS = [
   { key: "rajasthan", name: "Rajasthan" },
   { key: "kerala", name: "Kerala" },
 ] as const;
+/** Places without tours for now (Dec 2026). Visitors are not offered them; the admin still lists them. Empty this list to bring them back. */
+export const PAUSED_PLACES: readonly string[] = ["nepal", "bhutan"];
 
 export const DIFFICULTY = ["easy", "moderate", "challenging", "expert"] as const;
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;

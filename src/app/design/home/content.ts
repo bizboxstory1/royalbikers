@@ -1,3 +1,4 @@
+import { PAUSED_PLACES } from "@/lib/tours/schema";
 // Home page preview content.
 // Tours, testimonials, blog posts, team and social projects are real (from royalbikers.com).
 // DEPARTURE DATES, SEATS AND PRICES ARE SAMPLE DATA for the design preview only.
@@ -33,7 +34,8 @@ export type HomeTour = {
   departures: { start: string; seatsLeft: number }[]; // sample
 };
 
-export const homeTours: HomeTour[] = [
+const PAUSED: readonly string[] = PAUSED_PLACES; // no preview cards for these
+const allTours: HomeTour[] = [
   {
     slug: "ultimate-himalayan-adventure",
     from: "Leh",
@@ -196,6 +198,7 @@ export const homeTours: HomeTour[] = [
     ],
   },
 ];
+export const homeTours = allTours.filter((t) => !PAUSED.includes(t.slug));
 
 /** Months a rider can search: Jan to Dec 2027 */
 export const months = Array.from({ length: 12 }, (_, i) => {
@@ -204,7 +207,7 @@ export const months = Array.from({ length: 12 }, (_, i) => {
 });
 
 /** Tour categories. SUGGESTED grouping for the preview; the client confirms the final list in the admin panel. */
-export const categories = [
+const allCategories = [
   {
     key: "off-road",
     name: "Off road",
@@ -220,7 +223,7 @@ export const categories = [
   {
     key: "high-altitude",
     name: "High altitude",
-    about: "Passes above 14,000 ft in Ladakh, Zanskar, Spiti and Mustang.",
+    about: "Passes above 14,000 ft in Ladakh, Zanskar and Spiti.",
     tours: ["ultimate-himalayan-adventure", "epic-ladakh-adventure", "spellbound-spiti", "nepal"],
   },
   {
@@ -236,6 +239,7 @@ export const categories = [
     tours: ["nepal", "bhutan"],
   },
 ];
+export const categories = allCategories.filter((c) => c.tours.some((t) => !PAUSED.includes(t)));
 
 export const socialProjects = [
   { name: "Spread warmth at Puga", about: "Warm clothes, comfort and schooling for nomadic children in Puga, Ladakh.", image: "/photos/img4.jpg" },

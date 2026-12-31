@@ -213,7 +213,7 @@ export async function SiteFooter({
         {/* brand */}
         <div>
           <Image src="/brand/logo.png" width={135} height={48} alt="Royal Bikers" className="h-12 w-auto" />
-          <p className="mt-5 max-w-xs text-white/65">Guided Royal Enfield motorcycle tours in India, Nepal and Bhutan since 2013.</p>
+          <p className="mt-5 max-w-xs text-white/65">Guided Royal Enfield motorcycle tours in India since 2013.</p>
           <div className="mt-6">
             <RePartnerBadge />
           </div>

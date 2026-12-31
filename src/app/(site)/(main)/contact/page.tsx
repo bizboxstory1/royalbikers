@@ -15,7 +15,7 @@ const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 const wrap = "mx-auto w-full max-w-[90rem] px-4 sm:px-8";
 
 const title = "Contact Royal Bikers | UK and India";
-const description = "Call, email or WhatsApp the Royal Bikers team in the UK and India, or send us a message about a motorcycle tour in India, Nepal or Bhutan.";
+const description = "Call, email or WhatsApp the Royal Bikers team in the UK and India, or send us a message about a motorcycle tour in India.";
 export const metadata: Metadata = {
   title: { absolute: title },
   description,

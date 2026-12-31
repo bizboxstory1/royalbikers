@@ -24,7 +24,7 @@ const items = (phone: string, motoIcon?: string): { label: string; note: string;
   {
     label: "Tours",
     href: "/tours",
-    note: "Ladakh, Spiti, Nepal, Bhutan and more",
+    note: "Ladakh, Spiti, Rajasthan, Kerala and more",
     icon: (
       <Image src="/brand/moto-icon.png" width={54} height={36} loading="eager" alt="" className={`h-5 w-auto sm:h-9 ${motoIcon ?? ""}`} />
     ),
@@ -119,7 +119,7 @@ export default function FullMenu({
           </nav>
 
           <div className={`mt-3 flex flex-wrap items-center justify-between gap-3 text-sm sm:mt-10 ${theme.note}`}>
-            <span>Guided Royal Enfield tours in India, Nepal and Bhutan</span>
+            <span>Guided Royal Enfield tours in India</span>
           </div>
         </div>
         </div>

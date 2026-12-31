@@ -83,7 +83,7 @@ export type AuthorOption = { id: string } & Author;
 export type Post = PostInput & { id: string; by: Author; updatedAt: string };
 export type PostCard = { id: string; slug: string; title: string; excerpt: string; image: string; alt: string; category: string; date: string; by: string; minutes: number; tours: string[] };
 
-export const HOUSE_AUTHOR: Author = { name: "Royal Bikers", role: "", about: "Guided Royal Enfield motorcycle tours in India, Nepal and Bhutan since 2013.", photo: "", person: false };
+export const HOUSE_AUTHOR: Author = { name: "Royal Bikers", role: "", about: "Guided Royal Enfield motorcycle tours in India since 2013.", photo: "", person: false };
 
 export function authorOf(p: Pick<PostInput, "author">, team: AuthorOption[]): Author {
   const m = p.author.member ? team.find((t) => t.id === p.author.member) : undefined;

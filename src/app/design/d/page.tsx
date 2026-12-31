@@ -119,7 +119,7 @@ export default function DirectionD() {
           </h1>
           <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
             <p className="max-w-md text-lg leading-relaxed text-white/90">
-              Guided motorcycle tours across Ladakh, Spiti, Nepal and Bhutan. Small groups, riding since 2013.
+              Guided motorcycle tours across Ladakh, Spiti, Rajasthan and Kerala. Small groups, riding since 2013.
             </p>
             <div className="flex flex-wrap gap-3">
               <a href="#tours" className="-skew-x-12 px-7 py-3.5 font-bold text-[#1C2226]" style={{ background: c.orange }}>
@@ -147,7 +147,7 @@ export default function DirectionD() {
             </a>
           </div>
           <ul className="mt-12 grid gap-x-10 lg:grid-cols-2">
-            {tours.map((t) => (
+            {tours.filter((t) => !["nepal", "bhutan"].includes(t.slug)).map((t) => (
               <li key={t.slug} className="border-t border-[#1C2226]/15">
                 <a href="#" className="group grid grid-cols-[120px_1fr] items-center gap-5 py-5 sm:grid-cols-[180px_1fr_auto]">
                   <div className="aspect-[16/10] overflow-hidden" style={{ clipPath: "polygon(12% 0,100% 0,88% 100%,0 100%)" }}>

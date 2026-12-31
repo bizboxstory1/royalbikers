@@ -10,7 +10,7 @@ export async function GET() {
   const link = (title: string, path: string, about: string) => `- [${title}](${SITE}${path})${about ? `: ${about.replace(/\s+/g, " ").trim()}` : ""}`;
   const text = [
     "# Royal Bikers",
-    `> Royal Bikers runs guided Royal Enfield motorcycle tours in India, Nepal and Bhutan. It was founded in ${business.founded} by ${business.founders[0]}, with co-founder ${business.founders[1]}. Tours are run by ${business.legalName}, New Delhi, with a UK base in ${c.ukCity}.`,
+    `> Royal Bikers runs guided Royal Enfield motorcycle tours in India. It was founded in ${business.founded} by ${business.founders[0]}, with co-founder ${business.founders[1]}. Tours are run by ${business.legalName}, New Delhi, with a UK base in ${c.ukCity}.`,
     "## Tours\n" + tours.map((t) => link(`${t.title}, ${t.nights} nights`, `/tours/${t.slug}`, t.about)).join("\n"),
     "## Plan a ride\n" + [link("All tours", "/tours", "every tour with its dates and prices"), link("Check a date", "/availability", "seats left on each departure"), link("Which tour is right for me", "/which-motorcycle-tour-is-right-for-me", "every tour compared by difficulty, altitude, distance, season and price"), link("Customise my tour", "/customise-my-tours", "private tours on your own dates and route"), link("FAQs", "/faqs", "licence, visa, insurance, altitude, seasons, meals and group size"), link("About us", "/about", ""), link("Contact", "/contact", "")].join("\n"),
     "## Ride guides\n" + posts.map((p) => link(p.title, `/blog/${p.slug}`, p.about)).join("\n"),

@@ -9,7 +9,7 @@ import { months } from "@/app/design/home/content";
 import { sendEnquiry } from "@/lib/enquiries/actions";
 import { LENGTHS, placeName, STAYS, TRAVEL, type Plan } from "@/lib/enquiries/plan";
 import type { EnquiryField } from "@/lib/enquiries/schema";
-import { DESTINATIONS } from "@/lib/tours/schema";
+import { DESTINATIONS, PAUSED_PLACES } from "@/lib/tours/schema";
 
 const display = "italic font-extrabold [font-stretch:62%] tracking-[-0.01em]";
 type Base = { slug: string; name: string; dest: string; nights: number; image: string };
@@ -128,7 +128,7 @@ export default function PlanForm({ tours, whatsapp }: { tours: Base[]; whatsapp:
         <fieldset className="min-w-0">
           <legend className={legend}>Where do you want to ride?</legend>
           <div className="flex flex-wrap gap-2">
-            {DESTINATIONS.map((d) => (
+            {DESTINATIONS.filter((d) => !PAUSED_PLACES.includes(d.key)).map((d) => (
               <Pill key={d.key} type="checkbox" name="places" checked={plan.places.includes(d.key)} onChange={() => put({ places: toggle(plan.places, d.key) })}>{d.name}</Pill>
             ))}
           </div>

@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Royal Bikers | Guided Royal Enfield Motorcycle Tours",
-  description: "Guided Royal Enfield motorcycle tours in India, Nepal and Bhutan.",
+  description: "Guided Royal Enfield motorcycle tours in India.",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

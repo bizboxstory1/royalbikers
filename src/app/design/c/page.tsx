@@ -53,7 +53,7 @@ export default async function DirectionC() {
             <span className="c-line block overflow-hidden"><span style={{ color: orange }}>19,024 ft.</span></span>
           </h1>
           <p className="mt-4 max-w-md text-white/75 sm:mt-6 sm:text-lg">
-            Guided Royal Enfield tours to Umling La, the highest motorable pass in the world, and across Ladakh, Spiti, Nepal and Bhutan.
+            Guided Royal Enfield tours to Umling La, the highest motorable pass in the world, and across Ladakh, Spiti, Rajasthan and Kerala.
           </p>
           <div className="mt-5 sm:mt-8">
             <HeroSearch />

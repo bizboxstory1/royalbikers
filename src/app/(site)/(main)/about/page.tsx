@@ -81,7 +81,7 @@ async function About() {
 
       <section className={`${wrap} pb-20`}>
         <div className="flex flex-wrap items-center justify-between gap-6 border-t border-[#1C2226]/20 pt-8">
-          <p className="max-w-xl text-xl font-semibold">Routes across India, Nepal and Bhutan, each with its own dates.</p>
+          <p className="max-w-xl text-xl font-semibold">Routes across India, each with its own dates.</p>
           <Link href="/tours" className="rounded-full bg-[#1C2226] px-7 py-3.5 font-bold text-white hover:bg-black">See all tours</Link>
         </div>
       </section>

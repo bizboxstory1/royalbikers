@@ -15,7 +15,7 @@ export function businessLd(site: string, contact: Contact) {
     image: `${site}/brand/logo.png`,
     foundingDate: business.founded,
     founder: business.founders.map((name) => ({ "@type": "Person", name })),
-    areaServed: ["India", "Nepal", "Bhutan"].map((name) => ({ "@type": "Country", name })),
+    areaServed: ["India"].map((name) => ({ "@type": "Country", name })),
     email: contact.email,
     telephone: contact.ukPhone || contact.indiaPhone || contact.whatsapp,
     address: [

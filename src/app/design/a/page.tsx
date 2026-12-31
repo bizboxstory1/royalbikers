@@ -59,7 +59,7 @@ export default async function DirectionA() {
 
         <div className={`relative z-10 flex min-h-[calc(100svh-88px)] flex-col justify-center pb-16 ${wrap}`}>
           <RePartnerBadge tone="light" className="mb-6 self-start" />
-          <p className="max-w-sm text-lg font-semibold">Guided Royal Enfield tours in India, Nepal and Bhutan since 2013</p>
+          <p className="max-w-sm text-lg font-semibold">Guided Royal Enfield tours in India since 2013</p>
           <h1 className={`${display} mt-3 max-w-[10ch] text-[clamp(3.5rem,9vw,8.5rem)] leading-[0.86]`}>Ride the Himalaya with us</h1>
           <div className="mt-10 max-w-3xl">
             <HeroSearch />
@@ -99,7 +99,7 @@ export default async function DirectionA() {
             </a>
           </div>
           <ul className="rb-rail mt-14">
-            {tours.map((t) => (
+            {tours.filter((t) => !["nepal", "bhutan"].includes(t.slug)).map((t) => (
               <li key={t.slug} className="border-t border-white/15 last:border-b">
                 <a href="#" className="group grid items-center gap-x-8 gap-y-3 py-6 md:grid-cols-[220px_1fr_auto]">
                   <div className="aspect-[16/9] overflow-hidden" style={{ clipPath: "polygon(12% 0,100% 0,88% 100%,0 100%)" }}>
