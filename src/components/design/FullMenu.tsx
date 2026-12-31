@@ -26,7 +26,7 @@ const items = (phone: string, motoIcon?: string): { label: string; note: string;
     href: "/tours",
     note: "Ladakh, Spiti, Nepal, Bhutan and more",
     icon: (
-      <Image src="/brand/moto-icon.png" width={54} height={36} alt="" className={`h-5 w-auto sm:h-9 ${motoIcon ?? ""}`} />
+      <Image src="/brand/moto-icon.png" width={54} height={36} loading="eager" alt="" className={`h-5 w-auto sm:h-9 ${motoIcon ?? ""}`} />
     ),
   },
   { label: "Availability", href: "/availability", note: "Pick a tour and a date", icon: <CalendarCheck className="size-5 sm:size-9" strokeWidth={1.5} /> },
