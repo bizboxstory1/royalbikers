@@ -6,7 +6,8 @@ import { CURRENCIES, type Money } from "@/lib/tours/schema";
 
 /* The visitor's currency, remembered on this device and shared by every price on the page. */
 export type Cur = keyof Money;
-const KEY = "rb-currency";
+const KEY = "rb-cur";
+const START: Cur = "USD"; // what a new visitor sees
 
 function subscribe(fn: () => void) {
   window.addEventListener("rb:currency", fn);
@@ -19,7 +20,7 @@ function subscribe(fn: () => void) {
 
 export function useCurrency(available: readonly Cur[]): [Cur, (c: Cur) => void] {
   const saved = useSyncExternalStore(subscribe, () => localStorage.getItem(KEY) as Cur | null, () => null);
-  const cur = saved && available.includes(saved) ? saved : (available[0] ?? "GBP");
+  const cur = saved && available.includes(saved) ? saved : available.includes(START) ? START : (available[0] ?? START);
   const set = (c: Cur) => {
     localStorage.setItem(KEY, c);
     window.dispatchEvent(new Event("rb:currency"));

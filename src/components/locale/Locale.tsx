@@ -7,7 +7,7 @@ import { isLang, type Dict, type Foreign } from "@/lib/i18n/languages";
 import { hasLanguages, splitLang, withLang } from "@/lib/i18n/paths";
 import { translate } from "@/lib/i18n/text";
 import { RatesProvider } from "./currency";
-import { langChanged, saveLang, savedLang, useLang } from "./lang";
+import { langChanged, saveLang, useLang } from "./lang";
 
 const ATTRS = ["placeholder", "aria-label", "alt", "title"];
 const SKIP = "script,style,noscript,textarea,[translate=no],[contenteditable]";
@@ -161,20 +161,21 @@ function Translator() {
   const first = useRef(true);
 
   useEffect(() => {
-    // remember the language of the address; older links ending in ?lang=de still work
+    // The address decides: the plain one is always English, whatever was read before.
+    // Booking and account pages have one address, so they follow the page seen last.
     const here = splitLang(window.location.pathname);
     const query = new URLSearchParams(window.location.search);
     const asked = query.get("lang");
-    if (here.lang) saveLang(here.lang);
-    else if (isLang(asked)) saveLang(asked);
-    else langChanged();
-    // someone who chose German before gets the German page, but only when they arrive on the site
-    if (!first.current) return;
+    const arriving = first.current;
     first.current = false;
-    const want = savedLang();
-    if (here.lang || !want || want === "en" || !hasLanguages(here.path)) return;
+    if (here.lang) saveLang(here.lang);
+    else if (arriving && isLang(asked)) saveLang(asked);
+    else if (hasLanguages(here.path)) saveLang("en");
+    else langChanged();
+    // older links ending in ?lang=de still open the German page
+    if (!arriving || here.lang || !isLang(asked) || asked === "en" || !hasLanguages(here.path)) return;
     query.delete("lang");
-    router.replace(withLang(want, here.path) + (query.size ? `?${query}` : "") + window.location.hash, { scroll: false });
+    router.replace(withLang(asked, here.path) + (query.size ? `?${query}` : "") + window.location.hash, { scroll: false });
   }, [address, router]);
 
   useEffect(() => {

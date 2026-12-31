@@ -5,8 +5,8 @@ import { isLang, type Lang } from "@/lib/i18n/languages";
 import { hasLanguages, splitLang } from "@/lib/i18n/paths";
 
 /* The address decides the language: /de/tours is German, /tours English. Booking and account pages
-   have one address, so they use the language last chosen on this device. */
-const KEY = "rb-lang";
+   have one address, so they use the language of the page seen last on this device. */
+const KEY = "rb-language";
 const EVENT = "rb:lang";
 const subscribe = (fn: () => void) => {
   window.addEventListener(EVENT, fn);
@@ -18,8 +18,8 @@ const subscribe = (fn: () => void) => {
     window.removeEventListener("storage", fn);
   };
 };
-/** null when nothing was chosen on this device yet. */
-export const savedLang = (): Lang | null => {
+/** null when no page was opened on this device yet. */
+const savedLang = (): Lang | null => {
   const v = localStorage.getItem(KEY);
   return isLang(v) ? v : null;
 };
