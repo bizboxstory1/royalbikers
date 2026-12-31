@@ -3,7 +3,7 @@ import Link from "@/components/Link";
 import { Check, ChevronRight, Minus } from "lucide-react";
 import { RePartnerBadge } from "@/components/design/Brand";
 import RouteExperience from "@/components/tour/RouteExperience";
-import { BookingBar, CurrencySwitch, Dates, Depth, EnquireButton, Gallery, PriceFrom, PriceTable, type Cur } from "@/components/tour/TourClient";
+import { BookingBar, Dates, Depth, EnquireButton, Gallery, PriceFrom, PriceTable, type Cur } from "@/components/tour/TourClient";
 import { listCategoriesCached, listPublishedTours, type TourRecord } from "@/lib/tours/data";
 import { getPostCards } from "@/lib/blog/data";
 import { getTestimonials } from "@/lib/people/data";
@@ -223,10 +223,7 @@ export default async function TourBody({ t }: { t: TourRecord }) {
       <section id="dates" className="scroll-mt-16 bg-[#D9DDDA] py-16 sm:py-24">
         <div className={`${wrap} grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-14`}>
           <div>
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-              <h2 className={`${display} text-5xl leading-[0.9] sm:text-6xl`}>Dates</h2>
-              <CurrencySwitch available={available} />
-            </div>
+            <h2 className={`${display} mb-6 text-5xl leading-[0.9] sm:text-6xl`}>Dates</h2>
             <Dates deps={deps} slug={t.slug} title={t.title} rider={t.prices.rider} available={available} online={online} />
             <Link href={`/availability?tour=${t.slug}`} className="mt-5 inline-block font-bold underline decoration-[#EF7F1A] decoration-2 underline-offset-4">
               Check the date that suits you
