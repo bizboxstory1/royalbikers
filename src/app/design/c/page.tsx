@@ -46,16 +46,16 @@ export default async function DirectionC() {
           <SiteMenu />
         </header>
 
-        <div className="relative z-10 mt-auto px-4 pb-12 sm:px-8">
-          <RePartnerBadge className="mb-6" />
+        <div className="relative z-10 mt-auto px-4 pb-40 pt-4 sm:px-8 sm:pb-12 sm:pt-0">
+          <RePartnerBadge className="mb-4 sm:mb-6" />
           <h1 className={`${big} text-[clamp(3.6rem,10vw,9.5rem)]`}>
             <span className="c-line block overflow-hidden"><span>Ride to</span></span>
             <span className="c-line block overflow-hidden"><span style={{ color: orange }}>19,024 ft.</span></span>
           </h1>
-          <p className="mt-6 max-w-md text-lg text-white/75">
+          <p className="mt-4 max-w-md text-white/75 sm:mt-6 sm:text-lg">
             Guided Royal Enfield tours to Umling La, the highest motorable pass in the world, and across Ladakh, Spiti, Nepal and Bhutan.
           </p>
-          <div className="mt-8">
+          <div className="mt-5 sm:mt-8">
             <HeroSearch />
           </div>
         </div>

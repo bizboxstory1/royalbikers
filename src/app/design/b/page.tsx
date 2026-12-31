@@ -39,7 +39,7 @@ export default async function DirectionB() {
 
         <GlassHeader />
 
-        <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-4 pb-16 pt-32 sm:px-8">
+        <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-4 pb-24 pt-32 sm:px-8 sm:pb-16">
           <RePartnerBadge className="mb-5 self-start" />
           <p className="max-w-xl text-xl text-white/85">Guided Royal Enfield tours in India, Nepal and Bhutan since 2013</p>
           <h1 className={`${wide} mt-3 max-w-4xl text-[clamp(2.6rem,6vw,5.6rem)] leading-[0.95]`}>Every road mapped. Every pass ridden.</h1>
