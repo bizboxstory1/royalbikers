@@ -5,7 +5,7 @@ import { PAUSED_PLACES } from "@/lib/tours/schema";
 
 export type DestKey = "ladakh" | "spiti" | "nepal" | "bhutan" | "northeast" | "rajasthan" | "kerala";
 
-export const destinations: { key: DestKey; name: string }[] = [
+const allDestinations: { key: DestKey; name: string }[] = [
   { key: "ladakh", name: "Ladakh & Zanskar" },
   { key: "spiti", name: "Spiti Valley" },
   { key: "nepal", name: "Nepal" },
@@ -14,6 +14,7 @@ export const destinations: { key: DestKey; name: string }[] = [
   { key: "rajasthan", name: "Rajasthan" },
   { key: "kerala", name: "Kerala" },
 ];
+export const destinations = allDestinations.filter((d) => !PAUSED_PLACES.includes(d.key));
 
 export type HomeTour = {
   slug: string;
