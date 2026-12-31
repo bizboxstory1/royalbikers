@@ -2,7 +2,7 @@
 
 import Image from "@/components/Image";
 import { Suspense, useId, useSyncExternalStore } from "react";
-import { Search, CalendarDays, MapPin, ArrowLeft, ArrowRight } from "lucide-react";
+import { Search, CalendarDays, ChevronDown, MapPin, ArrowLeft, ArrowRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, FreeMode, Keyboard, Mousewheel, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
@@ -53,17 +53,17 @@ export function HeroSearch({ tours }: { tours?: TourCardData[] } = {}) {
         store.set({ searched: true });
         document.getElementById("departures")?.scrollIntoView({ behavior: "smooth", block: "start" });
       }}
-      className="grid w-full max-w-3xl grid-cols-[1.18fr_1fr] gap-1.5 rounded-2xl bg-white p-2 text-[#1C2226] shadow-[0_20px_60px_rgba(0,0,0,.35)] sm:grid-cols-[1fr_1fr_auto] sm:gap-2"
+      className="grid w-full max-w-2xl grid-cols-[1.25fr_1fr_auto] gap-1 rounded-2xl bg-white p-1.5 text-[#1C2226] shadow-[0_20px_60px_rgba(0,0,0,.35)] sm:grid-cols-[1fr_1fr_auto] sm:gap-2"
       aria-label="Find a tour"
     >
-      <label className="flex min-w-0 items-center gap-3 rounded-xl px-3 py-2 hover:bg-[#E4E7E5]/60 focus-within:bg-[#E4E7E5]/60 sm:px-4 sm:py-2.5">
+      <label className="flex min-w-0 items-center gap-3 rounded-xl px-2.5 py-1.5 hover:bg-[#E4E7E5]/60 focus-within:bg-[#E4E7E5]/60 sm:px-3.5">
         <MapPin className="size-5 shrink-0 text-[#EF7F1A] max-sm:hidden" />
         <span className="min-w-0 flex-1">
-          <span className="block text-xs text-[#1C2226]/60">Where</span>
+          <span className="flex items-center gap-1 text-xs text-[#1C2226]/70"><span>Where</span><ChevronDown aria-hidden className="size-3 sm:hidden" /></span>
           <select
             value={q.dest}
             onChange={(e) => store.set({ dest: e.target.value })}
-            className="-ml-1 w-full truncate bg-transparent font-semibold outline-none"
+            className="w-full truncate bg-transparent font-semibold outline-none max-sm:appearance-none sm:-ml-1"
           >
             <option value="">Any destination</option>
             {options.dests.map((d) => (
@@ -74,14 +74,14 @@ export function HeroSearch({ tours }: { tours?: TourCardData[] } = {}) {
           </select>
         </span>
       </label>
-      <label className="flex min-w-0 items-center gap-3 rounded-xl border-l border-[#1C2226]/10 px-3 py-2 hover:bg-[#E4E7E5]/60 focus-within:bg-[#E4E7E5]/60 sm:px-4 sm:py-2.5 sm:border-l sm:border-[#1C2226]/10">
+      <label className="flex min-w-0 items-center gap-3 rounded-xl border-l border-[#1C2226]/10 px-2.5 py-1.5 hover:bg-[#E4E7E5]/60 focus-within:bg-[#E4E7E5]/60 sm:px-3.5">
         <CalendarDays className="size-5 shrink-0 text-[#EF7F1A] max-sm:hidden" />
         <span className="min-w-0 flex-1">
-          <span className="block text-xs text-[#1C2226]/60">When</span>
+          <span className="flex items-center gap-1 text-xs text-[#1C2226]/70"><span>When</span><ChevronDown aria-hidden className="size-3 sm:hidden" /></span>
           <select
             value={q.month}
             onChange={(e) => store.set({ month: e.target.value })}
-            className="-ml-1 w-full truncate bg-transparent font-semibold outline-none"
+            className="w-full truncate bg-transparent font-semibold outline-none max-sm:appearance-none sm:-ml-1"
           >
             <option value="">Any month</option>
             {options.months.map((m) => (
@@ -94,9 +94,9 @@ export function HeroSearch({ tours }: { tours?: TourCardData[] } = {}) {
       </label>
       <button
         type="submit"
-        className="flex items-center justify-center gap-2 rounded-xl bg-[#EF7F1A] px-7 py-3 font-bold max-sm:col-span-2 sm:py-3.5 text-[#1C2226] transition hover:bg-[#F4B223] focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="flex items-center justify-center gap-2 rounded-xl bg-[#EF7F1A] px-3.5 font-bold sm:px-6 text-[#1C2226] transition hover:bg-[#F4B223] focus-visible:outline-2 focus-visible:outline-offset-2"
       >
-        <Search className="size-5" /> Find tours
+        <Search className="size-5" /> <span className="max-sm:sr-only">Find tours</span>
       </button>
     </form>
   );
@@ -132,7 +132,7 @@ export function Departures({
 
   const filtered = Boolean(q.dest || q.month);
   const title = filtered
-    ? [destName ?? "All destinations", monthName ?? "any month"].join(", ")
+    ? <><span>{destName ?? "All destinations"}</span>, <span>{monthName ?? "any month"}</span></>
     : "Next departures";
 
   return (

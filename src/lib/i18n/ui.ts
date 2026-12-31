@@ -34,7 +34,7 @@ Guided Royal Enfield tours in India, Nepal and Bhutan | Geführte Royal-Enfield-
 Official tour partner | Offizieller Tourpartner | Partenaire officiel | Socio oficial de rutas
 Guided Royal Enfield tours in India, Nepal and Bhutan since 2013 | Geführte Royal-Enfield-Touren in Indien, Nepal und Bhutan seit 2013 | Circuits guidés en Royal Enfield en Inde, au Népal et au Bhoutan depuis 2013 | Rutas guiadas en Royal Enfield por India, Nepal y Bután desde 2013
 Ride the Himalaya with people who live there | Durch den Himalaya mit Menschen, die dort leben | L'Himalaya à moto avec ceux qui y vivent | Recorre el Himalaya con quienes viven allí
-Any destination | Jedes Ziel | Toutes les destinations | Cualquier destino
+Any destination | Jedes Ziel | Partout | Todos
 All destinations | Alle Ziele | Toutes les destinations | Todos los destinos
 Destination | Ziel | Destination | Destino
 Ladakh & Zanskar | Ladakh & Zanskar | Ladakh et Zanskar | Ladakh y Zanskar
@@ -42,7 +42,8 @@ North-East India | Nordostindien | Nord-Est de l'Inde | Noreste de India
 Nepal | Nepal | Népal | Nepal
 Bhutan | Bhutan | Bhoutan | Bután
 Anywhere | Überall | Partout | Cualquier lugar
-Any month | Jeder Monat | Tous les mois | Cualquier mes
+Any month | Jeder Monat | Flexible | Flexible
+any month | jeder Monat | toute l’année | cualquier mes
 Any tour | Jede Tour | Tous les circuits | Cualquier ruta
 Where | Wohin | Où | Dónde
 When | Wann | Quand | Cuándo
