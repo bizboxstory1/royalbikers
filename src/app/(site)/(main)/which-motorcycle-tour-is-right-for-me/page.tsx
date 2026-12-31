@@ -65,14 +65,14 @@ export default async function WhichTourPage() {
           <ChevronRight className="size-3.5" />
           <span aria-current="page">Which tour is right for me</span>
         </nav>
-        <h1 className={`${display} max-w-5xl text-[clamp(2.7rem,6vw,5.5rem)] leading-[0.9]`}>Which motorcycle tour is right for me?</h1>
+        <h1 className={`${display} max-w-5xl text-[clamp(2.05rem,6vw,5.5rem)] leading-[0.9]`}>Which motorcycle tour is right for me?</h1>
         <p className="mt-3 max-w-xl text-lg leading-snug text-white/85">Answer what you can. The best matches appear as you choose.</p>
       </Chooser>
 
       <main className={`${wrap} pb-16 sm:pb-24`}>
         <section className="border-t border-[#1C2226]/20 pt-10 sm:pt-14">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className={`${display} text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[0.92]`}>All our tours side by side</h2>
+            <h2 className={`${display} text-[clamp(1.8rem,4.5vw,3.8rem)] leading-[0.92]`}>All our tours side by side</h2>
             <CurrencySwitch available={cur} />
           </div>
           <table className="mt-6 w-full text-left max-lg:block">
@@ -101,7 +101,7 @@ export default async function WhichTourPage() {
         </section>
 
         <section className="mt-14 grid gap-8 sm:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-14">
-          <h2 className={`${display} text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[0.92]`}>Quick answers</h2>
+          <h2 className={`${display} text-[clamp(1.8rem,4.5vw,3.8rem)] leading-[0.92]`}>Quick answers</h2>
           <dl>
             {quick.map((a) => (
               <div key={a.q} className="border-t border-[#1C2226]/20 py-5">

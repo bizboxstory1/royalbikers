@@ -38,7 +38,7 @@ export default async function ContactPage() {
       <section className="bg-[#1C2226] pb-40 text-white sm:pb-48">
         <div className="h-20 sm:h-[5.5rem]" />
         <div className={`${wrap} pt-6 sm:pt-12`}>
-          <h1 className={`${display} text-[clamp(3.2rem,8vw,6.5rem)] leading-[0.88]`}>Talk to the team</h1>
+          <h1 className={`${display} text-[clamp(2.2rem,8vw,6.5rem)] leading-[0.88]`}>Talk to the team</h1>
           <p className="mt-4 max-w-xl text-lg leading-snug text-white/80">Ask about a tour, a date, your bike or a ride of your own. Write to us here, or call the office closest to you.</p>
         </div>
       </section>

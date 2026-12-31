@@ -68,7 +68,7 @@ export function PartnersStrip({
   const rest = partners.filter((p) => p.name !== "Royal Enfield");
   const loop = [...rest, ...rest, ...rest, ...rest];
   return (
-    <section className={`overflow-hidden py-20 ${dark ? "bg-[#0B0D0E] text-white" : "bg-white text-[#1C2226]"}`}>
+    <section className={`overflow-hidden py-14 sm:py-20 ${dark ? "bg-[#0B0D0E] text-white" : "bg-white text-[#1C2226]"}`}>
       <style>{`
         @keyframes rb-marquee { to { transform: translateX(-50%) } }
         @media (prefers-reduced-motion: no-preference) { .rb-marquee { animation: rb-marquee 30s linear infinite } .rb-marquee:hover { animation-play-state: paused } }
@@ -104,7 +104,7 @@ export function PartnersStrip({
 function PartnersGrid({ font }: { font: string }) {
   const rest = partners.filter((p) => p.name !== "Royal Enfield");
   return (
-    <section className="bg-white py-20 text-[#1C2226]">
+    <section className="bg-white py-14 sm:py-20 text-[#1C2226]">
       <div className="mx-auto max-w-[90rem] px-4 sm:px-8">
         <h2 className={`${font} text-4xl sm:text-6xl`}>Our partners</h2>
         <ul className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-[#1C2226]/10 ring-1 ring-[#1C2226]/10 md:grid-cols-4">

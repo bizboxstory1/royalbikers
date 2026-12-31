@@ -97,7 +97,7 @@ export default async function HomePreview() {
       </section>
 
       {/* ================= TOURS: 3D slider ================= */}
-      <section className="overflow-hidden py-24" style={{ background: c.graphite, color: c.stone }}>
+      <section className="overflow-hidden py-14 sm:py-24" style={{ background: c.graphite, color: c.stone }}>
         <div className={wrap}>
           <div className="max-w-2xl">
             <h2 className={`${display} text-5xl sm:text-7xl`}>Pick your road</h2>
@@ -110,7 +110,7 @@ export default async function HomePreview() {
       </section>
 
       {/* ================= DEPARTURES (search results) ================= */}
-      <section id="departures" className="scroll-mt-4 py-24">
+      <section id="departures" className="scroll-mt-4 py-14 sm:py-24">
         <div className={wrap}>
           <Departures tours={tours} />
           {pending.length > 0 && <p className="mt-6 text-sm text-[#1C2226]/65">Dates, seats and prices are samples for: {pending.map((t) => t.name).join(", ")}.</p>}
@@ -118,7 +118,7 @@ export default async function HomePreview() {
       </section>
 
       {/* ================= TOUR CATEGORIES ================= */}
-      <section className="py-24">
+      <section className="py-14 sm:py-24">
         <div className={wrap}>
           <TourCategories look="trail" font={display} tours={tours} />
         </div>
@@ -130,7 +130,7 @@ export default async function HomePreview() {
       </div>
 
       {/* ================= WHY RIDE WITH US (bike as design element) ================= */}
-      <section className="relative overflow-hidden py-24 text-white" style={{ background: c.graphite }}>
+      <section className="relative overflow-hidden py-14 sm:py-24 text-white" style={{ background: c.graphite }}>
         <Topo color="#ffffff" opacity={0.09} />
         <div aria-hidden className="absolute -right-40 top-1/2 hidden h-[140%] w-[45%] -translate-y-1/2 -skew-x-[18deg] lg:block" style={{ background: c.oxblood }} />
         <Image
@@ -177,7 +177,7 @@ export default async function HomePreview() {
       </div>
 
       {/* ================= TESTIMONIALS: stacked 3D cards ================= */}
-      {quotes.length > 0 && <section className="overflow-hidden py-24">
+      {quotes.length > 0 && <section className="overflow-hidden py-14 sm:py-24">
         <div className={`grid items-center gap-16 lg:grid-cols-2 ${wrap}`}>
           <div>
             <h2 className={`${display} text-5xl sm:text-7xl`}>From riders who did it</h2>
@@ -195,7 +195,7 @@ export default async function HomePreview() {
       <PartnersStrip font={display} />
 
       {/* ================= BLOG: one lead story, two beside it ================= */}
-      {posts.length > 0 && <section className="py-24">
+      {posts.length > 0 && <section className="py-14 sm:py-24">
         <div className={wrap}>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className={`${display} text-5xl sm:text-7xl`}>Plan your ride</h2>

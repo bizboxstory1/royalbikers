@@ -12,7 +12,7 @@ export function Team({ variant, font, team }: { variant: TeamVariant; font: stri
   if (variant === "livery") {
     /* slanted photo frames, like the logo lettering */
     return (
-      <section className="bg-[#E4E7E5] py-24 text-[#1C2226]">
+      <section className="bg-[#E4E7E5] py-14 sm:py-24 text-[#1C2226]">
         <div className="mx-auto max-w-[90rem] px-4 sm:px-8">
           <h2 className={`${font} text-6xl sm:text-8xl`}>The people who ride with you</h2>
           <ul className="rb-rail mt-14 grid gap-10 md:grid-cols-3">
@@ -37,7 +37,7 @@ export function Team({ variant, font, team }: { variant: TeamVariant; font: stri
   if (variant === "survey") {
     /* calm: round portraits with short notes */
     return (
-      <section className="bg-[#D9E2E1] py-24 text-[#13201C]">
+      <section className="bg-[#D9E2E1] py-14 sm:py-24 text-[#13201C]">
         <div className="mx-auto grid max-w-7xl gap-14 px-4 sm:px-8 lg:grid-cols-[1fr_2fr]">
           <div>
             <h2 className={`${font} text-4xl sm:text-5xl`}>Who you ride with</h2>
@@ -61,7 +61,7 @@ export function Team({ variant, font, team }: { variant: TeamVariant; font: stri
   if (variant === "night") {
     /* tall monochrome portraits that light up on hover */
     return (
-      <section className="bg-black px-4 py-20 text-white sm:px-8">
+      <section className="bg-black px-4 py-14 sm:py-20 text-white sm:px-8">
         <h2 className={`${font} text-6xl sm:text-8xl`}>The crew</h2>
         <ul className="rb-rail mt-10 grid gap-3 md:grid-cols-3">
           {team.map((m) => (
@@ -85,7 +85,7 @@ export function Team({ variant, font, team }: { variant: TeamVariant; font: stri
   const rest = others.slice(0, 2);
   const more = others.slice(2);
   return (
-    <section className="bg-[#E4E7E5] py-24 text-[#1C2226]">
+    <section className="bg-[#E4E7E5] py-14 sm:py-24 text-[#1C2226]">
       <div className="mx-auto max-w-[90rem] px-4 sm:px-8">
         <h2 className={`${font} text-5xl sm:text-7xl`}>Meet the team</h2>
         <div className={`mt-12 grid gap-5 ${rest.length ? "lg:grid-cols-[1.25fr_1fr]" : ""}`}>
@@ -138,7 +138,7 @@ export function RiderQuotes({ font, quotes, tone = "light" }: { font: string; qu
   if (!quotes.length) return null;
   const dark = tone === "dark";
   return (
-    <section className={`py-24 ${dark ? "bg-[#0B0D0E] text-white" : "bg-[#F4F7F6] text-[#13201C]"}`}>
+    <section className={`py-14 sm:py-24 ${dark ? "bg-[#0B0D0E] text-white" : "bg-[#F4F7F6] text-[#13201C]"}`}>
       <div className="mx-auto max-w-[90rem] px-4 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 className={`${font} text-5xl sm:text-7xl`}>{dark ? "Riders talk" : "What riders say"}</h2>

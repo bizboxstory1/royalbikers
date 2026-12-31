@@ -35,7 +35,7 @@ export default async function AvailabilityPage() {
             <ChevronRight className="size-3.5" />
             <span aria-current="page">Availability</span>
           </nav>
-          <h1 className={`${display} text-[clamp(2.9rem,7vw,6rem)] leading-[0.88]`}>When can you ride?</h1>
+          <h1 className={`${display} text-[clamp(2.1rem,7vw,6rem)] leading-[0.88]`}>When can you ride?</h1>
           <p className="mt-3 max-w-xl text-lg leading-snug text-white/80 sm:mt-4">Choose a tour and the day you want to start. You will see the seats left, or the closest dates if nothing leaves that day.</p>
         </div>
       </section>

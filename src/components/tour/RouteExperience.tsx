@@ -96,7 +96,7 @@ export default function RouteExperience({ days, line, stops, name, slug }: { day
                     Day {n}
                     {d.restDay && <span className="ml-2 rounded-full bg-[#1E3B34]/10 px-2 py-0.5 text-xs font-bold text-[#1E3B34]">Easy day</span>}
                   </p>
-                  <h3 className={`${display} mt-0.5 text-[26px] leading-[0.95] sm:text-4xl`}>{d.title}</h3>
+                  <h3 className={`${display} mt-0.5 text-[22px] leading-[0.95] sm:text-4xl`}>{d.title}</h3>
                 </div>
                 <div className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2">
                   {route.length === 2 && route[0] !== route[1] && (

@@ -36,7 +36,7 @@ async function About() {
           <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#1C2226]/70 to-transparent" />
         </div>
         <div className={`${wrap} relative flex min-h-[34rem] flex-col justify-end pb-10 pt-32 sm:min-h-[40rem] sm:pb-16 lg:justify-center lg:pt-28`}>
-          <h1 className={`${display} max-w-2xl text-balance text-[clamp(3.2rem,8vw,7rem)] leading-[0.88]`}>{page.title}</h1>
+          <h1 className={`${display} max-w-2xl text-balance text-[clamp(2.2rem,8vw,7rem)] leading-[0.88]`}>{page.title}</h1>
           {page.intro && <p className="mt-5 max-w-lg text-lg leading-snug text-white/85 sm:text-xl">{page.intro}</p>}
         </div>
       </section>

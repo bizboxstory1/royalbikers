@@ -61,7 +61,7 @@ export default async function PostBody({ post }: { post: Post }) {
             <ChevronRight className="size-3.5" />
             <Link href="/blog" className="hover:text-white">Blog</Link>
           </nav>
-          <h1 className={`${display} max-w-5xl text-balance text-[clamp(2.4rem,5.4vw,4.75rem)] leading-[0.95]`}>{post.title}</h1>
+          <h1 className={`${display} max-w-5xl text-balance text-[clamp(1.95rem,5.4vw,4.75rem)] leading-[0.95]`}>{post.title}</h1>
           {post.excerpt && <p className="mt-5 max-w-2xl text-lg leading-snug text-white/80">{post.excerpt}</p>}
           <div className="mt-7 flex items-center gap-3">
             <Face by={post.by} className="size-11" />
@@ -95,7 +95,7 @@ export default async function PostBody({ post }: { post: Post }) {
             )}
           </aside>
           <div className="min-w-0">
-            <article className="rb-prose rb-article text-[1.0625rem] sm:text-lg" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: body }} />
+            <article className="rb-prose rb-article text-base sm:text-lg" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: body }} />
 
             {post.faqs.length > 0 && (
               <section id="faqs" className="mt-16 scroll-mt-8">

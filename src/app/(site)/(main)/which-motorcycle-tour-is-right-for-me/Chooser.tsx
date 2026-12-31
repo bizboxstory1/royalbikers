@@ -83,7 +83,7 @@ export default function Chooser({ tours, children }: { tours: ChooserTour[]; chi
       {started && (
         <section className={`${wrap} pb-12 pt-10 sm:pb-16 sm:pt-14`} aria-live="polite">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <h2 className={`${display} text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[0.92]`}>{found.missed ? "The closest we have" : "Your best matches"}</h2>
+            <h2 className={`${display} text-[clamp(1.8rem,4.5vw,3.8rem)] leading-[0.92]`}>{found.missed ? "The closest we have" : "Your best matches"}</h2>
             <button type="button" onClick={() => setA(NO_ANSWERS)} className="font-semibold underline underline-offset-4">Start again</button>
           </div>
           {found.missed === "land" && <p className="mt-3 max-w-2xl text-lg">Nothing with that scenery is in season then, so these are the rides that run in your month.</p>}

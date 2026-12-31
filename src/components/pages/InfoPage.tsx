@@ -47,7 +47,7 @@ function Top({ page, dated }: { page: Page; dated?: boolean }) {
     <section className="bg-[#1C2226] pb-12 text-white sm:pb-16">
       <div className="h-20 sm:h-[5.5rem]" />
       <div className={`${wrap} pt-6 sm:pt-12`}>
-        <h1 className={`${display} max-w-5xl text-balance text-[clamp(2.6rem,6vw,5rem)] leading-[0.95]`}>{page.title}</h1>
+        <h1 className={`${display} max-w-5xl text-balance text-[clamp(2rem,6vw,5rem)] leading-[0.95]`}>{page.title}</h1>
         {page.intro && <p className="mt-5 max-w-2xl text-lg leading-snug text-white/80">{page.intro}</p>}
         {dated && <p className="mt-5 text-white/65">Last updated {longDate(page.updated)}</p>}
       </div>
@@ -102,7 +102,7 @@ function Policy({ page }: { page: Page }) {
     <>
       <Top page={page} dated />
       <Layout items={items} label="On this page">
-        <article className="rb-prose rb-article text-[1.0625rem]" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: body }} />
+        <article className="rb-prose rb-article text-base sm:text-[1.0625rem]" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: body }} />
       </Layout>
     </>
   );

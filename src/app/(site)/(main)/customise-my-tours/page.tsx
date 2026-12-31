@@ -64,7 +64,7 @@ export default async function CustomisePage() {
             <ChevronRight className="size-3.5" />
             <span aria-current="page">Customise my tour</span>
           </nav>
-          <h1 className={`${display} max-w-4xl text-[clamp(2.9rem,7vw,6.5rem)] leading-[0.88]`}>Your group, your dates, your route</h1>
+          <h1 className={`${display} max-w-4xl text-[clamp(2.1rem,7vw,6.5rem)] leading-[0.88]`}>Your group, your dates, your route</h1>
           <p className="mt-3 max-w-xl text-lg leading-snug text-white/90 sm:mt-5 sm:text-xl">Plan a private motorcycle tour in India, Nepal or Bhutan. Start from one of our rides or from a blank map.</p>
         </div>
       </section>
@@ -73,7 +73,7 @@ export default async function CustomisePage() {
         <PlanForm tours={tours.map((t) => ({ slug: t.slug, name: t.name, dest: t.dest, nights: t.nights, image: t.image }))} whatsapp={waLink(contact)} />
 
         <section className="mt-16 border-t border-[#1C2226]/20 pt-10 sm:mt-24 sm:pt-14">
-          <h2 className={`${display} text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[0.92]`}>How a private tour comes together</h2>
+          <h2 className={`${display} text-[clamp(1.8rem,4.5vw,3.8rem)] leading-[0.92]`}>How a private tour comes together</h2>
           <ol className="mt-8 grid gap-8 md:grid-cols-3 md:gap-10">
             {steps.map((s, i) => (
               <li key={s.name} className="grid grid-cols-[3rem_minmax(0,1fr)] md:block">

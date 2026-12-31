@@ -114,7 +114,7 @@ export function QuoteMarquee({ font, quotes }: { font: string; quotes: Quote[] }
     </li>
   );
   return (
-    <section className="overflow-hidden bg-[#0B0D0E] py-24 text-white">
+    <section className="overflow-hidden bg-[#0B0D0E] py-14 sm:py-24 text-white">
       <style>{`
         @keyframes rb-q-left { to { transform: translateX(-50%) } }
         @keyframes rb-q-right { from { transform: translateX(-50%) } to { transform: translateX(0) } }

@@ -124,7 +124,7 @@ export default function TrackingPromo({
   const chip = "absolute flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold shadow-[0_20px_40px_rgba(0,0,0,.25)]";
 
   return (
-    <section className="relative overflow-hidden py-24 sm:py-32" style={{ background: t.bg, color: t.text }}>
+    <section className="relative overflow-hidden py-14 sm:py-32" style={{ background: t.bg, color: t.text }}>
       <style>{`
         @keyframes rb-track-pulse { 0%,100% { transform: scale(1); opacity: .7 } 50% { transform: scale(1.8); opacity: 0 } }
         @keyframes rb-float { 0%,100% { translate: 0 0 } 50% { translate: 0 -10px } }

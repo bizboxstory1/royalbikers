@@ -128,7 +128,7 @@ export default async function TourBody({ t }: { t: TourRecord }) {
             )}
           </nav>
           <RePartnerBadge className="mb-4 origin-left scale-[0.85] sm:mb-5 sm:scale-100" />
-          <h1 className={`${display} max-w-5xl text-[clamp(2.6rem,8vw,7.5rem)] leading-[0.86]`}>{t.title}</h1>
+          <h1 className={`${display} max-w-5xl text-[clamp(2rem,8vw,7.5rem)] leading-[0.86]`}>{t.title}</h1>
           {t.summary && <p className="mt-3 max-w-2xl text-[15px] leading-snug text-white/90 sm:mt-5 sm:text-xl sm:leading-normal">{t.summary}</p>}
           <div className="mt-5 flex flex-wrap items-center gap-2 sm:mt-7 sm:gap-3">
             <a href="#dates" className="whitespace-nowrap rounded-full bg-[#EF7F1A] px-4 py-3 text-[15px] font-bold text-white transition hover:bg-[#d96f10] sm:px-6 sm:py-3.5 sm:text-base">
@@ -150,7 +150,7 @@ export default async function TourBody({ t }: { t: TourRecord }) {
             {facts.map((f) => (
               <div key={f.k}>
                 <dt className="text-xs text-white/65 sm:text-sm">{f.k}</dt>
-                <dd className={`${display} text-[22px] leading-none sm:text-4xl`}>{f.v}</dd>
+                <dd className={`${display} text-[19px] leading-none sm:text-4xl`}>{f.v}</dd>
                 {f.s && <dd className="mt-0.5 text-xs text-white/60 sm:mt-1 sm:text-sm">{f.s}</dd>}
               </div>
             ))}
@@ -193,7 +193,7 @@ export default async function TourBody({ t }: { t: TourRecord }) {
             <h2 className="text-xl font-bold">Why riders choose it</h2>
             <ul className="mt-5 grid gap-4">
               {t.highlights.map((h) => (
-                <li key={h} className="flex gap-3 text-[17px] leading-snug">
+                <li key={h} className="flex gap-3 text-base leading-snug sm:text-[17px]">
                   <span className="mt-1.5 size-2 shrink-0 rotate-45 bg-[#F4B223]" />
                   {h}
                 </li>

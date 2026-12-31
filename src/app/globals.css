@@ -18,6 +18,26 @@ body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
+/* Phones: every text size of the website is a step smaller. The admin keeps its own sizes. */
+@media (max-width: 639px) {
+  :root:not(:has(.rb-admin)) {
+    --text-xs: .71875rem;
+    --text-sm: .8125rem;
+    --text-base: .9375rem;
+    --text-lg: .96875rem;
+    --text-xl: 1.0625rem;
+    --text-2xl: 1.1875rem;
+    --text-3xl: 1.4375rem;
+    --text-4xl: 1.6875rem;
+    --text-5xl: 2.0625rem;
+    --text-6xl: 2.375rem;
+    --text-7xl: 2.75rem;
+  }
+  :root:not(:has(.rb-admin)) body { font-size: .9375rem; }
+  /* iPhones zoom into any field with smaller text than this */
+  :root:not(:has(.rb-admin)) :is(input, select, textarea) { font-size: 16px; }
+}
+
 /* Phones: turn a long stacked list into a swipeable row (next card peeks in). */
 @media (max-width: 639px) {
   .rb-rail {

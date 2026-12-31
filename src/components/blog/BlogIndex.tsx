@@ -60,7 +60,7 @@ export default function BlogIndex({ params }: { params: Promise<ListParams> }) {
             <ChevronRight className="size-3.5" />
             <Link href="/blog" className="hover:text-white">Blog</Link>
           </nav>
-          <h1 className={`${display} text-[clamp(2.9rem,7vw,6rem)] leading-[0.88]`}>Before you ride</h1>
+          <h1 className={`${display} text-[clamp(2.1rem,7vw,6rem)] leading-[0.88]`}>Before you ride</h1>
           <p className="mt-4 max-w-xl text-lg leading-snug text-white/80">What it costs, when to go, and what the roads are really like. Written for riders planning India, Nepal and Bhutan.</p>
         </div>
       </section>
