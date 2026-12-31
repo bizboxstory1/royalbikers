@@ -67,7 +67,7 @@ export default async function HomePreview() {
 
         <div className={`relative z-10 flex flex-1 flex-col justify-end pb-[5.5rem] pt-24 sm:pb-10 ${wrap} w-full`}>
           <RePartnerBadge className="rb-in mb-1.5 origin-left self-start scale-[.72] sm:mb-2 sm:scale-[.8]" />
-          <p className="rb-in max-w-xl text-sm text-white [text-shadow:0_1px_8px_rgba(0,0,0,.7)] max-sm:order-1 max-sm:mt-2 sm:text-base">Guided Royal Enfield tours in India since 2013</p>
+          <p className="rb-in max-w-xl text-sm text-white [text-shadow:0_1px_8px_rgba(0,0,0,.7)] max-sm:order-1 max-sm:mt-2 sm:text-base">Guided Royal Enfield tours in India since 2013, from a company in the UK</p>
           <h1 className={`rb-in max-w-4xl [text-shadow:0_2px_14px_rgba(0,0,0,.45)] text-[clamp(2.1rem,4.4vw,4.25rem)] leading-[0.95] sm:mt-1.5 ${display}`} style={{ animationDelay: ".1s" }}>
             Ride the Himalaya with people who live there
           </h1>

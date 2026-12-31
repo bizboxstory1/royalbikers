@@ -32,6 +32,7 @@ Riding since # | Unterwegs seit # | Sur la route depuis # | En ruta desde #
 Stories from the road | Geschichten von unterwegs | Récits de la route | Historias de la carretera
 Guided Royal Enfield tours in India | Geführte Royal-Enfield-Touren in Indien | Circuits guidés en Royal Enfield en Inde | Rutas guiadas en Royal Enfield por India
 Official tour partner | Offizieller Tourpartner | Partenaire officiel | Socio oficial de rutas
+Guided Royal Enfield tours in India since 2013, from a company in the UK | Geführte Royal-Enfield-Touren in Indien seit 2013, von einem Unternehmen in Großbritannien | Circuits guidés en Royal Enfield en Inde depuis 2013, par une entreprise basée au Royaume-Uni | Rutas guiadas en Royal Enfield por India desde 2013, con una empresa del Reino Unido
 Guided Royal Enfield tours in India since 2013 | Geführte Royal-Enfield-Touren in Indien seit 2013 | Circuits guidés en Royal Enfield en Inde depuis 2013 | Rutas guiadas en Royal Enfield por India desde 2013
 Ride the Himalaya with people who live there | Durch den Himalaya mit Menschen, die dort leben | L'Himalaya à moto avec ceux qui y vivent | Recorre el Himalaya con quienes viven allí
 Any destination | Jedes Ziel | Partout | Todos
